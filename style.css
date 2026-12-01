@@ -1,0 +1,215 @@
+:root {
+  color-scheme: dark;
+  font-family: "DM Sans", sans-serif;
+  color: #f5f0e8;
+  background: #11100f;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 18% 15%, rgba(116, 77, 43, 0.17), transparent 38%),
+    radial-gradient(ellipse at 88% 90%, rgba(81, 63, 39, 0.13), transparent 34%),
+    #11100f;
+}
+
+main {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 28px;
+}
+
+.showcase-card {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 790px);
+  min-height: 450px;
+  padding: clamp(38px, 8vw, 78px);
+  overflow: hidden;
+  border: 1px solid rgba(201, 168, 120, 0.27);
+  background:
+    linear-gradient(112deg, rgba(33, 30, 25, 0.98) 0%, rgba(26, 24, 21, 0.96) 58%, rgba(36, 29, 21, 0.92) 100%);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.42);
+}
+
+.showcase-card::before {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: -90px;
+  width: 360px;
+  height: 360px;
+  border: 1px solid rgba(201, 168, 120, 0.2);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 24px rgba(201, 168, 120, 0.025),
+    0 0 0 60px rgba(201, 168, 120, 0.02);
+  content: "";
+  transform: translateY(-50%);
+}
+
+.showcase-card::after {
+  position: absolute;
+  top: 19%;
+  right: 15%;
+  width: 92px;
+  height: 210px;
+  border: 1px solid rgba(201, 168, 120, 0.22);
+  border-radius: 28px 28px 18px 18px;
+  background: linear-gradient(150deg, rgba(201, 168, 120, 0.14), rgba(201, 168, 120, 0.015));
+  box-shadow: 0 0 60px rgba(201, 168, 120, 0.08);
+  content: "";
+  transform: rotate(9deg);
+}
+
+.eyebrow,
+h1,
+.card-description,
+.showcase-card .explore-button,
+.card-note {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 28px;
+  color: #c9a878;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.19em;
+}
+
+.eyebrow span {
+  width: 23px;
+  height: 1px;
+  background: currentColor;
+}
+
+h1 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(45px, 7vw, 72px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+h1 em {
+  color: #c9a878;
+  font-weight: 500;
+}
+
+.card-description {
+  max-width: 390px;
+  margin: 22px 0 30px;
+  color: #aaa399;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.explore-button {
+  width: fit-content;
+}
+
+.explore-button {
+  display: inline-flex;
+  min-height: 49px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 0 18px;
+  border: 1px solid #c9a878;
+  background: #c9a878;
+  color: #171512;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.explore-button:hover {
+  transform: translateY(-2px);
+  background: transparent;
+  color: #e2c89f;
+}
+
+.explore-button:focus-visible {
+  outline: 2px solid #f5f0e8;
+  outline-offset: 4px;
+}
+
+.button-arrow {
+  font-size: 16px;
+}
+
+.card-note {
+  margin: 48px 0 0;
+  color: #79746c;
+  font-size: 8px;
+  letter-spacing: 0.17em;
+}
+
+@media (max-width: 560px) {
+  main {
+    padding: 18px;
+  }
+
+  .showcase-card {
+    min-height: 430px;
+    padding: 42px 28px;
+  }
+
+  .showcase-card::before {
+    top: auto;
+    right: -150px;
+    bottom: -180px;
+    width: 300px;
+    height: 300px;
+    transform: none;
+  }
+
+  .showcase-card::after {
+    top: 12%;
+    right: -6px;
+    width: 62px;
+    height: 145px;
+    opacity: 0.55;
+  }
+
+  .eyebrow {
+    font-size: 8px;
+  }
+
+  .card-description {
+    max-width: 270px;
+  }
+
+  .card-note {
+    margin-top: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

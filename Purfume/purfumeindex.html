@@ -11,12 +11,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./purfume-theme.css">
 </head>
-<body>
+<body class="warm-theme">
   <div class="page">
     <header class="topbar">
       <div class="brand"><span class="brand-mark" aria-hidden="true"></span>KodeX <em>Perfume</em></div>
-      <nav class="navbar" aria-label="Primary navigation">
+      <nav class="navbar" id="primaryNavigation" aria-label="Primary navigation">
         <button
           class="pill language-button"
           type="button"
@@ -38,8 +39,8 @@
             aria-controls="sizeDropdown"
             aria-label="Choose size"
             title="Choose size"
-          ><i class="fa-solid fa-ruler-horizontal size-icon" aria-hidden="true"></i><span id="sizeText">Size</span></button>
-          <div class="size-dropdown" id="sizeDropdown" aria-label="Bottle size" aria-hidden="true" inert>
+              ><i class="fa-solid fa-ruler-horizontal size-icon" aria-hidden="true"></i><span id="sizeText">Size</span></button>
+              <div class="size-dropdown" id="sizeDropdown" aria-label="Bottle size" aria-hidden="true" inert>
             <button type="button" class="size-option" data-size="100 ml">100 ml</button>
             <button type="button" class="size-option" data-size="50 ml">50 ml</button>
             <button type="button" class="size-option" data-size="10 ml">10 ml</button>
@@ -55,7 +56,7 @@
               aria-controls="productDropdown"
               aria-label="Choose perfume"
               title="Choose perfume"
-            ><i class="fa-solid fa-spray-can-sparkles" aria-hidden="true"></i><span class="control-text">Perfume</span><i class="fa-solid fa-chevron-down control-chevron" aria-hidden="true"></i></button>
+            ><i class="fa-solid fa-spray-can-sparkles" aria-hidden="true"></i><span class="control-text" id="categoryText">Perfume</span><i class="fa-solid fa-chevron-down control-chevron" aria-hidden="true"></i></button>
             <div
               class="product-dropdown"
               id="productDropdown"
@@ -67,7 +68,7 @@
         </div>
       </div>
 
-      <section class="stage" aria-label="Perfume showcase">
+      <section class="stage" id="productShowcase" aria-label="Perfume showcase">
         <button class="arrow left" type="button" id="previous" aria-label="Previous perfume"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
 
         <div class="product-wrap">
@@ -95,17 +96,20 @@
         <button class="footer-icon" type="button" id="contactButton" aria-expanded="false" aria-controls="contactPanel" aria-label="Contact" title="Contact">
           <i class="fa-solid fa-phone" aria-hidden="true"></i>
         </button>
-        <div class="footer-panel" id="contactPanel" aria-hidden="true">
-          <span>091234567</span>
+        <div class="footer-panel" id="contactPanel" aria-hidden="true" aria-label="Contact options">
+          <a class="footer-menu-item" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok" aria-hidden="true"></i><span class="footer-menu-label">TikTok</span><span class="footer-menu-value">@tiktok.com</span></a>
+          <a class="footer-menu-item" href="https://t.me/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram" aria-hidden="true"></i><span class="footer-menu-label">Telegram</span><span class="footer-menu-value">@telegram.com</span></a>
+          <a class="footer-menu-item" href="tel:0975432"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="footer-menu-label" id="callNowLabel">Call Now</span><span class="footer-menu-value">0975432</span></a>
         </div>
       </div>
       <div class="footer-info footer-info-right">
-        <div class="footer-panel" id="teamPanel" aria-hidden="true">
-          <span>Developer &amp; Admin Team</span>
-        </div>
         <button class="footer-icon" type="button" id="teamButton" aria-expanded="false" aria-controls="teamPanel" aria-label="Developer and Admin Team" title="Developer and Admin Team">
           <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
         </button>
+        <div class="footer-panel" id="teamPanel" aria-hidden="true" aria-label="Developer and admin team">
+          <button class="footer-menu-item" type="button"><i class="fa-solid fa-code" aria-hidden="true"></i><span class="footer-menu-label" id="developerLabel">Developer</span><span class="footer-menu-value">KodeX</span></button>
+          <button class="footer-menu-item" type="button"><i class="fa-solid fa-users" aria-hidden="true"></i><span class="footer-menu-label" id="adminTeamLabel">Admin Team</span><span class="footer-menu-value">purfume</span></button>
+        </div>
       </div>
     </footer>
   </div>
@@ -117,7 +121,7 @@
     </div>
     <ul class="cart-items" id="cartItems"></ul>
     <div class="dialog-actions">
-      <button class="purchase-button add-to-cart" type="button" id="closeCart"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>Continue shopping</span></button>
+      <button class="purchase-button add-to-cart" type="button" id="closeCart" aria-label="Continue shopping"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>Continue shopping</span></button>
       <button class="purchase-button order-button" type="button" id="dialogOrderButton"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><span>Order</span></button>
     </div>
   </dialog>
@@ -129,7 +133,7 @@
     <div class="product-dialog-content">
       <img id="productDialogImage" src="./img/VERSACE EROS EDP.webp" alt="">
       <div class="product-dialog-copy">
-        <span class="product-dialog-kicker">Perfume Details</span>
+        <span class="product-dialog-kicker" id="productDialogKicker">Perfume Details</span>
         <h2 id="productDialogTitle">VERSACE EROS EDP</h2>
         <p id="productDialogDescription"></p>
         <div class="product-dialog-suitability">

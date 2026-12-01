@@ -66,6 +66,14 @@ body {
   line-height: 1;
 }
 
+#sizeButton:not(.has-size) {
+  width: 48px;
+}
+
+#sizeButton:not(.has-size) #sizeText {
+  display: none;
+}
+
 #categoryButton {
   width: 82px;
   padding: 0;
