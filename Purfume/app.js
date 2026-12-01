@@ -1,0 +1,435 @@
+const products = [
+  { file: "VERSACE EROS EDP.webp", name: "VERSACE EROS EDP", description: "A bold, fresh fragrance with mint, green apple and tonka bean. Energizing, confident and ideal for evening wear.", suitableFor: "Men seeking a confident, energetic scent for dates, parties and evenings out." },
+  { file: "VERSACE EROS FLAME EDP.webp", name: "VERSACE EROS FLAME", description: "A warm and vibrant fragrance blending citrus, pepper and woods for a powerful, long-lasting impression.", suitableFor: "Confident men who prefer warm, spicy fragrances for cool evenings, special occasions and nightlife." },
+  { file: "VERSACE EROS NAJIM PARFUM.webp", name: "VERSACE EROS NAJIM", description: "A rich amber scent combining luminous citrus, aromatic spices and deep woody notes for refined intensity.", suitableFor: "Men who enjoy luxurious, strong fragrances for formal events and evening occasions." },
+  { file: "BORN IN ROMA DONNA EAU DE PARFUM.webp", name: "BORN IN ROMA DONNA", description: "An elegant floral fragrance with jasmine, vanilla and soft woods. Modern, feminine and effortlessly sophisticated.", suitableFor: "Women who enjoy elegant floral scents for romantic dinners, office wear and special occasions." },
+  { file: "Born in Roma Donna Green Stravaganza.webp", name: "BORN IN ROMA DONNA GREEN STRAVAGANZA", description: "A bright, playful fragrance inspired by Italian green gardens, blending juicy fruits, jasmine and creamy woods.", suitableFor: "Women who prefer fresh, playful and floral scents for spring, daytime outings and vacations." },
+  { file: "Born in Roma Uomo Eau de Toilette.webp", name: "BORN IN ROMA UOMO", description: "A contemporary woody aroma with mineral freshness, aromatic sage and warm smoky undertones.", suitableFor: "Men who want a modern woody scent for work, casual occasions and evening social events." },
+  { file: "Born in Roma Uomo Yellow Dream Eau de Toilette.webp", name: "BORN IN ROMA UOMO YELLOW DREAM", description: "A sunny and uplifting scent featuring vibrant citrus, soft spices and elegant cedarwood.", suitableFor: "Men who enjoy bright, cheerful fragrances for daytime wear, warm weather and casual outings." },
+  { file: "VENDETTA DONNA EAU DE PARFUM.webp", name: "VENDETTA DONNA", description: "A glamorous floral composition with bright fruits and soft musk, created for a confident, memorable presence.", suitableFor: "Women who want a glamorous, noticeable fragrance for parties, celebrations and evening events." },
+  { file: "VENDETTA UOMO EAU DE PARFUM.webp", name: "VENDETTA UOMO", description: "A striking masculine fragrance with aromatic herbs, warm spices and deep woody accords.", suitableFor: "Men who prefer bold, spicy and long-lasting scents for nights out and formal occasions." }
+];
+
+const $ = (id) => document.getElementById(id);
+const image = $("productImage");
+const productLabel = $("productLabel");
+const sizeButton = $("sizeButton");
+const addToCartButton = $("addToCart");
+const yourCartButton = $("yourCartButton");
+const cartCountLabel = $("cartCount");
+const cartStatus = $("cartStatus");
+const orderButton = $("orderButton");
+const dialogOrderButton = $("dialogOrderButton");
+const cartDialog = $("cartDialog");
+const cartItems = $("cartItems");
+const categoryButton = $("categoryButton");
+const dropdown = $("productDropdown");
+const productWrap = document.querySelector(".product-wrap");
+const sizeDropdown = $("sizeDropdown");
+const sizeText = $("sizeText");
+const productDialog = $("productDialog");
+const closeProductDialog = $("closeProductDialog");
+const productDialogImage = $("productDialogImage");
+const productDialogTitle = $("productDialogTitle");
+const productDialogDescription = $("productDialogDescription");
+const productDialogSuitableFor = $("productDialogSuitableFor");
+const languageButton = $("languageButton");
+
+const sizes = ["Size", "100 ml", "50 ml", "10 ml"];
+const imageDirectory = "./img/";
+const STORAGE_KEY = "perfume-cart";
+const cart = new Map();
+let current = 0;
+let sizeIndex = 0;
+let productTimer = 0;
+let toastTimer = 0;
+
+const uiTranslations = {
+  en: {
+    size: "Size",
+    chooseSize: "Choose size",
+    choosePerfume: "Choose perfume",
+    changeLanguage: "Change language",
+    yourCart: "Your Cart",
+    order: "Order",
+    addToCart: "Add to Cart",
+    closeCart: "Close cart",
+    continueShopping: "Continue shopping",
+    remove: "Remove",
+    emptyCart: "Your cart is empty.",
+    chooseSizeFirst: "Choose a size first.",
+    cartTitle: "Your Cart",
+    viewDetails: "View perfume details",
+    previous: "Previous perfume",
+    next: "Next perfume",
+  },
+  my: {
+    size: "အရွယ်",
+    chooseSize: "အရွယ်ရွေးပါ",
+    choosePerfume: "ရေမွှေးရွေးပါ",
+    changeLanguage: "ဘာသာစကားပြောင်းပါ",
+    yourCart: "သင့်ဈေးခြင်း",
+    order: "အော်ဒါ",
+    addToCart: "ဈေးခြင်းထည့်မည်",
+    closeCart: "ဈေးခြင်းပိတ်မည်",
+    continueShopping: "ဆက်လက်ဝယ်ယူမည်",
+    remove: "ဖယ်ရှားမည်",
+    emptyCart: "သင့်ဈေးခြင်းတွင် ပစ္စည်းမရှိသေးပါ။",
+    chooseSizeFirst: "အရွယ်အစားကို ဦးစွာရွေးပါ။",
+    cartTitle: "သင့်ဈေးခြင်း",
+    viewDetails: "ရေမွှေးအသေးစိတ်ကြည့်မည်",
+    previous: "ရှေ့ရေမွှေး",
+    next: "နောက်ရေမွှေး",
+  }
+};
+
+let currentLanguage = localStorage.getItem("site-language") === "my" ? "my" : "en";
+
+function applyLanguage() {
+  const t = uiTranslations[currentLanguage];
+  document.documentElement.lang = currentLanguage;
+  languageButton.textContent = currentLanguage === "en" ? "EN" : "MM";
+  languageButton.title = "EN / MM";
+  languageButton.setAttribute("aria-label", t.changeLanguage);
+
+  sizeText.textContent = sizeIndex === 0 ? t.size : sizes[sizeIndex];
+  sizeButton.setAttribute("aria-label", t.chooseSize);
+  sizeButton.title = t.chooseSize;
+  categoryButton.setAttribute("aria-label", t.choosePerfume);
+  categoryButton.title = t.choosePerfume;
+  yourCartButton.querySelector("span").textContent = t.yourCart;
+  yourCartButton.setAttribute("aria-label", t.yourCart);
+  yourCartButton.title = t.yourCart;
+  $("orderButton").setAttribute("aria-label", t.order);
+  $("orderButton").title = t.order;
+  $("addToCart").setAttribute("aria-label", t.addToCart);
+  $("addToCart").title = t.addToCart;
+  $("previous").setAttribute("aria-label", t.previous);
+  $("next").setAttribute("aria-label", t.next);
+  image.setAttribute("aria-label", t.viewDetails);
+  $("cartTitle").textContent = t.cartTitle;
+  $("closeCartIcon").setAttribute("aria-label", t.closeCart);
+  $("closeCart").querySelector("span").textContent = t.continueShopping;
+  $("dialogOrderButton").setAttribute("aria-label", t.order);
+  if (cart.size === 0 && cartDialog.open) renderCart();
+}
+
+/* ---------- cart storage ---------- */
+
+function cartToArray() {
+  return Array.from(cart.entries(), ([key, item]) => [
+
+    key,
+    { name: item.name, size: item.size, quantity: item.quantity, price: null }
+  ]);
+}
+
+function saveCart() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cartToArray()));
+    return true;
+  } catch (error) {
+    console.warn("Could not save the perfume cart.", error);
+    return false;
+  }
+}
+
+function loadCart() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    if (!Array.isArray(saved)) return;
+    saved.forEach(([key, item]) => {
+      if (item
+        && typeof item.name === "string"
+        && item.name !== "HAWAS ICE"
+        && Number.isInteger(item.quantity)
+        && item.quantity > 0) {
+        cart.set(String(key), { name: item.name, size: String(item.size), quantity: item.quantity });
+      }
+    });
+  } catch (error) {
+    console.warn("Could not read the saved cart.", error);
+  }
+}
+
+function updateCart() {
+  let itemCount = 0;
+  cart.forEach((item) => { itemCount += item.quantity; });
+  cartCountLabel.textContent = String(itemCount);
+  yourCartButton.setAttribute("aria-label", `Your cart, ${itemCount} ${itemCount === 1 ? "item" : "items"}`);
+  yourCartButton.disabled = itemCount === 0;
+  return saveCart();
+}
+
+/* ---------- feedback ---------- */
+
+function showToast(message) {
+  let toast = productWrap.querySelector(".toast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.className = "toast";
+    toast.setAttribute("aria-hidden", "true");
+    productWrap.prepend(toast);
+  }
+  toast.textContent = message;
+  toast.classList.add("show");
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2200);
+  cartStatus.textContent = message;
+}
+
+/* ---------- product display ---------- */
+
+function updateSelectedOption() {
+  dropdown.querySelectorAll(".product-option").forEach((option, index) => {
+    option.setAttribute("aria-pressed", String(index === current));
+  });
+}
+
+function showProduct(index) {
+  current = (index + products.length) % products.length;
+  const product = products[current];
+  image.classList.add("switching");
+  window.clearTimeout(productTimer);
+
+  productTimer = window.setTimeout(() => {
+    image.alt = product.name + " perfume bottle";
+    image.src = imageDirectory + encodeURI(product.file);
+    productLabel.textContent = product.name;
+    updateSelectedOption();
+  }, 180);
+}
+
+// Fade back in only once the new image has loaded (or failed), so the old bottle never flashes.
+image.addEventListener("load", () => image.classList.remove("switching"));
+image.addEventListener("error", () => {
+  image.classList.remove("switching");
+  console.warn("Image not found:", image.src);
+});
+
+function openProductDetails() {
+  const product = products[current];
+  productDialogImage.src = imageDirectory + encodeURI(product.file);
+  productDialogImage.alt = product.name + " perfume bottle";
+  productDialogTitle.textContent = product.name;
+  productDialogDescription.textContent = product.description;
+  productDialogSuitableFor.textContent = product.suitableFor;
+  if (!productDialog.open) productDialog.showModal();
+}
+
+image.addEventListener("click", openProductDetails);
+image.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    openProductDetails();
+  }
+});
+
+closeProductDialog.addEventListener("click", () => productDialog.close());
+productDialog.addEventListener("click", (event) => {
+  if (event.target === productDialog) productDialog.close();
+});
+
+function setDropdownOpen(isOpen) {
+  dropdown.classList.toggle("is-open", isOpen);
+  dropdown.setAttribute("aria-hidden", String(!isOpen));
+  dropdown.inert = !isOpen;
+  categoryButton.setAttribute("aria-expanded", String(isOpen));
+}
+
+products.forEach((product, index) => {
+  const option = document.createElement("button");
+  const thumbnail = document.createElement("img");
+  const label = document.createElement("span");
+
+  option.className = "product-option";
+  option.type = "button";
+  option.setAttribute("aria-pressed", String(index === current));
+  thumbnail.src = imageDirectory + encodeURI(product.file);
+  thumbnail.alt = "";
+  thumbnail.loading = "lazy";
+  label.textContent = product.name;
+  option.append(thumbnail, label);
+  option.addEventListener("click", () => {
+    showProduct(index);
+    setDropdownOpen(false);
+  });
+  dropdown.append(option);
+});
+
+$("previous").addEventListener("click", () => showProduct(current - 1));
+$("next").addEventListener("click", () => showProduct(current + 1));
+
+categoryButton.addEventListener("click", () => {
+  setDropdownOpen(!dropdown.classList.contains("is-open"));
+  setSizeDropdownOpen(false);
+});
+
+document.addEventListener("click", (event) => {
+  if (!event.target.closest(".dropdown-wrap")) setDropdownOpen(false);
+  if (!event.target.closest(".size-dropdown-wrap")) setSizeDropdownOpen(false);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && sizeDropdown.classList.contains("is-open")) {
+    setSizeDropdownOpen(false);
+    sizeButton.focus();
+    return;
+  }
+  if (event.key === "Escape" && dropdown.classList.contains("is-open")) {
+    setDropdownOpen(false);
+    categoryButton.focus();
+    return;
+  }
+  if (cartDialog.open || event.target.closest("input, textarea, select")) return;
+  if (event.key === "ArrowLeft") showProduct(current - 1);
+  if (event.key === "ArrowRight") showProduct(current + 1);
+});
+
+/* ---------- size + add to cart ---------- */
+
+function setSizeDropdownOpen(isOpen) {
+  sizeDropdown.classList.toggle("is-open", isOpen);
+  sizeDropdown.setAttribute("aria-hidden", String(!isOpen));
+  sizeDropdown.inert = !isOpen;
+  sizeButton.setAttribute("aria-expanded", String(isOpen));
+}
+
+sizeButton.addEventListener("click", () => {
+  setSizeDropdownOpen(!sizeDropdown.classList.contains("is-open"));
+  setDropdownOpen(false);
+});
+
+sizeDropdown.querySelectorAll(".size-option").forEach((option) => {
+  option.addEventListener("click", () => {
+    const selectedSize = option.dataset.size;
+    sizeIndex = sizes.indexOf(selectedSize);
+    sizeText.textContent = currentLanguage === "my" && selectedSize === "Size"
+      ? uiTranslations.my.size
+      : selectedSize;
+    sizeDropdown.querySelectorAll(".size-option").forEach((sizeOption) => {
+      sizeOption.setAttribute("aria-pressed", String(sizeOption === option));
+    });
+    setSizeDropdownOpen(false);
+  });
+});
+
+addToCartButton.addEventListener("click", () => {
+  if (sizeIndex === 0) {
+    showToast(uiTranslations[currentLanguage].chooseSizeFirst);
+    sizeButton.focus();
+    return;
+  }
+
+  const product = products[current];
+  const size = sizes[sizeIndex];
+  const key = `${current}:${size}`;
+  const item = cart.get(key);
+
+  if (item) item.quantity += 1;
+  else cart.set(key, { name: product.name, size, quantity: 1 });
+
+  const saved = updateCart();
+  showToast(saved ? `${product.name} added to cart.` : `${product.name} added, but the cart could not be saved in this browser.`);
+});
+
+/* ---------- cart dialog + order ---------- */
+
+function renderCart() {
+  cartItems.replaceChildren();
+  const t = uiTranslations[currentLanguage];
+
+  if (cart.size === 0) {
+    const empty = document.createElement("li");
+    empty.className = "cart-empty";
+    empty.textContent = t.emptyCart;
+    cartItems.append(empty);
+  }
+
+  cart.forEach((item, key) => {
+    const row = document.createElement("li");
+    const text = document.createElement("span");
+    const remove = document.createElement("button");
+
+    text.textContent = `${item.name} — ${item.size} × ${item.quantity}`;
+    remove.type = "button";
+    remove.className = "cart-remove";
+    remove.innerHTML = `<i class="fa-solid fa-trash-can" aria-hidden="true"></i><span>${t.remove}</span>`;
+    remove.setAttribute("aria-label", `Remove ${item.name}, ${item.size}`);
+    remove.addEventListener("click", () => {
+      cart.delete(key);
+      updateCart();
+      renderCart();
+      if (cart.size === 0) cartDialog.close();
+    });
+
+    row.append(text, remove);
+    cartItems.append(row);
+  });
+}
+
+function openOrderForm() {
+  const items = cartToArray();
+  window.location.href = items.length > 0
+    ? `./test/form.html?cart=${encodeURIComponent(JSON.stringify(items))}`
+    : "./test/form.html";
+}
+
+yourCartButton.addEventListener("click", () => {
+  renderCart();
+  cartDialog.showModal();
+});
+
+$("closeCart").addEventListener("click", () => cartDialog.close());
+$("closeCartIcon").addEventListener("click", () => cartDialog.close());
+
+// Click on the dimmed backdrop closes the dialog.
+cartDialog.addEventListener("click", (event) => {
+  if (event.target === cartDialog) cartDialog.close();
+});
+
+orderButton.addEventListener("click", openOrderForm);
+dialogOrderButton.addEventListener("click", openOrderForm);
+
+/* ---------- init ---------- */
+
+loadCart();
+updateCart();
+
+languageButton.addEventListener("click", () => {
+  currentLanguage = currentLanguage === "en" ? "my" : "en";
+  localStorage.setItem("site-language", currentLanguage);
+  applyLanguage();
+});
+
+applyLanguage();
+
+/* ---------- footer slide panels ---------- */
+
+const footerPanelButtons = [
+  { button: $("contactButton"), panel: $("contactPanel") },
+  { button: $("teamButton"), panel: $("teamPanel") }
+];
+
+function setFooterPanel(activeButton, isOpen) {
+  footerPanelButtons.forEach(({ button, panel }) => {
+    const wrapper = button.closest(".footer-info");
+    const open = button === activeButton ? isOpen : false;
+    wrapper.classList.toggle("is-open", open);
+    button.setAttribute("aria-expanded", String(open));
+    panel.setAttribute("aria-hidden", String(!open));
+  });
+}
+
+footerPanelButtons.forEach(({ button }) => {
+  button.addEventListener("click", () => {
+    const isOpen = button.getAttribute("aria-expanded") === "true";
+    setFooterPanel(button, !isOpen);
+  });
+});
+
+document.addEventListener("click", (event) => {
+  if (!event.target.closest(".footer-info")) {
+    setFooterPanel(null, false);
+  }
+});
