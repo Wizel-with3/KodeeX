@@ -33,6 +33,11 @@ body {
   font-family: "Manrope", "Noto Sans Myanmar", "Helvetica Neue", sans-serif;
 }
 
+.brand,
+.product-label {
+  font-family: "Cormorant Garamond", "Noto Sans Myanmar", Georgia, serif;
+}
+
 .pill,
 .purchase-button,
 .dialog-close,
@@ -121,8 +126,6 @@ body {
   border-radius: 18px;
   background: rgba(15, 31, 51, 0.3);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 20px 60px rgba(0, 0, 0, 0.38);
-  -webkit-backdrop-filter: blur(18px) saturate(170%);
-  backdrop-filter: blur(18px) saturate(170%);
   overflow: hidden;
 }
 
@@ -134,8 +137,6 @@ body {
   border-bottom: 1px solid rgba(255, 255, 255, 0.18);
   background: linear-gradient(120deg, rgba(222, 242, 255, 0.2), rgba(91, 166, 222, 0.1) 48%, rgba(255, 255, 255, 0.06));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
 }
 
 .brand {
@@ -172,8 +173,6 @@ body {
   border-top: 1px solid rgba(255, 255, 255, 0.16);
   background: linear-gradient(120deg, rgba(255, 255, 255, 0.08), rgba(3, 10, 20, 0.42) 48%, rgba(255, 255, 255, 0.05));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
 }
 
 .footer-info {
@@ -312,8 +311,6 @@ body {
   border-radius: 12px;
   background: linear-gradient(145deg, rgba(226, 242, 255, 0.18), rgba(3, 10, 22, 0.86) 46%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 18px 42px rgba(0, 0, 0, 0.4);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  backdrop-filter: blur(28px) saturate(180%);
   opacity: 0;
   transform: translateY(-10px) scale(0.98);
   transform-origin: top left;
@@ -366,8 +363,6 @@ body {
   border-radius: 12px;
   background: linear-gradient(145deg, rgba(226, 242, 255, 0.16), rgba(3, 10, 22, 0.78) 42%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 18px 42px rgba(0, 0, 0, 0.4);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  backdrop-filter: blur(28px) saturate(180%);
   opacity: 0;
   transform: translateY(-10px) scale(0.98);
   transform-origin: top right;
@@ -442,8 +437,6 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.5),
     inset 0 -1px 0 rgba(255, 255, 255, 0.12),
     0 5px 15px rgba(4, 20, 43, 0.24);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(180%);
   cursor: pointer;
   transition: transform 180ms ease;
 }
@@ -475,8 +468,6 @@ body {
   border-top: 1px solid rgba(255, 255, 255, 0.18);
   background: linear-gradient(120deg, rgba(226, 242, 255, 0.12), rgba(7, 18, 33, 0.3) 50%, rgba(255, 255, 255, 0.05));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
 }
 
 .pill:hover,
@@ -523,8 +514,6 @@ body {
   border-radius: 999px;
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.08));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 8px 20px rgba(0, 0, 0, 0.2);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(180%);
   font-size: clamp(14px, 1.8vw, 22px);
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -604,8 +593,6 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.52),
     inset 0 -1px 0 rgba(255, 255, 255, 0.12),
     0 7px 18px rgba(0, 0, 0, 0.22);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
   transition: transform 160ms ease, background 160ms ease, opacity 160ms ease;
   text-decoration: none;
   white-space: nowrap;
@@ -709,14 +696,10 @@ body {
   background: linear-gradient(145deg, rgba(218, 241, 255, 0.2), rgba(10, 28, 48, 0.9) 48%);
   color: var(--white);
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  -webkit-backdrop-filter: blur(30px) saturate(180%);
-  backdrop-filter: blur(30px) saturate(180%);
 }
 
 .cart-dialog::backdrop {
   background: rgba(1, 6, 14, 0.58);
-  -webkit-backdrop-filter: blur(5px);
-  backdrop-filter: blur(5px);
 }
 
 .cart-dialog h2 {
@@ -732,15 +715,11 @@ body {
   background: linear-gradient(145deg, rgba(218, 241, 255, 0.2), rgba(10, 28, 48, 0.94) 48%);
   color: var(--white);
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  -webkit-backdrop-filter: blur(30px) saturate(180%);
-  backdrop-filter: blur(30px) saturate(180%);
   overflow: visible;
 }
 
 .product-dialog::backdrop {
   background: rgba(1, 6, 14, 0.66);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
 }
 
 .product-dialog-close {

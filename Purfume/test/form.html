@@ -6,7 +6,7 @@
   <title>Form to Telegram</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <style>
@@ -14,6 +14,7 @@
       color-scheme: dark;
       font-family: "Manrope", "Noto Sans Myanmar", "Helvetica Neue", sans-serif;
       font-weight: 400;
+      --font-display: "Cormorant Garamond", "Noto Sans Myanmar", Georgia, serif;
       --color-background: #11100f;
       --color-surface: #191816;
       --color-text: #f5f0e8;
@@ -34,12 +35,26 @@
       align-items: center;
       justify-content: flex-start;
       padding: 32px 16px 48px;
+      overflow-y: auto;
+      scrollbar-width: none;
       background:
         radial-gradient(ellipse at 18% 18%, rgba(116, 77, 43, 0.22), transparent 38%),
         radial-gradient(ellipse at 82% 84%, rgba(81, 63, 39, 0.2), transparent 42%),
         var(--color-background);
       background-attachment: fixed;
       color: var(--color-text);
+    }
+
+    html,
+    body {
+      -ms-overflow-style: none;
+    }
+
+    body::-webkit-scrollbar,
+    html::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+      display: none;
     }
 
     #contactForm {
@@ -82,6 +97,8 @@
 
     .form-brand h1 {
       margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
       font-size: clamp(21px, 4vw, 28px);
       line-height: 1.1;
     }
@@ -117,6 +134,7 @@
     }
 
     .form-section {
+      display: block;
       min-width: 0;
       margin: 0;
       padding: 0 0 20px;
@@ -134,8 +152,9 @@
       margin: 0 0 14px;
       padding: 0;
       color: var(--color-accent-light);
-      font-size: 15px;
-      font-weight: 700;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
       letter-spacing: 0.02em;
     }
 
@@ -305,7 +324,10 @@
       font-size: 1.25rem;
       font-weight: 800;
       letter-spacing: 0.02em;
-      white-space: nowrap;
+      max-width: 62%;
+      text-align: right;
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
 
     input[type="file"] {
@@ -382,7 +404,7 @@
     }
 
     #submitBtn .submit-text {
-      display: none;
+      display: inline;
     }
 
     #submitBtn:hover {
@@ -472,7 +494,6 @@
         </div>
       </div>
     </fieldset>
-
     <fieldset class="form-section">
       <legend data-i18n="recipientSection">Recipient details</legend>
       <div class="form-row">
@@ -488,9 +509,15 @@
     </fieldset>
 
     <fieldset class="form-section">
-      <legend data-i18n="deliverySection">Delivery address</legend>
+      <legend data-i18n="deliverySection">Address</legend>
       <label for="address" data-i18n="address">Address:</label>
       <textarea id="address" name="address" rows="3" autocomplete="shipping street-address" required></textarea>
+    </fieldset>
+    
+    <fieldset class="form-section">
+      <legend data-i18n="messageSection">Message for recipient</legend>
+      <label for="message" data-i18n="message">Message:</label>
+      <textarea id="message" name="message" rows="3"></textarea>
     </fieldset>
 
     <fieldset class="form-section" id="orderDetailsSection">
@@ -500,13 +527,6 @@
     </fieldset>
 
     <fieldset class="form-section" id="paymentSection">
-      <legend data-i18n="noteSection">Note</legend>
-      <label for="note" data-i18n="noteLabel">Note (optional)</label>
-      <textarea id="note" name="message" rows="4" maxlength="1000"
-        placeholder="Add delivery instructions or other notes..." data-i18n-placeholder="notePlaceholder"></textarea>
-    </fieldset>
-
-    <fieldset class="form-section">
       <legend data-i18n="paymentSection">Payment</legend>
       <div id="paymentAmountBox" class="payment-amount" role="status" aria-live="polite" hidden>
         <span data-i18n="paymentTotal">Payment amount:</span>
@@ -550,6 +570,8 @@
         recipientName: "Recipient:",
         recipientPhone: "Recipient phone number:",
         address: "Address:",
+        messageSection: "Message for recipient",
+        message: "Message:",
         orderDetailsLabel: "Selected items (read-only)",
         pricePending: "Item prices and payment instructions will be confirmed after you submit this request.",
         noteLabel: "Note (optional)",
@@ -580,6 +602,8 @@
         slipUnreadable: "Could not read this image.",
         slipVerification: "KPay slip verification: Basic checks passed; admin must verify manually.",
         paymentTotal: "Payment amount:",
+        paymentPending: "Pending confirmation",
+        serviceUnavailable: "The order service is not configured.",
       },
       my: {
         pageTitle: "KodeX အော်ဒါဖောင်",
@@ -599,6 +623,8 @@
         recipientName: "လက်ခံသူအမည်:",
         recipientPhone: "လက်ခံသူ၏ ဖုန်းနံပါတ်:",
         address: "လိပ်စာ:",
+        messageSection: "လက်ခံသူအတွက် မက်ဆေ့ချ်",
+        message: "မက်ဆေ့ချ်:",
         orderDetailsLabel: "ရွေးချယ်ထားသော ပစ္စည်းများ (ပြင်ဆင်၍မရပါ)",
         pricePending: "ပစ္စည်းဈေးနှုန်းနှင့် ငွေပေးချေနည်းကို အော်ဒါတောင်းဆိုချက် ပေးပို့ပြီးနောက် အတည်ပြုပေးပါမည်။",
         noteLabel: "မှတ်ချက် (မထည့်လည်း ရပါတယ်)",
@@ -629,6 +655,8 @@
         slipUnreadable: "ဤပုံကို ဖွင့်ဖတ်၍မရပါ။",
         slipVerification: "KPay ငွေလွှဲပြေစာ၏ အခြေခံစစ်ဆေးမှု အောင်မြင်ပါသည်။ မှန်ကန်မှုကို စီမံခန့်ခွဲသူက ကိုယ်တိုင်အတည်ပြုရပါမည်။",
         paymentTotal: "ပေးချေရမည့် စုစုပေါင်းငွေ:",
+        paymentPending: "အတည်ပြုချက်ကို စောင့်ဆိုင်းပါ",
+        serviceUnavailable: "အော်ဒါပေးပို့ရေး ဝန်ဆောင်မှုကို ချိန်ညှိထားခြင်းမရှိသေးပါ။",
       },
     };
 
@@ -674,8 +702,7 @@
 
     applyFormPreferences();
 
-    const BOT_TOKEN = "9181923719:AAEAgO368kua9Iy4kzYHtErzXSjcdMz9lEY"; // @BotFather မှ ရသော Token
-    const CHAT_ID = "9141327706"; // ဥပမာ - "-1001234567890"
+    const ORDER_ENDPOINT = "";
 
     const form = document.getElementById("contactForm");
     const closeFormButton = document.getElementById("closeForm");
@@ -689,7 +716,7 @@
     const paymentSection = document.getElementById("paymentSection");
     const paymentAmountBox = document.getElementById("paymentAmountBox");
     const paymentAmount = document.getElementById("paymentAmount");
-    const noteInput = document.getElementById("note");
+    const messageInput = document.getElementById("message");
 
     let autoFilledCartDetails = false;
     let validatedKpayHash = "";
@@ -701,8 +728,8 @@
     const directProduct = orderMode === "product"
       ? {
           name: orderParams.get("name") || "",
-          color: orderParams.get("color") || "",
-          price: orderParams.get("price") || "$299",
+          size: orderParams.get("size") || orderParams.get("color") || "",
+          price: orderParams.has("price") ? orderParams.get("price") : "$299",
           quantity: 1,
         }
       : null;
@@ -732,8 +759,8 @@
       try {
         orderPaymentTotal = null;
         const items = orderMode === "product"
-          ? directProduct && directProduct.name && directProduct.color
-            ? [[`${directProduct.name}::${directProduct.color}`, directProduct]]
+          ? directProduct && directProduct.name && directProduct.size
+            ? [[`${directProduct.name}::${directProduct.size}`, directProduct]]
             : []
           : (() => {
               const savedCart = readCartEntries();
@@ -749,7 +776,7 @@
         if (items.length > 0) {
           const prices = items.map(([, item]) => getItemPrice(item));
           const pricesKnown = prices.every((price) => price !== null);
-          paymentSection.hidden = !pricesKnown;
+          paymentSection.hidden = false;
           kpayReceiptInput.required = pricesKnown;
 
           if (pricesKnown) {
@@ -757,8 +784,8 @@
             paymentAmount.textContent = `$${orderPaymentTotal.toFixed(2)}`;
             paymentAmountBox.hidden = false;
           } else {
-            paymentAmount.textContent = "";
-            paymentAmountBox.hidden = true;
+            paymentAmount.textContent = formText("paymentPending");
+            paymentAmountBox.hidden = false;
           }
 
           orderSummary.replaceChildren();
@@ -936,11 +963,14 @@
       if (window.history.length > 1 && document.referrer) {
         window.history.back();
       } else {
-        window.location.href = "../index.html";
+        window.location.href = "../purfumeindex.html";
       }
     }
 
     closeFormButton.addEventListener("click", closeOrderForm);
+    document.addEventListener("click", (event) => {
+      if (!form.contains(event.target)) closeOrderForm();
+    });
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") closeOrderForm();
     });
@@ -955,7 +985,7 @@
       const recipientPhone = document.getElementById("recipientPhone").value.trim();
       const address = document.getElementById("address").value.trim();
       const orderDetails = orderDetailsInput.value.trim();
-      const note = noteInput.value.trim();
+      const message = messageInput.value.trim();
       const kpayReceipt = document.getElementById("kpayReceipt").files[0];
       const paymentDetails = orderPaymentTotal === null
         ? formText("pricePending")
@@ -967,47 +997,35 @@
         `${formText("recipientPhone")} ${recipientPhone}\n` +
         `${formText("address")} ${address}\n\n` +
         `${formText("orderSection")}:\n${orderDetails}\n\n` +
-        `${formText("noteSection")}: ${note || "-"}\n` +
+        `${formText("messageSection")}: ${message || "-"}\n` +
         paymentDetails;
 
       submitBtn.disabled = true;
       statusEl.textContent = formText("sending");
 
       try {
-        const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+        if (!ORDER_ENDPOINT) {
+          throw new Error(formText("serviceUnavailable"));
+        }
+
+        const orderData = new FormData();
+        orderData.append("text", text);
+        orderData.append("senderName", senderName);
+        orderData.append("senderPhone", senderPhone);
+        orderData.append("recipientName", recipientName);
+        orderData.append("recipientPhone", recipientPhone);
+        orderData.append("address", address);
+        orderData.append("message", message);
+        orderData.append("orderDetails", orderDetails);
+        if (kpayReceipt) orderData.append("receipt", kpayReceipt);
+
+        const response = await fetch(ORDER_ENDPOINT, {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            chat_id: CHAT_ID,
-            text: text
-          })
+          body: orderData
         });
+        const data = await response.json().catch(() => ({}));
 
-        const data = await response.json();
-
-        if (response.ok && data.ok) {
-          const photoUploads = kpayReceipt
-            ? [{ file: kpayReceipt, caption: formText("photoCaption") }]
-            : [];
-
-          for (const photo of photoUploads) {
-            const photoData = new FormData();
-            photoData.append("chat_id", CHAT_ID);
-            photoData.append("caption", photo.caption);
-            photoData.append("photo", photo.file);
-
-            const photoResponse = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {
-              method: "POST",
-              body: photoData
-            });
-
-            const photoResult = await photoResponse.json();
-            if (!photoResponse.ok || !photoResult.ok) {
-              throw new Error(photoResult.description || formText("photoError"));
-            }
-          }
+        if (response.ok) {
 
           if (validatedKpayHash) {
             let submittedHashes = [];
@@ -1025,11 +1043,11 @@
           statusEl.textContent = formText("success");
 
           const orderItems = orderMode === "product"
-            ? directProduct && directProduct.name && directProduct.color
+            ? directProduct && directProduct.name && directProduct.size
               ? [{
-                  key: `${directProduct.name}::${directProduct.color}`,
+                  key: `${directProduct.name}::${directProduct.size}`,
                   name: directProduct.name,
-                  color: directProduct.color,
+                  size: directProduct.size,
                   quantity: directProduct.quantity,
                   price: directProduct.price
                 }]
@@ -1066,7 +1084,7 @@
               recipientName,
               recipientPhone,
               address,
-              message: note,
+              message,
               orderDetails,
               paymentTotal: orderPaymentTotal,
               items: orderItems

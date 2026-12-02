@@ -117,7 +117,7 @@ const uiTranslations = {
     perfumeBottle: (name) => `${name} ရေမွှေးပုလင်း`,
     contact: "ဆက်သွယ်ရန်",
     contactOptions: "ဆက်သွယ်ရန် နည်းလမ်းများ",
-    callNow: "ယခု ဖုန်းခေါ်ရန်",
+    callNow: "ဖုန်းခေါ်ရန်",
     developer: "ဝဘ်ဆိုက် ဖန်တီးသူ",
     adminTeam: "စီမံခန့်ခွဲသူအဖွဲ့",
     teamOptions: "ဝဘ်ဆိုက်ဖန်တီးသူနှင့် စီမံခန့်ခွဲသူအဖွဲ့",
@@ -448,11 +448,28 @@ function renderCart() {
   });
 }
 
-function openOrderForm() {
+function openCartOrderForm() {
   const items = cartToArray();
   window.location.href = items.length > 0
     ? `./test/form.html?cart=${encodeURIComponent(JSON.stringify(items))}`
     : "./test/form.html";
+}
+
+function openProductOrderForm() {
+  if (sizeIndex === 0) {
+    showToast(uiTranslations[currentLanguage].chooseSizeFirst);
+    sizeButton.focus();
+    return;
+  }
+
+  const product = products[current];
+  const params = new URLSearchParams({
+    mode: "product",
+    name: product.name,
+    size: sizes[sizeIndex],
+    price: ""
+  });
+  window.location.href = `./test/form.html?${params.toString()}`;
 }
 
 yourCartButton.addEventListener("click", () => {
@@ -468,8 +485,8 @@ cartDialog.addEventListener("click", (event) => {
   if (event.target === cartDialog) cartDialog.close();
 });
 
-orderButton.addEventListener("click", openOrderForm);
-dialogOrderButton.addEventListener("click", openOrderForm);
+orderButton.addEventListener("click", openProductOrderForm);
+dialogOrderButton.addEventListener("click", openCartOrderForm);
 
 /* ---------- init ---------- */
 
