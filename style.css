@@ -137,11 +137,11 @@ a:focus-visible {
 
 .theme-toggle {
   display: inline-flex;
+  width: 40px;
   min-height: 40px;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  padding: 0 11px;
+  padding: 0;
   border: 1px solid var(--color-line);
   background: transparent;
   color: var(--color-ink);
@@ -918,10 +918,6 @@ h2 {
     width: 36px;
     min-height: 36px;
     padding: 0;
-  }
-
-  .theme-toggle-label {
-    display: none;
   }
 
   .brand-name {

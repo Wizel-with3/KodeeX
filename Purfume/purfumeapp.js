@@ -34,6 +34,7 @@ const productDialogTitle = $("productDialogTitle");
 const productDialogDescription = $("productDialogDescription");
 const productDialogSuitableFor = $("productDialogSuitableFor");
 const languageButton = $("languageButton");
+const backButton = $("backButton");
 
 const sizes = ["Size", "100 ml", "50 ml", "10 ml"];
 const imageDirectory = "./img/";
@@ -50,6 +51,7 @@ const uiTranslations = {
     perfume: "Perfume",
     primaryNavigation: "Primary navigation",
     languageTitle: "English / Myanmar",
+    goBack: "Go back",
     size: "Size",
     sizeOptions: "Bottle size",
     chooseSize: "Choose size",
@@ -90,6 +92,7 @@ const uiTranslations = {
     perfume: "ရေမွှေး",
     primaryNavigation: "အဓိက လမ်းညွှန်",
     languageTitle: "အင်္ဂလိပ် / မြန်မာ",
+    goBack: "နောက်သို့ ပြန်သွားရန်",
     size: "အရွယ်အစား",
     sizeOptions: "ပုလင်းအရွယ်အစားများ",
     chooseSize: "ပုလင်းအရွယ်အစား ရွေးပါ",
@@ -136,6 +139,8 @@ function applyLanguage() {
   languageButton.textContent = currentLanguage === "en" ? "EN" : "MM";
   languageButton.title = t.languageTitle;
   languageButton.setAttribute("aria-label", t.changeLanguage);
+  backButton.title = t.goBack;
+  backButton.setAttribute("aria-label", t.goBack);
   $("primaryNavigation").setAttribute("aria-label", t.primaryNavigation);
   document.querySelector(".brand em").textContent = t.perfume;
 
@@ -500,6 +505,14 @@ languageButton.addEventListener("click", () => {
 });
 
 applyLanguage();
+
+backButton.addEventListener("click", () => {
+  if (window.history.length > 1 && document.referrer) {
+    window.history.back();
+  } else {
+    window.location.href = "../index.html";
+  }
+});
 
 /* ---------- footer slide panels ---------- */
 

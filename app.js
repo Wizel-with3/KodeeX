@@ -10,7 +10,6 @@ try {
 document.addEventListener("DOMContentLoaded", () => {
   const themeToggle = document.getElementById("themeToggle");
   const themeToggleIcon = document.getElementById("themeToggleIcon");
-  const themeToggleLabel = document.getElementById("themeToggleLabel");
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
   function setTheme(theme, save = false) {
@@ -19,8 +18,8 @@ document.addEventListener("DOMContentLoaded", () => {
     themeToggle.setAttribute("aria-label", `Switch to ${nextTheme} theme`);
     themeToggle.setAttribute("title", `Switch to ${nextTheme} theme`);
     themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
-    themeToggleIcon.textContent = theme === "dark" ? "☀" : "☾";
-    themeToggleLabel.textContent = nextTheme === "dark" ? "Dark" : "Light";
+    themeToggleIcon.classList.toggle("fa-sun", theme === "dark");
+    themeToggleIcon.classList.toggle("fa-moon", theme !== "dark");
     themeColorMeta.content = theme === "dark" ? "#090b10" : "#f6f5f0";
 
     if (save) {
