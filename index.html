@@ -9,9 +9,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./library/bootstrap/css/bootstrap.min.css">
   <link rel="stylesheet" href="./assets/fontawesome/css/all.min.css">
   <link rel="stylesheet" href="./style.css">
-  <script src="./app.js"></script>
+  <script src="./library/jquery/jquery.min.js" defer></script>
+  <script src="./library/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+  <script src="./app.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -69,12 +72,23 @@
           <h2 id="categories-title">Most Popular <em>On Our WebStore.</em></h2>
         </div>
       </div>
-      <div class="category-grid">
-        <a class="category-card category-bold" href="./Purfume/purfumeindex.html">
-          <img src="./Purfume/img/VERSACE EROS EDP.webp" alt="" loading="lazy">
-          <span class="category-copy"><span>Rich & memorable</span><strong>Bold notes</strong></span>
-          <span class="circle-arrow" aria-hidden="true">↗</span>
-        </a>
+      <div class="top-sale-marquee">
+        <div class="top-sale-track">
+          <div class="category-grid top-sale-set">
+            <a class="category-card category-bold" href="./Purfume/purfumeindex.html">
+              <img src="./Purfume/img/VERSACE EROS EDP.webp" alt="" loading="lazy">
+              <span class="category-brand-name">Versace</span>
+              <span class="category-copy"><span>Rich & memorable</span><strong>Bold notes</strong></span>
+              <span class="circle-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="category-card category-fresh" href="./RDS/rdsindex.html#shop">
+              <img src="./RDS/img/canva.webp" alt="Canva Pro app icon" loading="lazy">
+              <span class="category-brand-name">Canva</span>
+              <span class="category-copy"><span>Design &amp; video</span><strong>Canva Pro</strong></span>
+              <span class="circle-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -85,12 +99,18 @@
             <p class="eyebrow">Always Avaliable For You</p>
             <h2 id="collection-title">Buy Your Vibes, <em>Not Products.</em></h2>
           </div>
+          <div class="category-filter">
+            <label for="productCategoryFilter">Categories</label>
+            <select id="productCategoryFilter">
+              <option value="" selected disabled hidden>Select category</option>
+              <option value="perfume">Purfume</option>
+              <option value="rds">Digital Product</option>
+            </select>
+          </div>
         </div>
-        <div class="product-grid">
-          <a class="product-card" href="./Purfume/purfumeindex.html">
-            <span class="product-image product-blue"><img src="./Purfume/img/VERSACE%20EROS%20EDP.webp" alt="Versace Eros EDP perfume bottle" loading="lazy"></span>
-            <span class="product-info"><span><strong>VERSACE EROS EDP</strong><small>Fresh · Aromatic · Warm</small></span><span class="product-arrow" aria-hidden="true">↗</span></span>
-          </a>
+        <div class="collection-products">
+          <div class="product-grid" id="featuredProducts"></div>
+          <nav class="product-pagination" id="productPagination" aria-label="Product pages" hidden></nav>
         </div>
       </div>
     </section>
@@ -155,7 +175,6 @@
       <a href="#our-mind">Our Mind</a>
     </nav>
     <small>© 2026 KodeX WebStore</small>
-    <small>Hi</small>
   </footer>
 </body>
 </html>

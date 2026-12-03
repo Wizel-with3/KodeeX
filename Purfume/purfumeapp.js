@@ -35,6 +35,7 @@ const productDialogDescription = $("productDialogDescription");
 const productDialogSuitableFor = $("productDialogSuitableFor");
 const languageButton = $("languageButton");
 const backButton = $("backButton");
+const perfumeCatalog = $("perfumeCatalog");
 
 const sizes = ["Size", "100 ml", "50 ml", "10 ml"];
 const imageDirectory = "./img/";
@@ -49,6 +50,22 @@ const uiTranslations = {
   en: {
     pageTitle: "KodeX Perfume",
     perfume: "Perfume",
+    collection: "Collection",
+    heroEyebrow: "THE ART OF A LASTING IMPRESSION",
+    heroTitleLine1: "A fragrance",
+    heroTitleLine2: "for every moment.",
+    heroDescription: "Explore a considered collection of iconic scents. Find the one that feels unmistakably yours.",
+    shopCollection: "Explore the collection",
+    highlightSelection: "A curated scent selection",
+    highlightSizes: "Three bottle sizes",
+    highlightOrder: "Price confirmed with your order",
+    collectionEyebrow: "THE COLLECTION",
+    collectionTitleLine1: "Find your next",
+    collectionTitleLine2: "favorite scent.",
+    collectionDescription: "Explore the fragrances, choose a bottle size, and send an order request when you are ready.",
+    priceOnRequest: "Price confirmed after request",
+    viewScent: "View scent",
+    selectScent: (name) => `View ${name}`,
     primaryNavigation: "Primary navigation",
     languageTitle: "English / Myanmar",
     goBack: "Go back",
@@ -90,6 +107,22 @@ const uiTranslations = {
   my: {
     pageTitle: "KodeX ရေမွှေး",
     perfume: "ရေမွှေး",
+    collection: "ရေမွှေးများ",
+    heroEyebrow: "ရနံ့တစ်ခု၊ ထာဝရအမှတ်တရတစ်ခု",
+    heroTitleLine1: "သင့်ရဲ့ရနံ့",
+    heroTitleLine2: "အခိုက်အတန့်တိုင်းအတွက်။",
+    heroDescription: "ထင်ရှားကျော်ကြားတဲ့ ရေမွှေးရနံ့တွေထဲက သင်နဲ့လိုက်ဖက်မယ့် ရနံ့ကို ရှာဖွေလိုက်ပါ။",
+    shopCollection: "ရေမွှေးများကို ကြည့်ရန်",
+    highlightSelection: "ရွေးချယ်ထားသော ရနံ့များ",
+    highlightSizes: "ပုလင်းအရွယ်အစား ၃ မျိုး",
+    highlightOrder: "အော်ဒါတင်ချိန်တွင် ဈေးနှုန်းအတည်ပြုမည်",
+    collectionEyebrow: "ရေမွှေးစုစည်းမှု",
+    collectionTitleLine1: "သင်နှစ်သက်မယ့်",
+    collectionTitleLine2: "ရနံ့ကို ရွေးချယ်ပါ။",
+    collectionDescription: "ရေမွှေးကိုရွေးပြီး ပုလင်းအရွယ်အစားသတ်မှတ်ပါ။ အဆင်သင့်ဖြစ်တဲ့အခါ အော်ဒါတောင်းဆိုနိုင်ပါတယ်။",
+    priceOnRequest: "အော်ဒါတင်ပြီးနောက် ဈေးနှုန်းအတည်ပြုမည်",
+    viewScent: "ရနံ့ကိုကြည့်ရန်",
+    selectScent: (name) => `${name} ရနံ့ကိုကြည့်ရန်`,
     primaryNavigation: "အဓိက လမ်းညွှန်",
     languageTitle: "အင်္ဂလိပ် / မြန်မာ",
     goBack: "နောက်သို့ ပြန်သွားရန်",
@@ -136,6 +169,29 @@ function applyLanguage() {
   const t = uiTranslations[currentLanguage];
   document.documentElement.lang = currentLanguage;
   document.title = t.pageTitle;
+  $("collectionNavLink").textContent = t.collection;
+  $("heroEyebrow").textContent = t.heroEyebrow;
+  $("heroTitleLine1").textContent = t.heroTitleLine1;
+  $("heroTitleLine2").textContent = t.heroTitleLine2;
+  $("heroDescription").textContent = t.heroDescription;
+  $("shopCollectionLabel").textContent = t.shopCollection;
+  $("highlightSelection").textContent = t.highlightSelection;
+  $("highlightSizes").textContent = t.highlightSizes;
+  $("highlightOrder").textContent = t.highlightOrder;
+  $("collectionEyebrow").textContent = t.collectionEyebrow;
+  $("collectionTitleLine1").textContent = t.collectionTitleLine1;
+  $("collectionTitleLine2").textContent = t.collectionTitleLine2;
+  $("collectionDescription").textContent = t.collectionDescription;
+  perfumeCatalog.querySelectorAll(".price-on-request").forEach((label) => {
+    label.textContent = t.priceOnRequest;
+  });
+  perfumeCatalog.querySelectorAll(".view-scent-label").forEach((label) => {
+    label.textContent = t.viewScent;
+  });
+  perfumeCatalog.querySelectorAll("[data-product-index]").forEach((button) => {
+    const product = products[Number(button.dataset.productIndex)];
+    button.setAttribute("aria-label", t.selectScent(product.name));
+  });
   languageButton.textContent = currentLanguage === "en" ? "EN" : "MM";
   languageButton.title = t.languageTitle;
   languageButton.setAttribute("aria-label", t.changeLanguage);
@@ -263,6 +319,56 @@ function updateSelectedOption() {
   dropdown.querySelectorAll(".product-option").forEach((option, index) => {
     option.setAttribute("aria-pressed", String(index === current));
   });
+  perfumeCatalog.querySelectorAll("[data-product-index]").forEach((option) => {
+    option.setAttribute("aria-pressed", String(Number(option.dataset.productIndex) === current));
+  });
+}
+
+function renderPerfumeCatalog() {
+  perfumeCatalog.replaceChildren(...products.map((product, index) => {
+    const card = document.createElement("article");
+    const button = document.createElement("button");
+    const imageWrap = document.createElement("span");
+    const thumbnail = document.createElement("img");
+    const content = document.createElement("span");
+    const name = document.createElement("strong");
+    const footer = document.createElement("span");
+    const priceNote = document.createElement("span");
+    const viewLabel = document.createElement("span");
+
+    card.className = "perfume-card";
+    button.className = "perfume-card-button";
+    button.type = "button";
+    button.dataset.productIndex = String(index);
+    button.setAttribute("aria-pressed", String(index === current));
+    button.setAttribute("aria-label", uiTranslations[currentLanguage].selectScent(product.name));
+    imageWrap.className = "perfume-card-image";
+    thumbnail.src = imageDirectory + encodeURI(product.file);
+    thumbnail.alt = "";
+    thumbnail.loading = "lazy";
+    content.className = "perfume-card-content";
+    name.className = "perfume-card-name";
+    name.textContent = product.name;
+    footer.className = "perfume-card-footer";
+    priceNote.className = "price-on-request";
+    priceNote.textContent = uiTranslations[currentLanguage].priceOnRequest;
+    viewLabel.className = "view-scent-label";
+    viewLabel.textContent = uiTranslations[currentLanguage].viewScent;
+
+    imageWrap.append(thumbnail);
+    footer.append(priceNote, viewLabel);
+    content.append(name, footer);
+    button.append(imageWrap, content);
+    button.addEventListener("click", () => {
+      showProduct(index);
+      $("productShowcase").scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "center"
+      });
+    });
+    card.append(button);
+    return card;
+  }));
 }
 
 function showProduct(index) {
@@ -497,6 +603,7 @@ dialogOrderButton.addEventListener("click", openCartOrderForm);
 
 loadCart();
 updateCart();
+renderPerfumeCatalog();
 
 languageButton.addEventListener("click", () => {
   currentLanguage = currentLanguage === "en" ? "my" : "en";

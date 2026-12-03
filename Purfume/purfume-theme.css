@@ -353,3 +353,655 @@
     width: min(190px, calc(100vw - 32px));
   }
 }
+
+.warm-theme .page {
+  width: min(1440px, calc(100% - 40px));
+  height: auto;
+  min-height: calc(100svh - 40px);
+  margin: 20px auto;
+  grid-template-rows: auto 1fr auto;
+  overflow: visible;
+  border-radius: 22px;
+}
+
+.warm-theme .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  min-height: 76px;
+  padding-inline: clamp(20px, 4vw, 56px);
+  border-radius: 22px 22px 0 0;
+  backdrop-filter: blur(18px);
+}
+
+.warm-theme .navbar {
+  gap: clamp(8px, 1.5vw, 18px);
+}
+
+.warm-theme .collection-link {
+  color: rgba(245, 240, 232, 0.78);
+  font-size: 12px;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.warm-theme .collection-link:hover {
+  color: #e2c89f;
+}
+
+.warm-theme .main {
+  display: block;
+  min-height: 0;
+  padding: 0 clamp(20px, 5vw, 72px) 76px;
+  background:
+    radial-gradient(ellipse at 75% 16%, rgba(201, 168, 120, 0.1), transparent 34%),
+    linear-gradient(180deg, rgba(33, 29, 24, 0.25), rgba(17, 16, 15, 0.08));
+}
+
+.warm-theme .shop-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 76px);
+  padding-block: clamp(42px, 7vw, 90px) clamp(58px, 8vw, 100px);
+}
+
+.warm-theme .hero-copy {
+  min-width: 0;
+  padding: 0;
+}
+
+.warm-theme .hero-eyebrow {
+  margin: 0 0 18px;
+  color: #c9a878;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+}
+
+.warm-theme .hero-copy h1,
+.warm-theme .collection-heading h2 {
+  margin: 0;
+  color: #f5f0e8;
+  font-family: "Cormorant Garamond", "Noto Sans Myanmar", Georgia, serif;
+  font-size: clamp(44px, 5.2vw, 76px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+.warm-theme .hero-copy h1 em,
+.warm-theme .collection-heading h2 em {
+  color: #d7b783;
+  font-weight: 400;
+}
+
+.warm-theme .hero-description {
+  max-width: 420px;
+  margin: 22px 0 26px;
+  color: rgba(245, 240, 232, 0.68);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.warm-theme .hero-cta {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 20px;
+  padding: 0 19px;
+  border: 1px solid rgba(201, 168, 120, 0.54);
+  border-radius: 999px;
+  background: linear-gradient(145deg, rgba(201, 168, 120, 0.18), rgba(201, 168, 120, 0.06));
+  color: #f5f0e8;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.warm-theme .hero-cta:hover {
+  background: rgba(201, 168, 120, 0.26);
+  color: #fffaf0;
+  transform: translateY(-2px);
+}
+
+.warm-theme .hero-cta i {
+  color: #d7b783;
+}
+
+.warm-theme .hero-highlights {
+  display: grid;
+  gap: 11px;
+  margin-top: 35px;
+}
+
+.warm-theme .hero-highlights > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(245, 240, 232, 0.68);
+  font-size: 11px;
+}
+
+.warm-theme .hero-highlights i {
+  width: 18px;
+  color: #c9a878;
+  text-align: center;
+}
+
+.warm-theme .hero-showcase {
+  min-width: 0;
+  padding: clamp(16px, 2.2vw, 28px);
+  border: 1px solid rgba(201, 168, 120, 0.2);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(201, 168, 120, 0.09), transparent 58%),
+    linear-gradient(145deg, rgba(245, 240, 232, 0.065), rgba(17, 16, 15, 0.36));
+  box-shadow: inset 0 1px 0 rgba(245, 240, 232, 0.08), 0 24px 60px rgba(0, 0, 0, 0.2);
+}
+
+.warm-theme .controls {
+  display: flex;
+  grid-template: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 12px;
+}
+
+.warm-theme .top-actions {
+  position: static;
+}
+
+.warm-theme .control-text,
+.warm-theme .control-chevron,
+.warm-theme .action-text {
+  display: inline;
+}
+
+.warm-theme #categoryButton {
+  width: auto;
+  min-width: 118px;
+  padding-inline: 14px;
+  gap: 9px;
+  font-size: 12px;
+}
+
+.warm-theme .stage {
+  min-height: 470px;
+  overflow: hidden;
+  border: 1px solid rgba(201, 168, 120, 0.14);
+  border-radius: 15px;
+  background:
+    radial-gradient(ellipse at 50% 52%, rgba(201, 168, 120, 0.08), transparent 55%),
+    rgba(10, 10, 9, 0.28);
+}
+
+.warm-theme .stage::before {
+  width: min(420px, 72%);
+  height: min(420px, 72%);
+}
+
+.warm-theme .product-wrap {
+  width: min(620px, 82%);
+  min-height: 440px;
+  gap: 18px;
+}
+
+.warm-theme .product {
+  max-width: 76%;
+  max-height: 360px;
+  object-fit: contain;
+}
+
+.warm-theme .product-label {
+  max-width: 86%;
+  padding: 8px 18px;
+  border-color: rgba(201, 168, 120, 0.4);
+  background: rgba(17, 16, 15, 0.58);
+  font-size: 17px;
+}
+
+.warm-theme .arrow.left {
+  left: 4%;
+}
+
+.warm-theme .arrow.right {
+  right: 4%;
+}
+
+.warm-theme .purchase-dock {
+  min-height: 62px;
+  padding: 14px 4px 0;
+}
+
+.warm-theme .icon-action {
+  width: auto;
+  padding-inline: 15px;
+}
+
+.warm-theme .collection-section {
+  padding-top: clamp(52px, 7vw, 86px);
+  border-top: 1px solid rgba(201, 168, 120, 0.16);
+}
+
+.warm-theme .collection-heading {
+  max-width: 650px;
+  margin-bottom: 30px;
+}
+
+.warm-theme .collection-heading .hero-eyebrow {
+  margin-bottom: 12px;
+}
+
+.warm-theme .collection-heading h2 {
+  font-size: clamp(36px, 4vw, 54px);
+  line-height: 1.06;
+}
+
+.warm-theme .collection-heading > p:last-child {
+  max-width: 560px;
+  margin: 14px 0 0;
+  color: rgba(245, 240, 232, 0.62);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.warm-theme .perfume-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.warm-theme .perfume-card {
+  min-width: 0;
+}
+
+.warm-theme .perfume-card-button {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(201, 168, 120, 0.2);
+  border-radius: 15px;
+  background: rgba(245, 240, 232, 0.035);
+  color: #f5f0e8;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.warm-theme .perfume-card-button:hover,
+.warm-theme .perfume-card-button[aria-pressed="true"] {
+  border-color: rgba(201, 168, 120, 0.68);
+  background: rgba(201, 168, 120, 0.08);
+}
+
+.warm-theme .perfume-card-button:hover {
+  transform: translateY(-3px);
+}
+
+.warm-theme .perfume-card-image {
+  display: grid;
+  aspect-ratio: 1.24;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 56%, rgba(201, 168, 120, 0.12), transparent 48%),
+    linear-gradient(145deg, rgba(245, 240, 232, 0.06), rgba(10, 10, 9, 0.22));
+}
+
+.warm-theme .perfume-card-image img {
+  width: 72%;
+  height: 82%;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 14px rgba(0, 0, 0, 0.45));
+  transition: transform 260ms ease;
+}
+
+.warm-theme .perfume-card-button:hover .perfume-card-image img {
+  transform: scale(1.05);
+}
+
+.warm-theme .perfume-card-content {
+  display: grid;
+  min-height: 104px;
+  gap: 18px;
+  padding: 15px 16px;
+}
+
+.warm-theme .perfume-card-name {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #f5f0e8;
+  font-family: "Cormorant Garamond", "Noto Sans Myanmar", Georgia, serif;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.2;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.warm-theme .perfume-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.warm-theme .price-on-request {
+  color: rgba(245, 240, 232, 0.52);
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.warm-theme .view-scent-label {
+  flex: 0 0 auto;
+  color: #d7b783;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.warm-theme .footer {
+  min-height: 76px;
+  padding-inline: clamp(18px, 4vw, 56px);
+  border-radius: 0 0 22px 22px;
+}
+
+@media (max-width: 1050px) {
+  .warm-theme .shop-hero {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 28px;
+  }
+
+  .warm-theme .stage {
+    min-height: 410px;
+  }
+
+  .warm-theme .product-wrap {
+    min-height: 380px;
+  }
+
+  .warm-theme .perfume-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .warm-theme .page {
+    width: calc(100% - 24px);
+    margin: 12px auto;
+    border-radius: 16px;
+  }
+
+  .warm-theme .topbar {
+    min-height: 66px;
+    padding-inline: 18px;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .warm-theme .main {
+    padding: 0 18px 56px;
+  }
+
+  .warm-theme .shop-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-block: 48px 58px;
+  }
+
+  .warm-theme .hero-copy {
+    max-width: 620px;
+  }
+
+  .warm-theme .hero-copy h1 {
+    font-size: clamp(46px, 9vw, 68px);
+  }
+
+  .warm-theme .hero-highlights {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .warm-theme .hero-highlights > span {
+    align-items: flex-start;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .warm-theme .hero-showcase {
+    padding: 16px;
+  }
+
+  .warm-theme .stage {
+    min-height: min(76vw, 470px);
+  }
+
+  .warm-theme .product-wrap {
+    min-height: min(72vw, 420px);
+  }
+
+  .warm-theme .product {
+    max-height: 300px;
+  }
+
+  .warm-theme .purchase-dock .action-text {
+    display: none;
+  }
+
+  .warm-theme .icon-action {
+    width: 42px;
+    padding-inline: 0;
+  }
+
+  .warm-theme .collection-section {
+    padding-top: 52px;
+  }
+
+  .warm-theme .footer {
+    min-height: 68px;
+    padding-inline: 14px;
+    border-radius: 0 0 16px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .warm-theme .page {
+    width: calc(100% - 12px);
+    margin: 6px auto;
+    border-radius: 12px;
+  }
+
+  .warm-theme .topbar {
+    min-height: 62px;
+    gap: 8px;
+    padding-inline: 12px;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .warm-theme .brand {
+    gap: 6px;
+    font-size: 21px;
+  }
+
+  .warm-theme .brand em {
+    padding-left: 6px;
+    font-size: 0.48em;
+  }
+
+  .warm-theme .navbar {
+    gap: 6px;
+  }
+
+  .warm-theme .collection-link {
+    font-size: 10px;
+  }
+
+  .warm-theme .back-button,
+  .warm-theme .language-button {
+    width: 34px;
+    height: 30px;
+    font-size: 10px;
+  }
+
+  .warm-theme .main {
+    padding-inline: 12px;
+    padding-bottom: 42px;
+  }
+
+  .warm-theme .shop-hero {
+    gap: 26px;
+    padding-block: 38px 44px;
+  }
+
+  .warm-theme .hero-eyebrow {
+    margin-bottom: 12px;
+    font-size: 8px;
+  }
+
+  .warm-theme .hero-copy h1 {
+    font-size: clamp(40px, 12vw, 56px);
+  }
+
+  .warm-theme .hero-description {
+    margin-block: 16px 20px;
+    font-size: 12px;
+  }
+
+  .warm-theme .hero-highlights {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+    margin-top: 23px;
+  }
+
+  .warm-theme .hero-highlights > span {
+    align-items: center;
+    font-size: 10px;
+  }
+
+  .warm-theme .hero-showcase {
+    padding: 11px;
+    border-radius: 15px;
+  }
+
+  .warm-theme .controls {
+    padding: 0 1px 10px;
+  }
+
+  .warm-theme #categoryButton {
+    min-width: 0;
+    padding-inline: 10px;
+    font-size: 11px;
+  }
+
+  .warm-theme .stage {
+    min-height: 350px;
+  }
+
+  .warm-theme .product-wrap {
+    min-height: 320px;
+    width: 78%;
+  }
+
+  .warm-theme .product {
+    max-width: 84%;
+    max-height: 245px;
+  }
+
+  .warm-theme .product-label {
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+
+  .warm-theme .arrow {
+    width: 34px;
+    height: 34px;
+  }
+
+  .warm-theme .purchase-dock {
+    gap: 8px;
+    padding-top: 12px;
+  }
+
+  .warm-theme .cart-text-button {
+    min-width: 92px;
+    padding-inline: 9px;
+    font-size: 10px;
+  }
+
+  .warm-theme .checkout-actions {
+    gap: 6px;
+  }
+
+  .warm-theme .collection-heading h2 {
+    font-size: clamp(31px, 9vw, 42px);
+  }
+
+  .warm-theme .perfume-grid {
+    gap: 10px;
+  }
+
+  .warm-theme .perfume-card-image {
+    aspect-ratio: 0.9;
+  }
+
+  .warm-theme .perfume-card-content {
+    min-height: 116px;
+    gap: 12px;
+    padding: 11px 10px;
+  }
+
+  .warm-theme .perfume-card-name {
+    font-size: 15px;
+  }
+
+  .warm-theme .perfume-card-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .warm-theme .price-on-request,
+  .warm-theme .view-scent-label {
+    font-size: 9px;
+  }
+
+  .warm-theme .footer {
+    min-height: 60px;
+    border-radius: 0 0 12px 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .warm-theme .collection-link {
+    display: none;
+  }
+
+  .warm-theme .brand {
+    font-size: 19px;
+  }
+
+  .warm-theme .stage {
+    min-height: 310px;
+  }
+
+  .warm-theme .product-wrap {
+    min-height: 285px;
+  }
+
+  .warm-theme .product {
+    max-height: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .warm-theme .hero-cta,
+  .warm-theme .perfume-card-button,
+  .warm-theme .perfume-card-image img {
+    transition: none;
+  }
+}

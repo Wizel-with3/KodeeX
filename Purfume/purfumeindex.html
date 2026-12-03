@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../library/bootstrap/css/bootstrap.min.css">
   <link rel="stylesheet" href="../assets/fontawesome/css/all.min.css">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./purfume-theme.css">
@@ -17,6 +18,7 @@
     <header class="topbar">
       <div class="brand"><span class="brand-mark" aria-hidden="true"></span>KodeX <em>Perfume</em></div>
       <nav class="navbar" id="primaryNavigation" aria-label="Primary navigation">
+        <a class="collection-link" id="collectionNavLink" href="#collection">Collection</a>
         <button
           class="pill back-button"
           type="button"
@@ -35,66 +37,89 @@
     </header>
 
     <main class="main">
-      <div class="controls">
-        <div class="size-dropdown-wrap">
-          <button
-            class="pill"
-            type="button"
-            id="sizeButton"
-            aria-expanded="false"
-            aria-controls="sizeDropdown"
-            aria-label="Choose size"
-            title="Choose size"
+      <section class="shop-hero" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" id="heroEyebrow">THE ART OF A LASTING IMPRESSION</p>
+          <h1 id="heroTitle"><span id="heroTitleLine1">A fragrance</span><br><em id="heroTitleLine2">for every moment.</em></h1>
+          <p class="hero-description" id="heroDescription">Explore a considered collection of iconic scents. Find the one that feels unmistakably yours.</p>
+          <a class="hero-cta" id="shopCollectionLink" href="#collection"><span id="shopCollectionLabel">Explore the collection</span><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+          <div class="hero-highlights" aria-label="Shopping details">
+            <span><i class="fa-solid fa-spray-can-sparkles" aria-hidden="true"></i><span id="highlightSelection">A curated scent selection</span></span>
+            <span><i class="fa-solid fa-ruler-horizontal" aria-hidden="true"></i><span id="highlightSizes">Three bottle sizes</span></span>
+            <span><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><span id="highlightOrder">Price confirmed with your order</span></span>
+          </div>
+        </div>
+
+        <div class="hero-showcase">
+          <div class="controls">
+            <div class="size-dropdown-wrap">
+              <button
+                class="pill"
+                type="button"
+                id="sizeButton"
+                aria-expanded="false"
+                aria-controls="sizeDropdown"
+                aria-label="Choose size"
+                title="Choose size"
               ><i class="fa-solid fa-ruler-horizontal size-icon" aria-hidden="true"></i><span id="sizeText">Size</span></button>
               <div class="size-dropdown" id="sizeDropdown" aria-label="Bottle size" aria-hidden="true" inert>
-            <button type="button" class="size-option" data-size="100 ml">100 ml</button>
-            <button type="button" class="size-option" data-size="50 ml">50 ml</button>
-            <button type="button" class="size-option" data-size="10 ml">10 ml</button>
+                <button type="button" class="size-option" data-size="100 ml">100 ml</button>
+                <button type="button" class="size-option" data-size="50 ml">50 ml</button>
+                <button type="button" class="size-option" data-size="10 ml">10 ml</button>
+              </div>
+            </div>
+            <div class="top-actions">
+              <div class="dropdown-wrap">
+                <button
+                  class="pill"
+                  type="button"
+                  id="categoryButton"
+                  aria-expanded="false"
+                  aria-controls="productDropdown"
+                  aria-label="Choose perfume"
+                  title="Choose perfume"
+                ><i class="fa-solid fa-spray-can-sparkles" aria-hidden="true"></i><span class="control-text" id="categoryText">Perfume</span><i class="fa-solid fa-chevron-down control-chevron" aria-hidden="true"></i></button>
+                <div
+                  class="product-dropdown"
+                  id="productDropdown"
+                  aria-label="Perfume items"
+                  aria-hidden="true"
+                  inert
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <section class="stage" id="productShowcase" aria-label="Perfume showcase">
+            <button class="arrow left" type="button" id="previous" aria-label="Previous perfume"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+            <div class="product-wrap">
+              <div class="product-label" id="productLabel" aria-live="polite">VERSACE EROS EDP</div>
+              <img class="product" id="productImage" src="./img/VERSACE EROS EDP.webp" alt="Versace Eros EDP perfume bottle" role="button" tabindex="0" aria-label="View perfume details">
+            </div>
+            <button class="arrow right" type="button" id="next" aria-label="Next perfume"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+          </section>
+
+          <div class="purchase-dock">
+            <button class="purchase-button add-to-cart cart-text-button" type="button" id="yourCartButton" disabled aria-label="Your Cart" title="Your Cart">
+              <span>Your Cart</span><span class="cart-count" id="cartCount" aria-label="0 items in cart">0</span>
+            </button>
+            <div class="checkout-actions">
+              <button class="purchase-button order-button icon-action" type="button" id="orderButton" aria-label="Order" title="Order"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><span class="action-text">Order</span></button>
+              <button class="purchase-button add-to-cart icon-action" type="button" id="addToCart" aria-label="Add to Cart" title="Add to Cart"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i><span class="action-text">Add to Cart</span></button>
+            </div>
+            <p class="cart-status" id="cartStatus" aria-live="polite" role="status"></p>
           </div>
         </div>
-        <div class="top-actions">
-          <div class="dropdown-wrap">
-            <button
-              class="pill"
-              type="button"
-              id="categoryButton"
-              aria-expanded="false"
-              aria-controls="productDropdown"
-              aria-label="Choose perfume"
-              title="Choose perfume"
-            ><i class="fa-solid fa-spray-can-sparkles" aria-hidden="true"></i><span class="control-text" id="categoryText">Perfume</span><i class="fa-solid fa-chevron-down control-chevron" aria-hidden="true"></i></button>
-            <div
-              class="product-dropdown"
-              id="productDropdown"
-              aria-label="Perfume items"
-              aria-hidden="true"
-              inert
-            ></div>
-          </div>
-        </div>
-      </div>
-
-      <section class="stage" id="productShowcase" aria-label="Perfume showcase">
-        <button class="arrow left" type="button" id="previous" aria-label="Previous perfume"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-
-        <div class="product-wrap">
-          <div class="product-label" id="productLabel" aria-live="polite">VERSACE EROS EDP</div>
-          <img class="product" id="productImage" src="./img/VERSACE EROS EDP.webp" alt="Versace Eros EDP perfume bottle" role="button" tabindex="0" aria-label="View perfume details">
-        </div>
-
-        <button class="arrow right" type="button" id="next" aria-label="Next perfume"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
       </section>
 
-      <div class="purchase-dock">
-        <button class="purchase-button add-to-cart cart-text-button" type="button" id="yourCartButton" disabled aria-label="Your Cart" title="Your Cart">
-          <span>Your Cart</span><span class="cart-count" id="cartCount" aria-label="0 items in cart">0</span>
-        </button>
-        <div class="checkout-actions">
-          <button class="purchase-button order-button icon-action" type="button" id="orderButton" aria-label="Order" title="Order"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><span class="action-text">Order</span></button>
-          <button class="purchase-button add-to-cart icon-action" type="button" id="addToCart" aria-label="Add to Cart" title="Add to Cart"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i><span class="action-text">Add to Cart</span></button>
+      <section class="collection-section" id="collection" aria-labelledby="collectionTitle">
+        <div class="collection-heading">
+          <p class="hero-eyebrow" id="collectionEyebrow">THE COLLECTION</p>
+          <h2 id="collectionTitle"><span id="collectionTitleLine1">Find your next</span> <em id="collectionTitleLine2">favorite scent.</em></h2>
+          <p id="collectionDescription">Explore the fragrances, choose a bottle size, and send an order request when you are ready.</p>
         </div>
-        <p class="cart-status" id="cartStatus" aria-live="polite" role="status"></p>
-      </div>
+        <div class="perfume-grid" id="perfumeCatalog" aria-live="polite"></div>
+      </section>
     </main>
 
     <footer class="footer">
@@ -150,6 +175,8 @@
     </div>
   </dialog>
 
+  <script src="../library/jquery/jquery.min.js" defer></script>
+  <script src="../library/bootstrap/js/bootstrap.bundle.min.js" defer></script>
   <script src="./purfumeapp.js" defer></script>
 </body>
 </html>

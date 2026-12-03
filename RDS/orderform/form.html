@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="my" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form to Telegram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../library/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../../assets/fontawesome/css/all.min.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "DM Sans", "Noto Sans Myanmar", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 24px 16px;
+      background: #faf9fc;
+      color: #211d28;
+    }
+
+    #contactForm {
+      width: 100%;
+      max-width: 640px;
+      padding: 24px;
+      border: 1px solid #e4deeb;
+      border-radius: 16px;
+      background: #ffffff;
+      box-shadow: 0 12px 36px rgba(49, 31, 74, 0.09);
+    }
+
+    .form-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #e4deeb;
+    }
+
+    .close-form-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      min-height: 36px;
+      padding: 0;
+      border: 1px solid #d7cde5;
+      border-radius: 999px;
+      background: #f6f2fb;
+      color: #6842ad;
+      cursor: pointer;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
+    }
+
+    .close-form-button i {
+      font-size: 15px;
+    }
+
+    .close-form-button:hover {
+      border-color: #e34b65;
+      background: #fff1f3;
+      color: #c83d56;
+    }
+
+    .close-form-icon {
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    .form-section {
+      min-width: 0;
+      margin: 0;
+      padding: 0 0 20px;
+      border: 0;
+      border-bottom: 1px solid #e4deeb;
+    }
+
+    .form-section + .form-section {
+      margin-top: 20px;
+    }
+
+    .form-section legend {
+      float: none;
+      width: auto;
+      margin: 0 0 14px;
+      padding: 0;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: "Space Grotesk", "Noto Sans Myanmar", sans-serif;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .form-row > div {
+      min-width: 0;
+      margin-bottom: 0;
+    }
+
+    label {
+      display: inline-block;
+      margin-bottom: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #342d40;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid #d7cde5;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #27222f;
+      font: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input {
+      height: 42px;
+      padding: 0 12px;
+      border-top: none;
+    }
+
+    textarea {
+      min-height: 80px;
+      padding: 10px 12px;
+      resize: vertical;
+    }
+
+    #orderDetails {
+      min-height: 136px;
+      resize: vertical;
+      background: #f6f2fb;
+      color: #51475f;
+      cursor: default;
+    }
+
+    #note {
+      min-height: 104px;
+    }
+
+    .field-help {
+      display: block;
+      margin-top: 6px;
+      color: #716a7c;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .admin-kpay-account {
+      margin: 0 0 16px;
+      padding: 14px 16px;
+      border: 1px solid #d7c5f0;
+      border-radius: 10px;
+      background: #f7f3fb;
+    }
+
+    .admin-kpay-account h3 {
+      margin: 0 0 6px;
+      color: #6842ad;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .admin-kpay-account p {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0;
+      color: #625a6d;
+      font-size: 14px;
+    }
+
+    .admin-kpay-account strong {
+      color: #7543e8;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+    }
+
+    .payment-amount {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 16px;
+      padding: 13px 16px;
+      border: 1px solid #9c79dc;
+      border-radius: 8px;
+      background: #f1ebfa;
+      color: #39294d;
+      box-shadow: 0 0 0 3px rgba(117, 67, 232, 0.08), 0 0 18px rgba(117, 67, 232, 0.12);
+    }
+
+    .payment-amount[hidden] {
+      display: none;
+    }
+
+    .payment-amount span {
+      font-weight: 700;
+    }
+
+    .payment-amount strong {
+      color: #6842ad;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    input[type="file"] {
+      height: auto;
+      padding: 8px;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #7543e8;
+      box-shadow: 0 0 0 3px rgba(117, 67, 232, 0.14);
+    }
+
+    #kpayPreview {
+      display: none;
+      width: auto;
+      max-width: 100%;
+      max-height: 240px;
+      margin-top: 10px;
+      border: 1px solid #e4deeb;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    #kpayCheck {
+      display: none;
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    #kpayCheck.valid {
+      color: #6842ad;
+    }
+
+    #kpayCheck.invalid {
+      color: #d74762;
+    }
+
+    #submitBtn {
+      width: 100%;
+      min-height: 48px;
+      margin-top: 20px;
+      border: 0;
+      border-radius: 8px;
+      background: linear-gradient(110deg, #713fe0, #9b42db);
+      color: #ffffff;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 600;
+      box-shadow: 0 8px 22px rgba(117, 67, 232, 0.24);
+      transition: background 0.2s, opacity 0.2s, transform 0.2s;
+    }
+
+    #submitBtn:hover {
+      background: linear-gradient(110deg, #8652f2, #b146e3);
+      transform: translateY(-1px);
+    }
+
+    #submitBtn:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    #status {
+      width: 100%;
+      max-width: 640px;
+      margin: 12px auto 0;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    html[data-theme="dark"] body {
+      background: #0d0b12;
+      color: #f4f0fa;
+    }
+
+    html[data-theme="dark"] #contactForm {
+      border-color: #2b2634;
+      background: #15121c;
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.34);
+    }
+
+    html[data-theme="dark"] .form-toolbar {
+      border-bottom-color: #2b2634;
+    }
+
+    html[data-theme="dark"] .close-form-button {
+      border-color: #51465f;
+      background: #211a2d;
+      color: #ddd4eb;
+    }
+
+    html[data-theme="dark"] .close-form-button:hover {
+      border-color: #ff4d65;
+      background: #34202b;
+      color: #ff8794;
+    }
+
+    html[data-theme="dark"] label {
+      color: #e5dcf5;
+    }
+
+    html[data-theme="dark"] .form-section {
+      border-bottom-color: #2b2634;
+    }
+
+    html[data-theme="dark"] input,
+    html[data-theme="dark"] textarea {
+      border-color: #51465f;
+      background: #0d0b12;
+      color: #f4f0fa;
+    }
+
+    html[data-theme="dark"] #kpayPreview {
+      border-color: #51465f;
+    }
+
+    html[data-theme="dark"] #orderDetails {
+      background: #211a2d;
+      color: #ddd4eb;
+    }
+
+    html[data-theme="dark"] .field-help {
+      color: #a49cac;
+    }
+
+    html[data-theme="dark"] .admin-kpay-account {
+      border-color: #5e3b90;
+      background: #21182f;
+    }
+
+    html[data-theme="dark"] .admin-kpay-account h3 {
+      color: #c6a5ff;
+    }
+
+    html[data-theme="dark"] .admin-kpay-account p {
+      color: #c5bccf;
+    }
+
+    html[data-theme="dark"] .admin-kpay-account strong {
+      color: #ff8794;
+    }
+
+    html[data-theme="dark"] .payment-amount {
+      border-color: #7543e8;
+      background: #24192f;
+      color: #e8def5;
+      box-shadow: 0 0 0 3px rgba(117, 67, 232, 0.18), 0 0 18px rgba(117, 67, 232, 0.2);
+    }
+
+    html[data-theme="dark"] .payment-amount strong {
+      color: #d0b2ff;
+    }
+
+    html[data-theme="dark"] #submitBtn {
+      background: linear-gradient(110deg, #713fe0, #9b42db);
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] #submitBtn:hover {
+      background: linear-gradient(110deg, #8652f2, #b146e3);
+    }
+
+    @media (max-width: 520px) {
+      body {
+        align-items: start;
+        padding: 16px 12px;
+      }
+
+      #contactForm {
+        padding: 20px 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <form id="contactForm">
+    <div class="form-toolbar">
+      <button class="close-form-button" id="closeForm" type="button" aria-label="Close form" title="Close form">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <fieldset class="form-section">
+      <legend data-i18n="senderSection">Sender details</legend>
+      <div class="form-row">
+        <div>
+          <label for="senderName" data-i18n="senderName">Sender:</label>
+          <input type="text" id="senderName" name="senderName" autocomplete="name" required>
+        </div>
+        <div>
+          <label for="senderPhone" data-i18n="senderPhone">Sender phone number:</label>
+          <input type="tel" id="senderPhone" name="senderPhone" autocomplete="tel" required>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="form-section">
+      <legend data-i18n="recipientSection">Recipient details</legend>
+      <div class="form-row">
+        <div>
+          <label for="recipientName" data-i18n="recipientName">Recipient:</label>
+          <input type="text" id="recipientName" name="recipientName" autocomplete="shipping name" required>
+        </div>
+        <div>
+          <label for="recipientPhone" data-i18n="recipientPhone">Recipient phone number:</label>
+          <input type="tel" id="recipientPhone" name="recipientPhone" autocomplete="shipping tel" required>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="form-section">
+      <legend data-i18n="deliverySection">Delivery address</legend>
+      <label for="address" data-i18n="address">Address:</label>
+      <textarea id="address" name="address" rows="3" autocomplete="shipping street-address"
+        aria-describedby="addressHelp" required></textarea>
+      <small id="addressHelp" class="field-help" data-i18n="addressHelp">
+        Enter the full delivery address, including township and city.
+      </small>
+    </fieldset>
+
+    <fieldset class="form-section">
+      <legend data-i18n="orderSection">Order details</legend>
+      <label for="orderDetails" data-i18n="orderDetailsLabel">Selected items (read-only)</label>
+      <textarea id="orderDetails" rows="5" readonly aria-describedby="orderDetailsHelp"></textarea>
+      <small id="orderDetailsHelp" class="field-help" data-i18n="orderDetailsHelp">
+        Items are generated from your cart selection; the total appears below.
+      </small>
+    </fieldset>
+
+    <fieldset class="form-section">
+      <legend data-i18n="noteSection">Note</legend>
+      <label for="note" data-i18n="noteLabel">Note (optional)</label>
+      <textarea id="note" name="message" rows="4" maxlength="1000"
+        placeholder="Add delivery instructions or other notes..." data-i18n-placeholder="notePlaceholder"></textarea>
+    </fieldset>
+
+    <fieldset class="form-section">
+      <legend data-i18n="paymentSection">Payment</legend>
+      <div id="paymentAmountBox" class="payment-amount" role="status" aria-live="polite" hidden>
+        <span data-i18n="paymentTotal">Payment amount:</span>
+        <strong id="paymentAmount"></strong>
+      </div>
+      <div class="admin-kpay-account" role="group" aria-labelledby="adminKpayAccountTitle">
+        <h3 id="adminKpayAccountTitle" data-i18n="adminKpayAccount">Admin KPay Account</h3>
+        <p>
+          <span data-i18n="adminKpayNumber">KPay Number:</span>
+          <strong>091234567</strong>
+        </p>
+      </div>
+      <label for="kpayReceipt" data-i18n="receipt">KPay receipt image (choose from photos):</label>
+      <input type="file" id="kpayReceipt" name="kpayReceipt" accept="image/jpeg,image/png" required>
+      <small class="field-help" data-i18n="receiptHelp">
+        Upload a clear JPG or PNG image (500 px minimum, 10 MB maximum).
+      </small>
+      <img id="kpayPreview" alt="KPay receipt preview" data-i18n-alt="receiptPreview">
+      <p id="kpayCheck" role="status" aria-live="polite"></p>
+    </fieldset>
+
+    <button type="submit" id="submitBtn" data-i18n="order">Order</button>
+  </form>
+
+  <p id="status"></p>
+
+  <script src="../../library/jquery/jquery.min.js"></script>
+  <script src="../../library/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const formTranslations = {
+      en: {
+        senderSection: "Sender details",
+        recipientSection: "Recipient details",
+        deliverySection: "Delivery address",
+        orderSection: "Order details",
+        noteSection: "Note",
+        paymentSection: "Payment",
+        adminKpayAccount: "Admin KPay Account",
+        adminKpayNumber: "KPay Number:",
+        senderName: "Sender:",
+        senderPhone: "Sender phone number:",
+        recipientName: "Recipient:",
+        recipientPhone: "Recipient phone number:",
+        address: "Address:",
+        addressHelp: "Enter the full delivery address, including township and city.",
+        orderDetailsLabel: "Selected items (read-only)",
+        orderDetailsHelp: "Items are generated from your cart selection; the total appears below.",
+        noteLabel: "Note (optional)",
+        notePlaceholder: "Add delivery instructions or other notes...",
+        receipt: "KPay receipt image (choose from photos):",
+        receiptHelp: "Upload a clear JPG or PNG image (500 px minimum, 10 MB maximum).",
+        receiptPreview: "KPay receipt preview",
+        order: "Order",
+        noCart: "No items were found for this order. Return to the shop and try again.",
+        cartError: "Could not read the saved cart. Return to the shop and try again.",
+        cartTitle: "KODEX order:",
+        quantity: "Qty:",
+        sending: "Sending to admin...",
+        photoCaption: "KPay payment receipt",
+        success: "✅ The admin team will contact you after reviewing your order.",
+        failed: "Failed: ",
+        unknownError: "Unknown error",
+        error: "Error: ",
+        networkError: "A network error occurred.",
+        photoError: "Could not send the image.",
+        slipChecking: "Checking slip...",
+        slipValid: "Basic checks passed. Admin must verify authenticity.",
+        slipInvalidType: "Please upload a JPG or PNG image.",
+        slipInvalidSize: "The image is too small or too large.",
+        slipDuplicate: "This KPay slip has already been submitted.",
+        slipUnreadable: "Could not read this image.",
+        slipVerification: "KPay slip verification: Basic checks passed; admin must verify manually.",
+        paymentTotal: "Payment amount:",
+      },
+      my: {
+        senderSection: "ပို့သူအချက်အလက်",
+        recipientSection: "လက်ခံသူအချက်အလက်",
+        deliverySection: "ပို့ဆောင်ရမည့် လိပ်စာ",
+        orderSection: "အော်ဒါအသေးစိတ်",
+        noteSection: "မှတ်ချက်",
+        paymentSection: "ငွေပေးချေမှု",
+        adminKpayAccount: "Admin KPay Account",
+        adminKpayNumber: "KPay ဖုန်းနံပါတ်:",
+        senderName: "ပို့သူ:",
+        senderPhone: "ပို့သူဖုန်းနံပါတ်:",
+        recipientName: "လက်ခံသူ:",
+        recipientPhone: "လက်ခံသူဖုန်းနံပါတ်:",
+        address: "လိပ်စာ:",
+        addressHelp: "ပို့ဆောင်ရန် မြို့နယ်နှင့် မြို့အပါအဝင် လိပ်စာအပြည့်အစုံကို ရိုက်ထည့်ပါ။",
+        orderDetailsLabel: "ရွေးချယ်ထားသောပစ္စည်းများ (ပြင်ဆင်၍မရပါ)",
+        orderDetailsHelp: "ဈေးခြင်းမှ ရွေးထားသောပစ္စည်းများကို အလိုအလျောက် ပြထားပြီး၊ စုစုပေါင်းတန်ဖိုးကို အောက်တွင် ဖော်ပြထားပါသည်။",
+        noteLabel: "မှတ်ချက် (မဖြစ်မနေမဟုတ်ပါ)",
+        notePlaceholder: "ပို့ဆောင်ရေးညွှန်ကြားချက် သို့မဟုတ် အခြားမှတ်ချက် ရေးပါ...",
+        receipt: "KPay ငွေလွှဲပြေစာပုံ (ဓာတ်ပုံများမှ ရွေးပါ):",
+        receiptHelp: "ကြည်လင်သော JPG သို့မဟုတ် PNG ပုံကို တင်ပါ (အနည်းဆုံး 500 px၊ အများဆုံး 10 MB)။",
+        receiptPreview: "KPay ငွေလွှဲပြေစာ အကြိုမြင်ကွင်း",
+        order: "အော်ဒါတင်မည်",
+        noCart: "အော်ဒါတင်ရန် ပစ္စည်းမတွေ့ပါ။ ဆိုင်သို့ပြန်ပြီး ထပ်ကြိုးစားပါ။",
+        cartError: "သိမ်းထားသော ဈေးခြင်းကို ဖတ်မရပါ။ ဆိုင်သို့ပြန်ပြီး ထပ်ကြိုးစားပါ။",
+        cartTitle: "KODEX အော်ဒါ:",
+        quantity: "အရေအတွက်:",
+        sending: "အက်ဒမင်ထံ ပို့နေသည်...",
+        photoCaption: "KPay ငွေလွှဲပြေစာ",
+        success: "✅ အက်ဒမင်မှ အော်ဒါကို စစ်ဆေးပြီးနောက် ဆက်သွယ်ပေးပါမည်။",
+        failed: "မအောင်မြင်ပါ: ",
+        unknownError: "မသိရှိသော အမှား",
+        error: "အမှား: ",
+        networkError: "ကွန်ရက်အမှား ဖြစ်ပွားခဲ့သည်။",
+        photoError: "ပုံပို့၍ မရပါ။",
+        slipChecking: "ငွေလွှဲပြေစာ စစ်ဆေးနေသည်...",
+        slipValid: "အခြေခံစစ်ဆေးချက် အောင်မြင်သည်။ အမှန်တကယ်ဖြစ်ကြောင်း အက်ဒမင် အတည်ပြုရမည်။",
+        slipInvalidType: "JPG သို့မဟုတ် PNG ပုံကိုသာ တင်ပါ။",
+        slipInvalidSize: "ပုံအရွယ်အစား သေးလွန်းသည် သို့မဟုတ် ကြီးလွန်းသည်။",
+        slipDuplicate: "ဤ KPay ငွေလွှဲပြေစာကို အရင်တင်ထားပြီးဖြစ်သည်။",
+        slipUnreadable: "ဤပုံကို ဖတ်မရပါ။",
+        slipVerification: "KPay ငွေလွှဲပြေစာကို အခြေခံစစ်ဆေးပြီးပါပြီ။ အက်ဒမင်မှ ကိုယ်တိုင်အတည်ပြုပါမည်။",
+        paymentTotal: "ပေးဆောင်ရမည့်ပမာဏ:",
+      },
+    };
+
+    function readFormPreference(key, validValues, fallback) {
+      try {
+        const value = localStorage.getItem(key);
+        return validValues.includes(value) ? value : fallback;
+      } catch (error) {
+        console.warn(`Could not read preference "${key}".`, error);
+        return fallback;
+      }
+    }
+
+    let currentLanguage = readFormPreference("site-language", ["en", "my"], "en");
+
+    function applyFormPreferences() {
+      currentLanguage = readFormPreference("site-language", ["en", "my"], "en");
+      const theme = readFormPreference("rds-theme", ["light", "dark"], "dark");
+      document.documentElement.lang = currentLanguage;
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme === "dark" ? "dark" : "light";
+
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        element.textContent = formTranslations[currentLanguage][element.dataset.i18n];
+      });
+      document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+        element.alt = formTranslations[currentLanguage][element.dataset.i18nAlt];
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+        element.placeholder = formTranslations[currentLanguage][element.dataset.i18nPlaceholder];
+      });
+    }
+
+    function formText(key) {
+      return formTranslations[currentLanguage][key];
+    }
+
+    applyFormPreferences();
+
+    const BOT_TOKEN = "9181923719:AAEAgO368kua9Iy4kzYHtErzXSjcdMz9lEY"; // @BotFather မှ ရသော Token
+    const CHAT_ID = "9141327706"; // ဥပမာ - "-1001234567890"
+
+    const form = document.getElementById("contactForm");
+    const statusEl = document.getElementById("status");
+    const closeFormButton = document.getElementById("closeForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const kpayReceiptInput = document.getElementById("kpayReceipt");
+    const kpayPreview = document.getElementById("kpayPreview");
+    const kpayCheck = document.getElementById("kpayCheck");
+    const orderDetailsInput = document.getElementById("orderDetails");
+    const paymentAmountBox = document.getElementById("paymentAmountBox");
+    const paymentAmount = document.getElementById("paymentAmount");
+    const noteInput = document.getElementById("note");
+
+    function closeForm() {
+      window.location.assign("../rdsindex.html");
+    }
+
+    closeFormButton.addEventListener("click", closeForm);
+    document.addEventListener("click", (event) => {
+      const target = event.target;
+      if (target instanceof Element && !form.contains(target) && !statusEl.contains(target)) {
+        closeForm();
+      }
+    });
+
+    let autoFilledCartDetails = false;
+    let validatedKpayHash = "";
+    let orderPaymentTotal = 0;
+    const orderParams = new URLSearchParams(window.location.search);
+    const orderMode = orderParams.get("mode") === "product" ? "product" : "cart";
+    const selectedCartKeys = new Set(orderParams.getAll("key"));
+    const selectedOnly = orderParams.get("selectedOnly") === "1";
+    const rdsCartPayload = orderParams.get("rdsCart");
+    const directProduct = orderMode === "product"
+      ? {
+          name: orderParams.get("name") || "",
+          color: orderParams.get("color") || "",
+          price: orderParams.get("price") || "$299",
+          quantity: 1,
+        }
+      : null;
+
+    function readRdsCart() {
+      const parsed = JSON.parse(rdsCartPayload);
+      if (!Array.isArray(parsed) || parsed.length === 0) {
+        throw new Error("The Reborn cart payload is empty or invalid.");
+      }
+
+      return parsed.map((item, index) => {
+        if (
+          !item ||
+          typeof item.name !== "string" ||
+          !item.name.trim() ||
+          typeof item.price !== "number" ||
+          !Number.isFinite(item.price) ||
+          item.price < 0 ||
+          !Number.isInteger(item.quantity) ||
+          item.quantity < 1
+        ) {
+          throw new Error(`Invalid Reborn cart item at position ${index + 1}.`);
+        }
+
+        return [String(index), {
+          name: item.name.trim(),
+          price: `$${item.price.toFixed(2)}`,
+          quantity: item.quantity,
+        }];
+      });
+    }
+
+    function fillCartDetails() {
+      try {
+        orderPaymentTotal = 0;
+        const items = orderMode === "product"
+          ? directProduct && directProduct.name && directProduct.color
+            ? [[`${directProduct.name}::${directProduct.color}`, directProduct]]
+            : []
+          : rdsCartPayload !== null
+            ? readRdsCart()
+            : (() => {
+              const savedCart = JSON.parse(localStorage.getItem("shoe-cart") || "[]");
+              return Array.isArray(savedCart)
+                ? savedCart.filter((entry) => Array.isArray(entry)
+                  && entry[1]
+                  && typeof entry[1].name === "string"
+                  && typeof entry[1].color === "string"
+                  && Number.isInteger(entry[1].quantity)
+                  && entry[1].quantity > 0
+                  && (!selectedOnly || selectedCartKeys.has(entry[0])))
+                : [];
+            })();
+
+        if (items.length > 0) {
+          orderPaymentTotal = items.reduce((total, [, item]) => {
+            const price = Number.parseFloat(String(item.price || "$299").replace(/[^0-9.]/g, ""));
+            return total + (Number.isFinite(price) ? price : 299) * item.quantity;
+          }, 0);
+          paymentAmount.textContent = `$${orderPaymentTotal.toFixed(2)}`;
+          paymentAmountBox.hidden = false;
+          orderDetailsInput.value = [
+            formText("cartTitle"),
+            ...items.map(([, item]) => {
+              const price = String(item.price || "$299");
+              const options = item.color ? ` | ${item.color}` : "";
+              return `- ${item.name}${options} | ${price} x ${item.quantity} = $${((Number.parseFloat(price.replace(/[^0-9.]/g, "")) || 299) * item.quantity).toFixed(2)}`;
+            })
+          ].join("\n");
+          autoFilledCartDetails = true;
+        } else {
+          autoFilledCartDetails = false;
+          paymentAmount.textContent = "";
+          paymentAmountBox.hidden = true;
+          orderDetailsInput.value = "";
+          statusEl.textContent = formText("noCart");
+        }
+        submitBtn.disabled = items.length === 0;
+      } catch (error) {
+        autoFilledCartDetails = false;
+        paymentAmount.textContent = "";
+        paymentAmountBox.hidden = true;
+        orderDetailsInput.value = "";
+        console.warn("Could not read the saved cart.", error);
+        statusEl.textContent = formText("cartError");
+        submitBtn.disabled = true;
+      }
+    }
+
+    fillCartDetails();
+
+    window.addEventListener("storage", (event) => {
+      if (event.key === "site-language" || event.key === "rds-theme") {
+        applyFormPreferences();
+        if (event.key === "site-language" && autoFilledCartDetails) {
+          fillCartDetails();
+        }
+      }
+    });
+
+    async function getFileHash(file) {
+      const buffer = await file.arrayBuffer();
+      const digest = await crypto.subtle.digest("SHA-256", buffer);
+      return [...new Uint8Array(digest)]
+        .map((byte) => byte.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    kpayReceiptInput.addEventListener("change", async function () {
+      const file = kpayReceiptInput.files[0];
+      validatedKpayHash = "";
+
+      if (!file) {
+        kpayPreview.src = "";
+        kpayPreview.style.display = "none";
+        kpayCheck.style.display = "none";
+        return;
+      }
+
+      kpayCheck.className = "";
+      kpayCheck.classList.remove("invalid", "valid");
+      kpayCheck.textContent = formText("slipChecking");
+      kpayCheck.style.display = "block";
+
+      if (!["image/jpeg", "image/png"].includes(file.type)) {
+        kpayCheck.classList.add("invalid");
+        kpayCheck.textContent = formText("slipInvalidType");
+        kpayReceiptInput.setCustomValidity(formText("slipInvalidType"));
+        return;
+      }
+
+      if (file.size < 50000 || file.size > 10000000) {
+        kpayCheck.classList.add("invalid");
+        kpayCheck.textContent = formText("slipInvalidSize");
+        kpayReceiptInput.setCustomValidity(formText("slipInvalidSize"));
+        return;
+      }
+
+      try {
+        const previewUrl = URL.createObjectURL(file);
+        kpayPreview.src = previewUrl;
+        kpayPreview.style.display = "block";
+
+        await new Promise((resolve, reject) => {
+          kpayPreview.onload = resolve;
+          kpayPreview.onerror = reject;
+        });
+
+        if (kpayPreview.naturalWidth < 500 || kpayPreview.naturalHeight < 500) {
+          kpayCheck.classList.add("invalid");
+          kpayCheck.textContent = formText("slipInvalidSize");
+          kpayReceiptInput.setCustomValidity(formText("slipInvalidSize"));
+          return;
+        }
+
+        validatedKpayHash = await getFileHash(file);
+        let submittedHashes = [];
+        try {
+          submittedHashes = JSON.parse(localStorage.getItem("kpay-submitted-hashes") || "[]");
+        } catch {
+          submittedHashes = [];
+        }
+
+        if (submittedHashes.includes(validatedKpayHash)) {
+          kpayCheck.classList.add("invalid");
+          kpayCheck.textContent = formText("slipDuplicate");
+          kpayReceiptInput.setCustomValidity(formText("slipDuplicate"));
+          return;
+        }
+
+        kpayReceiptInput.setCustomValidity("");
+        kpayCheck.classList.add("valid");
+        kpayCheck.textContent = formText("slipValid");
+      } catch {
+        kpayCheck.classList.add("invalid");
+        kpayCheck.textContent = formText("slipUnreadable");
+        kpayReceiptInput.setCustomValidity(formText("slipUnreadable"));
+      }
+    });
+
+    kpayPreview.addEventListener("load", function () {
+      if (kpayPreview.src.startsWith("blob:")) {
+        URL.revokeObjectURL(kpayPreview.src);
+      }
+    });
+
+    form.addEventListener("reset", function () {
+      kpayPreview.src = "";
+      kpayPreview.style.display = "none";
+      kpayCheck.style.display = "none";
+      kpayCheck.className = "";
+      kpayReceiptInput.setCustomValidity("");
+      validatedKpayHash = "";
+    });
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      if (submitBtn.disabled) return;
+
+      const senderName = document.getElementById("senderName").value.trim();
+      const recipientName = document.getElementById("recipientName").value.trim();
+      const senderPhone = document.getElementById("senderPhone").value.trim();
+      const recipientPhone = document.getElementById("recipientPhone").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const orderDetails = orderDetailsInput.value.trim();
+      const note = noteInput.value.trim();
+      const kpayReceipt = document.getElementById("kpayReceipt").files[0];
+      const text =
+        `${formText("senderName")} ${senderName}\n` +
+        `${formText("senderPhone")} ${senderPhone}\n` +
+        `${formText("recipientName")} ${recipientName}\n` +
+        `${formText("recipientPhone")} ${recipientPhone}\n` +
+        `${formText("address")} ${address}\n\n` +
+        `${formText("orderSection")}:\n${orderDetails}\n\n` +
+        `${formText("noteSection")}: ${note || "-"}\n` +
+        `${formText("paymentTotal")} $${orderPaymentTotal.toFixed(2)}\n` +
+        formText("slipVerification");
+
+      submitBtn.disabled = true;
+      statusEl.textContent = formText("sending");
+
+      try {
+        const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            chat_id: CHAT_ID,
+            text: text
+          })
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.ok) {
+          const photoUploads = [
+            { file: kpayReceipt, caption: formText("photoCaption") }
+          ];
+
+          for (const photo of photoUploads) {
+            const photoData = new FormData();
+            photoData.append("chat_id", CHAT_ID);
+            photoData.append("caption", photo.caption);
+            photoData.append("photo", photo.file);
+
+            const photoResponse = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {
+              method: "POST",
+              body: photoData
+            });
+
+            const photoResult = await photoResponse.json();
+            if (!photoResponse.ok || !photoResult.ok) {
+              throw new Error(photoResult.description || formText("photoError"));
+            }
+          }
+
+          if (validatedKpayHash) {
+            let submittedHashes = [];
+            try {
+              submittedHashes = JSON.parse(localStorage.getItem("kpay-submitted-hashes") || "[]");
+            } catch {
+              submittedHashes = [];
+            }
+            if (!submittedHashes.includes(validatedKpayHash)) {
+              submittedHashes.unshift(validatedKpayHash);
+              localStorage.setItem("kpay-submitted-hashes", JSON.stringify(submittedHashes.slice(0, 200)));
+            }
+          }
+
+          statusEl.textContent = formText("success");
+
+          const orderItems = orderMode === "product"
+            ? directProduct && directProduct.name && directProduct.color
+              ? [{
+                  key: `${directProduct.name}::${directProduct.color}`,
+                  name: directProduct.name,
+                  color: directProduct.color,
+                  quantity: directProduct.quantity,
+                  price: directProduct.price
+                }]
+              : []
+            : (() => {
+                try {
+                  const savedCart = JSON.parse(localStorage.getItem("shoe-cart") || "[]");
+                  return Array.isArray(savedCart)
+                    ? savedCart
+                        .filter((entry) => Array.isArray(entry)
+                          && entry[1]
+                          && (!selectedOnly || selectedCartKeys.has(entry[0])))
+                        .map(([key, item]) => ({
+                          key,
+                          name: item.name,
+                          color: item.color,
+                          quantity: item.quantity,
+                          price: item.price || "$299"
+                        }))
+                    : [];
+                } catch (error) {
+                  console.warn("Could not read cart for order history.", error);
+                  return [];
+                }
+              })();
+
+          window.parent.postMessage({
+            type: "KODEX_ORDER_SUCCESS",
+            order: {
+              mode: orderMode,
+              id: `KDX-${Date.now().toString().slice(-8)}`,
+              createdAt: new Date().toISOString(),
+              senderName,
+              senderPhone,
+              recipientName,
+              recipientPhone,
+              address,
+              message: note,
+              orderDetails,
+              paymentTotal: orderPaymentTotal,
+              items: orderItems
+            }
+          }, "*");
+
+          form.reset();
+        } else {
+          statusEl.textContent = formText("failed") + (data.description || formText("unknownError"));
+        }
+      } catch (error) {
+        statusEl.textContent = formText("error") + (error.message || formText("networkError"));
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d0b12">
+  <meta name="description" content="Explore digital apps and creative tools for AI, productivity, entertainment, learning, and more at Reborn.">
+  <title>Reborn — Digital tools, all in one place</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../library/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="./rdsstyle.css">
+  <script src="../library/jquery/jquery.min.js" defer></script>
+  <script src="../library/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+  <script src="./rdsapp.js" defer></script>
+</head>
+<body>
+  <div class="announcement">
+    <span>A fresh start for your digital toolkit.</span>
+    <a href="#shop">Find your next favorite <span aria-hidden="true">↗</span></a>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Reborn home">
+      <img class="brand-logo" src="./img/Reborn_Digital_Store.webp" alt="">
+      <span>reborn<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#shop">Browse apps</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button search-toggle" type="button" aria-label="Focus product search" title="Search products">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+      </button>
+      <button class="icon-button theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch to light theme" aria-pressed="true">
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path></svg>
+      </button>
+      <button class="cart-button" id="cartOpen" type="button" aria-label="Open shopping bag, 0 items" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="menu-toggle icon-button" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero page-width" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✳</span> YOUR DIGITAL TOOLKIT</p>
+        <h1 id="hero-title">Your favorite apps.<br><em>All in one place.</em></h1>
+        <p class="hero-description">Browse digital services and creator tools for AI, design, productivity, entertainment, learning, and more.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#shop">Explore 29 apps <span aria-hidden="true">↗</span></a>
+          <span class="hero-note">✳ Sample listings · Clear categories</span>
+        </div>
+        <div class="hero-footnote"><span class="footnote-line"></span> DIGITAL SERVICES · ONE SIMPLE CATALOG</div>
+      </div>
+      <div class="hero-art" aria-label="Popular apps in the Reborn catalog">
+        <span class="art-caption art-caption-top">A FEW OF YOUR FAVORITES</span>
+        <div class="hero-app-grid">
+          <div class="hero-app-tile"><img src="./img/chatgpt.webp" alt=""><span>ChatGPT</span></div>
+          <div class="hero-app-tile"><img src="./img/canva.webp" alt=""><span>Canva</span></div>
+          <div class="hero-app-tile"><img src="./img/spotify.webp" alt=""><span>Spotify</span></div>
+          <div class="hero-app-tile"><img src="./img/youtube.webp" alt=""><span>YouTube</span></div>
+          <div class="hero-app-tile"><img src="./img/coursera.webp" alt=""><span>Coursera</span></div>
+          <div class="hero-app-tile"><img src="./img/vs_code.webp" alt=""><span>VS Code</span></div>
+        </div>
+        <span class="art-caption art-caption-bottom">FIND THE TOOLS THAT FIT YOU</span>
+        <span class="art-scribble" aria-hidden="true">✳</span>
+      </div>
+    </section>
+
+    <section class="trust-strip page-width" aria-label="Store benefits">
+      <p><span aria-hidden="true">✳</span> 29 DIGITAL TOOLS</p>
+      <i aria-hidden="true"></i>
+      <p><span aria-hidden="true">✳</span> BROWSE BY CATEGORY</p>
+      <i aria-hidden="true"></i>
+      <p><span aria-hidden="true">✳</span> SAMPLE PRICES SHOWN</p>
+      <i aria-hidden="true"></i>
+      <p><span aria-hidden="true">✳</span> SIMPLE CART PREVIEW</p>
+    </section>
+
+    <section class="shop-section page-width" id="shop" aria-labelledby="shop-title">
+      <div class="section-top">
+        <div>
+          <p class="eyebrow">THE REBORN CATALOG</p>
+          <h2 id="shop-title">Find your <em>next favorite.</em></h2>
+        </div>
+        <p class="section-intro">AI, creativity, entertainment, and more.<br>Explore 29 sample digital listings.</p>
+      </div>
+      <div class="shop-controls">
+        <div class="category-filters" role="group" aria-label="Filter products by category">
+          <button class="filter-chip is-active" type="button" data-category="all" aria-pressed="true">All apps <span>29</span></button>
+          <button class="filter-chip" type="button" data-category="ai" aria-pressed="false">AI &amp; writing</button>
+          <button class="filter-chip" type="button" data-category="design" aria-pressed="false">Design &amp; video</button>
+          <button class="filter-chip" type="button" data-category="productivity" aria-pressed="false">Productivity</button>
+          <button class="filter-chip" type="button" data-category="entertainment" aria-pressed="false">Entertainment</button>
+          <button class="filter-chip" type="button" data-category="learning" aria-pressed="false">Learning</button>
+          <button class="filter-chip" type="button" data-category="privacy" aria-pressed="false">Privacy</button>
+          <button class="filter-chip" type="button" data-category="social" aria-pressed="false">Social</button>
+          <button class="filter-chip" type="button" data-category="development" aria-pressed="false">Developer tools</button>
+        </div>
+        <label class="search-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          <input id="productSearch" type="search" placeholder="Find your thing..." aria-label="Search products">
+        </label>
+      </div>
+
+      <p class="results-summary" id="resultsSummary" aria-live="polite">Showing 29 apps</p>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>No tools found. Try a different search or category.</p>
+      <p class="shop-footnote"><span aria-hidden="true">✳</span> Demo catalog: prices and product details are examples, not live offers.</p>
+    </section>
+<!-- 
+    <section class="quote-section" id="about">
+      <div class="quote-inner page-width">
+        <p class="eyebrow">A BETTER WAY TO BROWSE</p>
+        <blockquote>“Whatever you're here to do,<br>there's a digital tool to <em>help you do it.</em>”</blockquote>
+        <p class="quote-byline"><span class="quote-avatar">A</span> DISCOVER SOMETHING USEFUL</p>
+      </div>
+      <div class="quote-doodle" aria-hidden="true">✳</div>
+    </section>
+
+    <section class="newsletter page-width" id="newsletter">
+      <div class="newsletter-spark" aria-hidden="true">✳</div>
+      <div class="newsletter-copy">
+        <p class="eyebrow">A CLEAR STARTING POINT</p>
+        <h2>Build your digital<br><em>toolkit.</em></h2>
+        <p>Compare popular apps by category, explore the sample listings, and find the services that match what you need.</p>
+      </div>
+      <div class="newsletter-form">
+        <a class="button button-dark" href="#shop">Browse the catalog <span aria-hidden="true">↗</span></a>
+        <p>App names and logos belong to their respective owners. This demo is not affiliated with or endorsed by them.</p>
+      </div>
+    </section> -->
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#top" aria-label="Reborn home">
+      <img class="brand-logo" src="./img/Reborn_Digital_Store.webp" alt="">
+      <span>reborn<span class="brand-dot">.</span></span>
+    </a>
+    <p>Digital tools, all in one place. <span aria-hidden="true">✳</span> © 2026 Reborn</p>
+    <div class="footer-links"><a href="#shop">Browse apps</a><a href="#about">How it works</a><a href="#newsletter">About this demo</a></div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-labelledby="cartTitle" aria-hidden="true" aria-modal="true" role="dialog" tabindex="-1">
+    <div class="drawer-heading">
+      <div><p class="eyebrow">YOUR GOOD STUFF</p><h2 id="cartTitle">Your bag <span id="drawerCount">(0)</span></h2></div>
+      <button class="drawer-close" id="cartClose" type="button" aria-label="Close shopping bag">×</button>
+    </div>
+    <div class="cart-selection-bar" id="cartSelectionBar" hidden>
+      <label class="custom-select">
+        <input id="selectAllCartItems" type="checkbox" aria-label="Select all items">
+        <span class="custom-checkbox-mark" aria-hidden="true"></span>
+        <span>Select all items</span>
+      </label>
+      <div class="cart-selection-actions">
+        <span id="selectedItemCount" aria-live="polite">0 selected</span>
+        <button class="remove-selected-button" id="removeSelectedCartItems" type="button" hidden>Remove selected</button>
+      </div>
+    </div>
+    <div class="cart-items" id="cartItems"><p class="cart-empty">Your bag's feeling a little light.<br><a href="#shop" id="continueShopping">Find something good <span aria-hidden="true">↗</span></a></p></div>
+    <div class="drawer-footer" id="drawerFooter" hidden>
+      <p><span>Selected subtotal</span><strong id="cartSubtotal">$0</strong></p>
+      <small>This demo checkout does not process orders.</small>
+      <button class="button button-dark checkout-button" id="checkoutButton" type="button">Continue to checkout <span aria-hidden="true">↗</span></button>
+    </div>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
