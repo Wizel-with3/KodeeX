@@ -586,7 +586,7 @@ h2 {
 .top-sale-track {
   display: flex;
   width: max-content;
-  animation: top-sale-scroll 36s linear infinite;
+  animation: top-sale-scroll 10s linear infinite;
   will-change: transform;
 }
 
@@ -1306,7 +1306,7 @@ h2 {
     animation: none;
   }
 
-  .top-sale-set[aria-hidden="true"] {
+  .top-sale-set[data-marquee-copy] {
     display: none;
   }
 

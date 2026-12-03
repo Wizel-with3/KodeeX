@@ -266,9 +266,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (track && topSaleSet) {
     for (let copyIndex = 0; copyIndex < 2; copyIndex += 1) {
       const copy = topSaleSet.cloneNode(true);
-      copy.setAttribute("aria-hidden", "true");
-      copy.setAttribute("inert", "");
-      copy.querySelectorAll("a").forEach((link) => link.setAttribute("tabindex", "-1"));
+      copy.setAttribute("data-marquee-copy", String(copyIndex + 1));
       track.append(copy);
     }
   }
