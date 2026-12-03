@@ -6,7 +6,7 @@ const path = require("node:path");
 const { randomUUID } = require("node:crypto");
 
 const ROOT = path.resolve(__dirname, "..");
-const PRODUCTS_PATH = path.join(ROOT, "RDS", "products.json");
+const PRODUCTS = require(path.join(ROOT, "RDS", "products.js"));
 const SERVER_PATH = path.resolve(__filename);
 const MAX_BODY_BYTES = 14 * 1024 * 1024;
 const MAX_RECEIPT_BYTES = 10 * 1024 * 1024;
@@ -226,11 +226,10 @@ async function sendOrder(order) {
 }
 
 function getProducts() {
-  const products = JSON.parse(fs.readFileSync(PRODUCTS_PATH, "utf8"));
-  if (!Array.isArray(products) || products.length === 0) {
+  if (!Array.isArray(PRODUCTS) || PRODUCTS.length === 0) {
     throw new Error("The RDS product catalog is missing or invalid.");
   }
-  return products;
+  return PRODUCTS;
 }
 
 function allowOrderFromIp(ipAddress) {
