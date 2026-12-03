@@ -606,13 +606,33 @@ body { background: var(--paper); color: var(--ink); }
   .product-buy { gap: 5px; }
   .price { font-size: 10px; }
   .price small { font-size: 7px; }
-  .add-button, .direct-order-button { min-height: 32px; padding-inline: 4px; font-size: 8px; }
+  .add-button, .direct-order-button {
+    min-height: 32px;
+    padding-inline: 4px;
+    font-size: 8px;
+    line-height: 1.15;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
   .add-button { width: 100%; height: auto; }
   .product-description { min-height: 40px; margin-inline: 9px; font-size: 8px; }
   .results-summary { margin-top: 9px; }
   .newsletter { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
   .newsletter-form { width: 100%; margin-top: 16px; padding-top: 0; }
   .newsletter-spark { top: 42px; right: 12px; }
+}
+@media (max-width: 480px) {
+  .product-info {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .product-title-wrap,
+  .product-buy,
+  .product-actions {
+    width: 100%;
+    min-width: 0;
+  }
 }
 @media (max-width: 360px) {
   .brand-logo { width: 60px; height: 38px; }

@@ -58,12 +58,12 @@ const uiTranslations = {
     shopCollection: "Explore the collection",
     highlightSelection: "A curated scent selection",
     highlightSizes: "Three bottle sizes",
-    highlightOrder: "Price confirmed with your order",
+    highlightOrder: "Price confirmed by the team",
     collectionEyebrow: "THE COLLECTION",
     collectionTitleLine1: "Find your next",
     collectionTitleLine2: "favorite scent.",
-    collectionDescription: "Explore the fragrances, choose a bottle size, and send an order request when you are ready.",
-    priceOnRequest: "Price confirmed after request",
+    collectionDescription: "Choose a fragrance and bottle size to preview your order. This demo does not send requests.",
+    priceOnRequest: "Price confirmed by the team",
     viewScent: "View scent",
     selectScent: (name) => `View ${name}`,
     primaryNavigation: "Primary navigation",
@@ -79,7 +79,7 @@ const uiTranslations = {
     yourCart: "Your Cart",
     cartCount: (count) => `Your cart, ${count} ${count === 1 ? "item" : "items"}`,
     itemCountLabel: (count) => `${count} ${count === 1 ? "item" : "items"} in cart`,
-    order: "Order",
+    order: "Order preview",
     addToCart: "Add to Cart",
     closeCart: "Close cart",
     continueShopping: "Continue shopping",
@@ -115,12 +115,12 @@ const uiTranslations = {
     shopCollection: "ရေမွှေးများကို ကြည့်ရန်",
     highlightSelection: "ရွေးချယ်ထားသော ရနံ့များ",
     highlightSizes: "ပုလင်းအရွယ်အစား ၃ မျိုး",
-    highlightOrder: "အော်ဒါတင်ချိန်တွင် ဈေးနှုန်းအတည်ပြုမည်",
+    highlightOrder: "ဈေးနှုန်းကို အဖွဲ့မှ အတည်ပြုပေးမည်",
     collectionEyebrow: "ရေမွှေးစုစည်းမှု",
     collectionTitleLine1: "သင်နှစ်သက်မယ့်",
     collectionTitleLine2: "ရနံ့ကို ရွေးချယ်ပါ။",
-    collectionDescription: "ရေမွှေးကိုရွေးပြီး ပုလင်းအရွယ်အစားသတ်မှတ်ပါ။ အဆင်သင့်ဖြစ်တဲ့အခါ အော်ဒါတောင်းဆိုနိုင်ပါတယ်။",
-    priceOnRequest: "အော်ဒါတင်ပြီးနောက် ဈေးနှုန်းအတည်ပြုမည်",
+    collectionDescription: "ရနံ့နှင့် ပုလင်းအရွယ်အစားကို ရွေးပြီး အော်ဒါအကြိုကြည့်ရှုပါ။ ဤနမူနာမှ အော်ဒါတောင်းဆိုချက် မပို့ပါ။",
+    priceOnRequest: "ဈေးနှုန်းကို အဖွဲ့မှ အတည်ပြုပေးမည်",
     viewScent: "ရနံ့ကိုကြည့်ရန်",
     selectScent: (name) => `${name} ရနံ့ကိုကြည့်ရန်`,
     primaryNavigation: "အဓိက လမ်းညွှန်",
@@ -136,7 +136,7 @@ const uiTranslations = {
     yourCart: "ဈေးဝယ်ခြင်းတောင်း",
     cartCount: (count) => `ဈေးဝယ်ခြင်းတောင်းထဲတွင် ပစ္စည်း ${count} ခု ရှိသည်`,
     itemCountLabel: (count) => `ဈေးဝယ်ခြင်းတောင်းထဲရှိ ပစ္စည်း ${count} ခု`,
-    order: "အော်ဒါတင်ရန်",
+    order: "အော်ဒါအကြိုကြည့်ရန်",
     addToCart: "ခြင်းတောင်းထဲ ထည့်ရန်",
     closeCart: "ခြင်းတောင်း ပိတ်ရန်",
     continueShopping: "ဆက်လက် ဈေးဝယ်ရန်",
@@ -562,8 +562,8 @@ function renderCart() {
 function openCartOrderForm() {
   const items = cartToArray();
   window.location.href = items.length > 0
-    ? `./test/form.html?cart=${encodeURIComponent(JSON.stringify(items))}`
-    : "./test/form.html";
+    ? `./orderform/form.html?cart=${encodeURIComponent(JSON.stringify(items))}`
+    : "./orderform/form.html";
 }
 
 function openProductOrderForm() {
@@ -577,10 +577,9 @@ function openProductOrderForm() {
   const params = new URLSearchParams({
     mode: "product",
     name: product.name,
-    size: sizes[sizeIndex],
-    price: ""
+    size: sizes[sizeIndex]
   });
-  window.location.href = `./test/form.html?${params.toString()}`;
+  window.location.href = `./orderform/form.html?${params.toString()}`;
 }
 
 yourCartButton.addEventListener("click", () => {
