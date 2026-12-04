@@ -906,18 +906,18 @@ h2 {
   line-height: 1.9;
 }
 
-.scent-guide {
+.business-guide {
   padding-block: 66px 72px;
   background: var(--color-blue-dark);
   color: #f6f5f0;
   text-align: center;
 }
 
-.scent-guide .eyebrow {
+.business-guide .eyebrow {
   color: #d3c09d;
 }
 
-.scent-guide h2 {
+.business-guide h2 {
   margin: 10px 0 32px;
   font-size: clamp(32px, 4vw, 46px);
   letter-spacing: -0.03em;
@@ -1245,7 +1245,7 @@ h2 {
     font-size: 42px;
   }
 
-  .scent-guide {
+  .business-guide {
     padding-block: 54px;
   }
 

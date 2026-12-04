@@ -1,28 +1,28 @@
 const products = [
-  { id: "canva", name: "Canva Pro", category: "design", categoryName: "Design & video", price: 7.99, image: "canva.webp", description: "Design social posts, presentations, and polished visuals.", tag: "DESIGN" },
+  { id: "canva", name: "Canva Pro", category: "design", categoryName: "Design & video", price: 7.99, priceList: [{ label: "Canva Business, 1 year (full warranty)", amount: 35000 }], image: "canva.webp", description: "Design social posts, presentations, and polished visuals.", tag: "DESIGN" },
   { id: "capcut", name: "CapCut Pro", category: "design", categoryName: "Design & video", price: 6.99, image: "capcut.webp", description: "Edit short-form videos with a versatile creator toolkit.", tag: "VIDEO" },
   { id: "alight-motion", name: "Alight Motion", category: "design", categoryName: "Design & video", price: 4.99, image: "alight_motion.webp", description: "Make motion graphics, animated designs, and mobile videos.", tag: "MOTION DESIGN" },
-  { id: "chatgpt", name: "ChatGPT Plus", category: "ai", categoryName: "AI & writing", price: 19.99, image: "chatgpt.webp", description: "An AI assistant for writing, research, and everyday ideas.", tag: "AI ASSISTANT" },
+  { id: "chatgpt", name: "ChatGPT Plus", category: "ai", categoryName: "AI & writing", price: 19.99, priceList: [{ label: "Share", amount: 30000 }, { label: "Private (no warranty)", amount: 65000 }, { label: "Private (full warranty)", amount: 115000 }, { label: "Own Mail", amount: 135000 }], image: "chatgpt.webp", description: "An AI assistant for writing, research, and everyday ideas.", tag: "AI ASSISTANT" },
   { id: "duolingo", name: "Duolingo Super", category: "learning", categoryName: "Learning", price: 9.99, image: "duolingo.webp", description: "Build a daily language-learning habit at your own pace.", tag: "LANGUAGES" },
   { id: "coursera", name: "Coursera Plus", category: "learning", categoryName: "Learning", price: 59.99, image: "coursera.webp", description: "Explore online courses and professional learning paths.", tag: "ONLINE LEARNING" },
   { id: "elsa-speak", name: "ELSA Speak Premium", category: "learning", categoryName: "Learning", price: 11.99, image: "elsaspeak.webp", description: "Practice English pronunciation with guided speaking lessons.", tag: "LANGUAGES" },
   { id: "edx", name: "edX Learning Pass", category: "learning", categoryName: "Learning", price: 29.99, image: "edx.webp", description: "Explore online courses and new subjects from anywhere.", tag: "ONLINE LEARNING" },
   { id: "express-vpn", name: "ExpressVPN", category: "privacy", categoryName: "Privacy", price: 12.99, image: "express_vpn.webp", description: "A VPN service for private browsing across your devices.", tag: "VPN" },
-  { id: "happ-vpn", name: "Happ VPN", category: "privacy", categoryName: "Privacy", price: 5.99, image: "Happ_vpn.webp", description: "A VPN app listing for private browsing on your devices.", tag: "VPN" },
-  { id: "figma", name: "Figma Professional", category: "design", categoryName: "Design & video", price: 15, image: "figma.webp", description: "Design and collaborate on interface projects together.", tag: "DESIGN" },
-  { id: "gemini", name: "Google Gemini Advanced", category: "ai", categoryName: "AI & writing", price: 19.99, image: "gemini.webp", description: "Explore an AI assistant for creative and productivity tasks.", tag: "AI ASSISTANT" },
-  { id: "leonardo-ai", name: "Leonardo AI", category: "ai", categoryName: "AI & writing", price: 12, image: "leonardo_ai.webp", description: "Generate and refine visual ideas with creative AI tools.", tag: "GENERATIVE AI" },
+  { id: "happ-vpn", name: "Happ VPN", category: "privacy", categoryName: "Privacy", price: 5.99, image: "happ_vpn.webp", description: "A VPN app listing for private browsing on your devices.", tag: "VPN" },
+  { id: "figma", name: "Figma Professional", category: "design", categoryName: "Design & video", price: 15, priceList: [{ label: "2-year plan (1 year full warranty)", amount: 48500 }], image: "figma.webp", description: "Design and collaborate on interface projects together.", tag: "DESIGN" },
+  { id: "gemini", name: "Google Gemini Advanced", category: "ai", categoryName: "AI & writing", price: 19.99, priceList: [{ label: "1 month", amount: 15000 }, { label: "3 months", amount: 25000 }, { label: "6 months", amount: 44000 }, { label: "1 year", amount: 65000 }, { label: "18 months (Family Manager account)", amount: 95000 }], image: "gemini.webp", description: "Explore an AI assistant for creative and productivity tasks.", tag: "AI ASSISTANT" },
+  { id: "leonardo-ai", name: "Leonardo AI", category: "ai", categoryName: "AI & writing", price: 12, priceList: [{ label: "Essential, 1 month (full warranty)", amount: 16500 }], image: "leonardo_ai.webp", description: "Generate and refine visual ideas with creative AI tools.", tag: "GENERATIVE AI" },
   { id: "meitu", name: "Meitu VIP", category: "design", categoryName: "Design & video", price: 6.99, image: "meitu.webp", description: "Edit photos and videos with creative tools and effects.", tag: "PHOTO & VIDEO" },
-  { id: "muse-ai", name: "Muse AI", category: "ai", categoryName: "AI & writing", price: 9.99, image: "muse_ai.webp", description: "A creative AI workspace for inspiration and idea-making.", tag: "GENERATIVE AI" },
+  { id: "muse-ai", name: "Muse AI", category: "ai", categoryName: "AI & writing", price: 9.99, priceList: [{ label: "1 billion tokens (no warranty)", amount: 25000 }], image: "muse_ai.webp", description: "A creative AI workspace for inspiration and idea-making.", tag: "GENERATIVE AI" },
   { id: "quillbot", name: "QuillBot Premium", category: "ai", categoryName: "AI & writing", price: 9.95, image: "quillbot.webp", description: "Writing and editing tools to help refine your words.", tag: "WRITING" },
-  { id: "netflix", name: "Netflix", category: "entertainment", categoryName: "Entertainment", price: 15.49, image: "netflix.webp", description: "Browse a world of series, films, and entertainment.", tag: "STREAMING" },
-  { id: "nordvpn", name: "NordVPN", category: "privacy", categoryName: "Privacy", price: 11.99, image: "nordvpn.webp", description: "A VPN service with tools for everyday online privacy.", tag: "VPN" },
+  { id: "netflix", name: "Netflix", category: "entertainment", categoryName: "Entertainment", price: 15.49, priceList: [{ label: "Share plan (1 device)", amount: 20000 }, { label: "Own profile (private, 2 devices)", amount: 35000 }], image: "netflix.webp", description: "Browse a world of series, films, and entertainment.", tag: "STREAMING" },
+  { id: "nordvpn", name: "NordVPN", category: "privacy", categoryName: "Privacy", price: 11.99, priceList: [{ label: "3-month coupon", amount: 25500 }], image: "nordvpn.webp", description: "A VPN service with tools for everyday online privacy.", tag: "VPN" },
   { id: "office365", name: "Microsoft 365 Personal", category: "productivity", categoryName: "Productivity", price: 9.99, image: "office365.webp", description: "A familiar suite for documents, spreadsheets, and work.", tag: "WORK & STUDY" },
   { id: "vs-code-kit", name: "VS Code Starter Kit", category: "development", categoryName: "Developer tools", price: 12, priceUnit: " / one-time", image: "vs_code.webp", description: "A sample digital bundle of editor settings, shortcuts, and project-start templates.", tag: "CODE STARTER", badge: "SAMPLE DOWNLOAD" },
   { id: "github-copilot", name: "GitHub Copilot", category: "development", categoryName: "Developer tools", price: 10, image: "github_copilot.webp", description: "AI coding assistance for completing code and exploring ideas.", tag: "AI CODING" },
   { id: "snapchat", name: "Snapchat+", category: "social", categoryName: "Social", price: 3.99, image: "snapchat.webp", description: "Extra features for connecting and sharing on Snapchat.", tag: "SOCIAL" },
   { id: "spotify", name: "Spotify Premium", category: "entertainment", categoryName: "Entertainment", price: 11.99, image: "spotify.webp", description: "Listen to music and podcasts across your favorite devices.", tag: "MUSIC" },
-  { id: "surfshark", name: "Surfshark One", category: "privacy", categoryName: "Privacy", price: 8.29, image: "surfshark.webp", description: "A VPN service with additional online security features.", tag: "VPN" },
+  { id: "surfshark", name: "Surfshark One", category: "privacy", categoryName: "Privacy", price: 8.29, priceList: [{ label: "2-month plan (full warranty)", amount: 22000 }], image: "surfshark.webp", description: "A VPN service with additional online security features.", tag: "VPN" },
   { id: "super-grok", name: "SuperGrok", category: "ai", categoryName: "AI & writing", price: 30, image: "super_grok_ai.webp", description: "Explore an AI assistant for questions, research, and ideas.", tag: "AI ASSISTANT" },
   { id: "telegram", name: "Telegram Premium", category: "social", categoryName: "Social", price: 4.99, image: "telegram.webp", description: "Extra messaging features for chats and communities.", tag: "MESSAGING" },
   { id: "viber", name: "Viber Plus", category: "social", categoryName: "Social", price: 2.99, image: "viber.webp", description: "Explore extra features for calls, chats, and communities.", tag: "MESSAGING" },
@@ -32,6 +32,7 @@ const products = [
 
 function initializeStore(products) {
 const productsById = new Map(products.map((product) => [product.id, product]));
+const backButton = document.querySelector("#backButton");
 const themeToggle = document.querySelector("#themeToggle");
 const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 const themeStorageKey = "rds-theme";
@@ -135,14 +136,15 @@ productGrid.innerHTML = products.map((product) => `
     <div class="product-info">
       <div class="product-title-wrap"><p class="product-type">${product.categoryName}</p><h3>${product.name}</h3></div>
       <div class="product-buy">
-        <span class="price">${formatPrice(product.price)}<small>${product.priceUnit || " / mo"}</small></span>
+        ${product.priceList ? "" : `<span class="price">${formatPrice(product.price)}<small>${product.priceUnit || " / mo"}</small></span>`}
         <div class="product-actions">
-          <button class="direct-order-button" type="button" data-direct-order="${product.id}">Order</button>
-          <button class="add-button" type="button" data-add="${product.id}" aria-label="Add ${product.name} to cart">Add to cart</button>
+          <button class="direct-order-button" type="button" data-direct-order="${product.id}" ${product.priceList && product.priceList.length > 1 ? "disabled" : ""}>Order</button>
+          <button class="add-button" type="button" data-add="${product.id}" aria-label="Add ${product.name} to cart" ${product.priceList && product.priceList.length > 1 ? "disabled" : ""}>Add to cart</button>
         </div>
       </div>
     </div>
     <p class="product-description">${product.description}</p>
+    ${product.priceList ? `<div class="product-price-list"><div class="product-price-list-heading"><strong>Plans &amp; prices</strong><span>MMK</span></div><div class="product-price-options" role="group" aria-label="Choose a plan for ${product.name}">${product.priceList.map((item, index) => `<label class="product-price-option"><input type="radio" name="plan-${product.id}" value="${index}" data-plan-select="${product.id}" ${product.priceList.length === 1 && index === 0 ? "checked" : ""}><span class="product-price-option-content"><span>${item.label}</span><strong>${item.amount.toLocaleString("en-US")} MMK</strong></span></label>`).join("")}</div></div>` : ""}
   </article>
 `).join("");
 document.querySelector('[data-category="all"] span').textContent = String(products.length).padStart(2, "0");
@@ -167,8 +169,28 @@ const toast = document.querySelector("#toast");
 let toastTimer;
 let lastFocusedElement;
 
+backButton.addEventListener("click", () => {
+  if (window.history.length > 1) {
+    window.history.back();
+  } else {
+    window.location.assign("../index.html");
+  }
+});
+
 function formatPrice(amount) {
   return `$${amount.toFixed(2).replace(/\.00$/, "")}`;
+}
+
+function formatAmount(amount, currency) {
+  return currency === "MMK" ? `${amount.toLocaleString("en-US")} MMK` : formatPrice(amount);
+}
+
+function getSelectedPlan(productId) {
+  const selectedPlan = productGrid.querySelector(`[data-plan-select="${productId}"]:checked`);
+  if (!selectedPlan) return null;
+
+  const product = productsById.get(productId);
+  return product && product.priceList ? product.priceList[Number(selectedPlan.value)] : null;
 }
 
 function showToast(message) {
@@ -180,22 +202,27 @@ function showToast(message) {
 
 function updateCartSummary() {
   let itemCount = 0;
-  let selectedSubtotal = 0;
   let selectedCount = 0;
+  const selectedSubtotals = new Map();
 
-  cart.forEach((quantity, id) => {
-    const product = productsById.get(id);
-    itemCount += quantity;
-    if (selectedCartItems.has(id)) {
+  cart.forEach((cartItem, cartKey) => {
+    itemCount += cartItem.quantity;
+    if (selectedCartItems.has(cartKey)) {
       selectedCount += 1;
-      selectedSubtotal += product.price * quantity;
+      const product = productsById.get(cartItem.productId);
+      const plan = cartItem.planIndex === null ? null : product.priceList[cartItem.planIndex];
+      const currency = plan ? "MMK" : "USD";
+      const amount = plan ? plan.amount : product.price;
+      selectedSubtotals.set(currency, (selectedSubtotals.get(currency) || 0) + amount * cartItem.quantity);
     }
   });
 
   cartCount.textContent = itemCount;
   cartOpen.setAttribute("aria-label", `Open shopping bag, ${itemCount} ${itemCount === 1 ? "item" : "items"}`);
   drawerCount.textContent = `(${itemCount})`;
-  cartSubtotal.textContent = formatPrice(selectedSubtotal);
+  cartSubtotal.textContent = selectedSubtotals.size
+    ? [...selectedSubtotals].map(([currency, amount]) => formatAmount(amount, currency)).join(" · ")
+    : formatPrice(0);
   drawerFooter.hidden = itemCount === 0;
   cartSelectionBar.hidden = itemCount === 0;
   selectedItemCount.textContent = `${selectedCount} selected`;
@@ -209,8 +236,10 @@ function updateCartSummary() {
 function renderCart() {
   cartItems.replaceChildren();
 
-  cart.forEach((quantity, id) => {
-    const product = productsById.get(id);
+  cart.forEach((cartItem, cartKey) => {
+    const { productId, planIndex, quantity } = cartItem;
+    const product = productsById.get(productId);
+    const plan = planIndex === null ? null : product.priceList[planIndex];
 
     const line = document.createElement("div");
     line.className = "cart-line";
@@ -219,9 +248,9 @@ function renderCart() {
     selectionLabel.className = "custom-select cart-item-selector";
     const selectionCheckbox = document.createElement("input");
     selectionCheckbox.type = "checkbox";
-    selectionCheckbox.checked = selectedCartItems.has(id);
-    selectionCheckbox.dataset.selectItem = id;
-    selectionCheckbox.setAttribute("aria-label", `Select ${product.name} for checkout`);
+    selectionCheckbox.checked = selectedCartItems.has(cartKey);
+    selectionCheckbox.dataset.selectItem = cartKey;
+    selectionCheckbox.setAttribute("aria-label", `Select ${product.name}${plan ? `, ${plan.label}` : ""} for checkout`);
     const selectionMark = document.createElement("span");
     selectionMark.className = "custom-checkbox-mark";
     selectionMark.setAttribute("aria-hidden", "true");
@@ -236,16 +265,22 @@ function renderCart() {
     copy.className = "cart-line-copy";
     const name = document.createElement("strong");
     name.textContent = product.name;
+    copy.append(name);
+    if (plan) {
+      const planLabel = document.createElement("small");
+      planLabel.textContent = plan.label;
+      copy.append(planLabel);
+    }
     const quantityControl = document.createElement("div");
     quantityControl.className = "quantity-control";
-    quantityControl.setAttribute("aria-label", `Quantity for ${product.name}`);
+    quantityControl.setAttribute("aria-label", `Quantity for ${product.name}${plan ? `, ${plan.label}` : ""}`);
     const quantityLabel = document.createElement("span");
     quantityLabel.className = "quantity-label";
     quantityLabel.textContent = "Qty";
     const decreaseButton = document.createElement("button");
     decreaseButton.className = "quantity-step";
     decreaseButton.type = "button";
-    decreaseButton.dataset.productId = id;
+    decreaseButton.dataset.cartKey = cartKey;
     decreaseButton.dataset.quantityChange = "-1";
     decreaseButton.setAttribute("aria-label", `Decrease ${product.name} quantity`);
     decreaseButton.disabled = quantity <= 1;
@@ -257,7 +292,7 @@ function renderCart() {
     const increaseButton = document.createElement("button");
     increaseButton.className = "quantity-step";
     increaseButton.type = "button";
-    increaseButton.dataset.productId = id;
+    increaseButton.dataset.cartKey = cartKey;
     increaseButton.dataset.quantityChange = "1";
     increaseButton.setAttribute("aria-label", `Increase ${product.name} quantity`);
     increaseButton.textContent = "+";
@@ -265,13 +300,13 @@ function renderCart() {
     const removeButton = document.createElement("button");
     removeButton.className = "cart-remove";
     removeButton.type = "button";
-    removeButton.dataset.remove = id;
+    removeButton.dataset.remove = cartKey;
     removeButton.textContent = "Remove";
-    copy.append(name, quantityControl, removeButton);
+    copy.append(quantityControl, removeButton);
 
     const price = document.createElement("span");
     price.className = "cart-line-price";
-    price.textContent = formatPrice(product.price * quantity);
+    price.textContent = formatAmount((plan ? plan.amount : product.price) * quantity, plan ? "MMK" : "USD");
     line.append(selectionLabel, art, copy, price);
     cartItems.append(line);
   });
@@ -319,14 +354,41 @@ function closeCart() {
   }, 280);
 }
 
-document.querySelectorAll("[data-add]").forEach((button) => {
-  button.addEventListener("click", () => {
-    const id = button.dataset.add;
-    if (!cart.has(id)) selectedCartItems.add(id);
-    cart.set(id, (cart.get(id) || 0) + 1);
-    renderCart();
-    showToast(`${productsById.get(id).name} added to your bag`);
+function addToCart(product, plan) {
+  const planIndex = plan ? product.priceList.indexOf(plan) : null;
+  const cartKey = plan ? `${product.id}::plan-${planIndex}` : product.id;
+  const cartItem = cart.get(cartKey);
+  if (!cartItem) selectedCartItems.add(cartKey);
+  cart.set(cartKey, {
+    productId: product.id,
+    planIndex,
+    quantity: (cartItem ? cartItem.quantity : 0) + 1,
   });
+  renderCart();
+  showToast(`${product.name}${plan ? ` — ${plan.label}` : ""} added to your bag`);
+}
+
+productGrid.addEventListener("change", (event) => {
+  const planInput = event.target.closest("[data-plan-select]");
+  if (!planInput) return;
+
+  const card = planInput.closest(".product-card");
+  card.querySelectorAll("[data-add], [data-direct-order]").forEach((button) => {
+    button.disabled = !card.querySelector("[data-plan-select]:checked");
+  });
+});
+
+productGrid.addEventListener("click", (event) => {
+  const addButton = event.target.closest("[data-add]");
+  if (!addButton) return;
+
+  const product = productsById.get(addButton.dataset.add);
+  const plan = product.priceList ? getSelectedPlan(product.id) : null;
+  if (product.priceList && !plan) {
+    showToast("Choose a plan first.");
+    return;
+  }
+  addToCart(product, plan);
 });
 
 function openOrderForm(items) {
@@ -342,7 +404,20 @@ document.querySelectorAll("[data-direct-order]").forEach((button) => {
       return;
     }
 
-    openOrderForm([{ id: product.id, name: product.name, price: product.price, quantity: 1 }]);
+    const plan = product.priceList ? getSelectedPlan(product.id) : null;
+    if (product.priceList && !plan) {
+      showToast("Choose a plan first.");
+      return;
+    }
+
+    openOrderForm([{
+      id: product.id,
+      name: product.name,
+      plan: plan ? plan.label : "",
+      price: plan ? plan.amount : product.price,
+      currency: plan ? "MMK" : "USD",
+      quantity: 1,
+    }]);
   });
 });
 
@@ -352,16 +427,16 @@ drawerBackdrop.addEventListener("click", closeCart);
 cartItems.addEventListener("click", (event) => {
   const quantityButton = event.target.closest("[data-quantity-change]");
   if (quantityButton) {
-    const id = quantityButton.dataset.productId;
-    const quantity = cart.get(id);
-    if (quantity !== undefined) {
-      const nextQuantity = quantity + Number(quantityButton.dataset.quantityChange);
+    const cartKey = quantityButton.dataset.cartKey;
+    const cartItem = cart.get(cartKey);
+    if (cartItem) {
+      const nextQuantity = cartItem.quantity + Number(quantityButton.dataset.quantityChange);
       if (nextQuantity >= 1) {
-        cart.set(id, nextQuantity);
+        cart.set(cartKey, { ...cartItem, quantity: nextQuantity });
         renderCart();
-        let nextButton = cartItems.querySelector(`[data-product-id="${id}"][data-quantity-change="${quantityButton.dataset.quantityChange}"]`);
+        let nextButton = cartItems.querySelector(`[data-cart-key="${cartKey}"][data-quantity-change="${quantityButton.dataset.quantityChange}"]`);
         if (!nextButton || nextButton.disabled) {
-          nextButton = cartItems.querySelector(`[data-product-id="${id}"][data-quantity-change="1"]`);
+          nextButton = cartItems.querySelector(`[data-cart-key="${cartKey}"][data-quantity-change="1"]`);
         }
         if (nextButton) nextButton.focus();
       }
@@ -390,9 +465,9 @@ cartItems.addEventListener("change", (event) => {
 });
 
 selectAllCartItems.addEventListener("change", () => {
-  cart.forEach((quantity, id) => {
-    if (selectAllCartItems.checked) selectedCartItems.add(id);
-    else selectedCartItems.delete(id);
+  cart.forEach((cartItem, cartKey) => {
+    if (selectAllCartItems.checked) selectedCartItems.add(cartKey);
+    else selectedCartItems.delete(cartKey);
   });
   cartItems.querySelectorAll("[data-select-item]").forEach((checkbox) => {
     checkbox.checked = selectAllCartItems.checked;
@@ -411,10 +486,18 @@ removeSelectedCartItems.addEventListener("click", () => {
 
 checkoutButton.addEventListener("click", () => {
   const items = [...cart]
-    .filter(([id]) => selectedCartItems.has(id))
-    .map(([id, quantity]) => {
-      const product = productsById.get(id);
-      return { id: product.id, name: product.name, price: product.price, quantity };
+    .filter(([cartKey]) => selectedCartItems.has(cartKey))
+    .map(([, cartItem]) => {
+      const product = productsById.get(cartItem.productId);
+      const plan = cartItem.planIndex === null ? null : product.priceList[cartItem.planIndex];
+      return {
+        id: product.id,
+        name: product.name,
+        plan: plan ? plan.label : "",
+        price: plan ? plan.amount : product.price,
+        currency: plan ? "MMK" : "USD",
+        quantity: cartItem.quantity,
+      };
     });
 
   if (items.length === 0) {

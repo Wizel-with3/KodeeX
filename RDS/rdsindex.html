@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="../library/bootstrap/css/bootstrap.min.css">
   <link rel="stylesheet" href="../assets/fontawesome/css/all.min.css">
   <link rel="stylesheet" href="./rdsstyle.css">
+  <link rel="stylesheet" href="../assets/scrollbar.css">
   <script src="../library/jquery/jquery.min.js" defer></script>
   <script src="../library/bootstrap/js/bootstrap.bundle.min.js" defer></script>
   <script src="./rdsapp.js" defer></script>
@@ -37,6 +38,9 @@
       <button class="icon-button theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch to light theme" aria-pressed="true">
         <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
         <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path></svg>
+      </button>
+      <button class="icon-button back-button" id="backButton" type="button" aria-label="Go back" title="Go back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"></path></svg>
       </button>
       <button class="cart-button" id="cartOpen" type="button" aria-label="Open shopping bag, 0 items" aria-expanded="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>
@@ -80,7 +84,7 @@
       <i aria-hidden="true"></i>
       <p><span aria-hidden="true">✳</span> BROWSE BY CATEGORY</p>
       <i aria-hidden="true"></i>
-      <p><span aria-hidden="true">✳</span> SAMPLE PRICES SHOWN</p>
+      <p><span aria-hidden="true">✳</span> MMK PLAN PRICES</p>
       <i aria-hidden="true"></i>
       <p><span aria-hidden="true">✳</span> SIMPLE CART PREVIEW</p>
     </section>
@@ -114,7 +118,7 @@
       <p class="results-summary" id="resultsSummary" aria-live="polite">Showing 29 apps</p>
       <div class="product-grid" id="productGrid"></div>
       <p class="empty-state" id="emptyState" hidden>No tools found. Try a different search or category.</p>
-      <p class="shop-footnote"><span aria-hidden="true">✳</span> Demo listings and prices. Orders are not submitted.</p>
+      <p class="shop-footnote"><span aria-hidden="true">✳</span> MMK plan lists are shown where provided. Cart and checkout use sample prices only; orders are not submitted.</p>
     </section>
 <!-- 
     <section class="quote-section" id="about">
@@ -135,7 +139,7 @@
       </div>
       <div class="newsletter-form">
         <a class="button button-dark" href="#shop">Browse the catalog <span aria-hidden="true">↗</span></a>
-        <p>App names and logos belong to their respective owners. This demo is not affiliated with or endorsed by them.</p>
+        <p>App names and logos belong to their respective owners. This store is not affiliated with or endorsed by them.</p>
       </div>
     </section> -->
   </main>
@@ -146,7 +150,7 @@
       <span>reborn<span class="brand-dot">.</span></span>
     </a>
     <p>Digital tools, all in one place. <span aria-hidden="true">✳</span> © 2026 Reborn</p>
-    <div class="footer-links"><a href="#shop">Browse apps</a><a href="#about">How it works</a><a href="#newsletter">About this demo</a></div>
+    <div class="footer-links"><a href="#shop">Browse apps</a><a href="#about">How it works</a><a href="#newsletter">About</a></div>
   </footer>
 
   <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
@@ -169,7 +173,7 @@
     <div class="cart-items" id="cartItems"><p class="cart-empty">Your bag's feeling a little light.<br><a href="#shop" id="continueShopping">Find something good <span aria-hidden="true">↗</span></a></p></div>
     <div class="drawer-footer" id="drawerFooter" hidden>
       <p><span>Selected subtotal</span><strong id="cartSubtotal">$0</strong></p>
-      <small>This demo checkout does not process orders.</small>
+      <small>Orders are not submitted.</small>
       <button class="button button-dark checkout-button" id="checkoutButton" type="button">Continue to checkout <span aria-hidden="true">↗</span></button>
     </div>
   </aside>

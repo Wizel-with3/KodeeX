@@ -44,24 +44,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 }, { once: true });
 
-const perfumeProducts = [
-  { name: "VERSACE EROS EDP", image: "VERSACE EROS EDP.webp" },
-  { name: "VERSACE EROS FLAME", image: "VERSACE EROS FLAME EDP.webp" },
-  { name: "VERSACE EROS NAJIM", image: "VERSACE EROS NAJIM PARFUM.webp" },
-  { name: "BORN IN ROMA DONNA", image: "BORN IN ROMA DONNA EAU DE PARFUM.webp" },
-  { name: "BORN IN ROMA DONNA GREEN STRAVAGANZA", image: "Born in Roma Donna Green Stravaganza.webp" },
-  { name: "BORN IN ROMA UOMO", image: "Born in Roma Uomo Eau de Toilette.webp" },
-  { name: "BORN IN ROMA UOMO YELLOW DREAM", image: "Born in Roma Uomo Yellow Dream Eau de Toilette.webp" },
-  { name: "VENDETTA DONNA", image: "VENDETTA DONNA EAU DE PARFUM.webp" },
-  { name: "VENDETTA UOMO", image: "VENDETTA UOMO EAU DE PARFUM.webp" }
-].map((product) => ({
-  ...product,
-  category: "Perfume",
-  imagePath: `./Purfume/img/${encodeURIComponent(product.image)}`,
-  href: "./Purfume/purfumeindex.html",
-  source: "perfume"
-}));
-
 const digitalProducts = [
   { name: "Canva Pro", image: "canva.webp", category: "Design & video" },
   { name: "CapCut Pro", image: "capcut.webp", category: "Design & video" },
@@ -72,7 +54,7 @@ const digitalProducts = [
   { name: "ELSA Speak Premium", image: "elsaspeak.webp", category: "Learning" },
   { name: "edX Learning Pass", image: "edx.webp", category: "Learning" },
   { name: "ExpressVPN", image: "express_vpn.webp", category: "Privacy" },
-  { name: "Happ VPN", image: "Happ_vpn.webp", category: "Privacy" },
+  { name: "Happ VPN", image: "happ_vpn.webp", category: "Privacy" },
   { name: "Figma Professional", image: "figma.webp", category: "Design & video" },
   { name: "Google Gemini Advanced", image: "gemini.webp", category: "AI & writing" },
   { name: "Leonardo AI", image: "leonardo_ai.webp", category: "AI & writing" },
@@ -115,10 +97,10 @@ function createFeaturedProductCard(product) {
   card.dataset.source = product.source;
 
   const imageWrap = document.createElement("span");
-  imageWrap.className = `product-image ${product.source === "perfume" ? "product-rose" : "product-violet"}`;
+  imageWrap.className = "product-image product-violet";
   const image = document.createElement("img");
   image.src = product.imagePath;
-  image.alt = product.source === "perfume" ? `${product.name} perfume bottle` : `${product.name} app icon`;
+  image.alt = `${product.name} app icon`;
   image.loading = "lazy";
   imageWrap.append(image);
 
@@ -145,11 +127,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const categoryFilter = document.querySelector("#productCategoryFilter");
   if (featuredProducts) {
     const pagination = document.querySelector("#productPagination");
-    const allProducts = [...perfumeProducts, ...digitalProducts];
-    const firstPage = getRandomProducts([
-      ...getRandomProducts(perfumeProducts, 6),
-      ...getRandomProducts(digitalProducts, 6)
-    ], 12);
+    const allProducts = digitalProducts;
+    const firstPage = getRandomProducts(digitalProducts, 12);
     const firstPageProducts = new Set(firstPage);
     const remainingProducts = allProducts.filter((product) => !firstPageProducts.has(product));
     const fullSelection = [
