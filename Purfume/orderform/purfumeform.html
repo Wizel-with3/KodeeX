@@ -14,35 +14,34 @@
     :root {
       color-scheme: dark;
       font-family: "DM Sans", "Noto Sans Myanmar", sans-serif;
-      --paper: #0d0b12;
-      --surface: #15121c;
-      --surface-raised: #211a2d;
-      --field: #0d0b12;
-      --ink: #f4f0fa;
-      --muted: #a49cac;
-      --line: #2b2634;
-      --line-strong: #51465f;
-      --green: #7543e8;
-      --orange: #ff4d65;
-      --orange-bright: #ff8794;
-      --orange-light: #34202b;
+      --paper: #111214;
+      --surface: #1b1d20;
+      --surface-raised: #222428;
+      --field: #17191c;
+      --ink: #f1f2f3;
+      --muted: #888c92;
+      --line: #303236;
+      --line-strong: #45484d;
+      --accent: #c4c7cb;
+      --accent-bright: #e2e4e6;
+      --accent-soft: rgba(218, 221, 225, 0.1);
       --form-shadow: 0 16px 42px rgba(0, 0, 0, 0.34);
     }
 
     :root[data-theme="light"] {
       color-scheme: light;
-      --paper: #faf9fc;
-      --surface: #ffffff;
-      --surface-raised: #f1ebfa;
-      --field: #ffffff;
-      --ink: #211d28;
-      --muted: #716a7c;
-      --line: #e5e0eb;
-      --line-strong: #d7cde5;
-      --orange: #e34b65;
-      --orange-bright: #c83d56;
-      --orange-light: #fff1f3;
-      --form-shadow: 0 12px 36px rgba(49, 31, 74, 0.09);
+      --paper: #eceef0;
+      --surface: #f8f9fa;
+      --surface-raised: #e4e6e8;
+      --field: #f4f5f6;
+      --ink: #222427;
+      --muted: #686c72;
+      --line: #d5d8db;
+      --line-strong: #b7bbc0;
+      --accent: #55595f;
+      --accent-bright: #34373b;
+      --accent-soft: rgba(85, 89, 95, 0.12);
+      --form-shadow: 0 12px 36px rgba(25, 27, 30, 0.09);
     }
 
     * {
@@ -58,7 +57,9 @@
       align-items: center;
       justify-content: flex-start;
       padding: 24px 16px;
-      background: var(--paper);
+      background:
+        radial-gradient(ellipse at 70% 8%, rgba(210, 214, 219, 0.07), transparent 36%),
+        var(--paper);
       color: var(--ink);
     }
 
@@ -103,9 +104,9 @@
     }
 
     .close-form-button:hover {
-      border-color: var(--orange);
-      background: var(--orange-light);
-      color: var(--orange-bright);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-bright);
     }
 
     .close-form-icon {
@@ -201,8 +202,8 @@
 
     input:focus,
     textarea:focus {
-      border-color: var(--green);
-      box-shadow: 0 0 0 3px rgba(117, 67, 232, 0.18);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
     #status {

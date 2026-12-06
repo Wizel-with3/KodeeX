@@ -81,6 +81,24 @@ const digitalProducts = [
   source: "rds"
 }));
 
+const perfumeProducts = [
+  { name: "VERSACE EROS EDP", image: "VERSACE EROS EDP.webp" },
+  { name: "VERSACE EROS FLAME", image: "VERSACE EROS FLAME EDP.webp" },
+  { name: "VERSACE EROS NAJIM", image: "VERSACE EROS NAJIM PARFUM.webp" },
+  { name: "BORN IN ROMA DONNA", image: "BORN IN ROMA DONNA EAU DE PARFUM.webp" },
+  { name: "BORN IN ROMA DONNA GREEN STRAVAGANZA", image: "Born in Roma Donna Green Stravaganza.webp" },
+  { name: "BORN IN ROMA UOMO", image: "Born in Roma Uomo Eau de Toilette.webp" },
+  { name: "BORN IN ROMA UOMO YELLOW DREAM", image: "Born in Roma Uomo Yellow Dream Eau de Toilette.webp" },
+  { name: "VENDETTA DONNA", image: "VENDETTA DONNA EAU DE PARFUM.webp" },
+  { name: "VENDETTA UOMO", image: "VENDETTA UOMO EAU DE PARFUM.webp" }
+].map((product) => ({
+  ...product,
+  category: "Perfume",
+  imagePath: `./Purfume/img/${encodeURIComponent(product.image)}`,
+  href: "./Purfume/purfumeindex.html#collection",
+  source: "perfume"
+}));
+
 function getRandomProducts(products, count) {
   const shuffled = [...products];
   for (let index = shuffled.length - 1; index > 0; index -= 1) {
@@ -97,10 +115,10 @@ function createFeaturedProductCard(product) {
   card.dataset.source = product.source;
 
   const imageWrap = document.createElement("span");
-  imageWrap.className = "product-image product-violet";
+  imageWrap.className = `product-image product-violet${product.source === "perfume" ? " product-perfume" : ""}`;
   const image = document.createElement("img");
   image.src = product.imagePath;
-  image.alt = `${product.name} app icon`;
+  image.alt = product.source === "perfume" ? `${product.name} perfume bottle` : `${product.name} app icon`;
   image.loading = "lazy";
   imageWrap.append(image);
 
@@ -122,19 +140,43 @@ function createFeaturedProductCard(product) {
   return card;
 }
 
+function createTopSalePerfumeCard(product) {
+  const card = document.createElement("a");
+  card.className = "category-card category-fresh category-perfume";
+  card.href = product.href;
+
+  const image = document.createElement("img");
+  image.src = product.imagePath;
+  image.alt = `${product.name} perfume bottle`;
+  image.loading = "lazy";
+
+  const brand = document.createElement("span");
+  brand.className = "category-brand-name";
+  brand.textContent = "KodeX Perfume";
+
+  const copy = document.createElement("span");
+  copy.className = "category-copy";
+  const category = document.createElement("span");
+  category.textContent = "Perfume";
+  const name = document.createElement("strong");
+  name.textContent = product.name;
+  copy.append(category, name);
+
+  const arrow = document.createElement("span");
+  arrow.className = "circle-arrow";
+  arrow.setAttribute("aria-hidden", "true");
+  arrow.textContent = "↗";
+
+  card.append(image, brand, copy, arrow);
+  return card;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const featuredProducts = document.querySelector("#featuredProducts");
   const categoryFilter = document.querySelector("#productCategoryFilter");
   if (featuredProducts) {
     const pagination = document.querySelector("#productPagination");
-    const allProducts = digitalProducts;
-    const firstPage = getRandomProducts(digitalProducts, 12);
-    const firstPageProducts = new Set(firstPage);
-    const remainingProducts = allProducts.filter((product) => !firstPageProducts.has(product));
-    const fullSelection = [
-      ...getRandomProducts(firstPage, firstPage.length),
-      ...getRandomProducts(remainingProducts, remainingProducts.length)
-    ];
+    const fullSelection = getRandomProducts([...perfumeProducts, ...digitalProducts], perfumeProducts.length + digitalProducts.length);
     let visibleProducts = fullSelection;
     let currentPage = 1;
     const mobileLayout = window.matchMedia("(max-width: 620px)");
@@ -242,11 +284,108 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const track = document.querySelector(".top-sale-track");
   const topSaleSet = track && track.querySelector(".top-sale-set");
-  if (track && topSaleSet) {
-    for (let copyIndex = 0; copyIndex < 2; copyIndex += 1) {
-      const copy = topSaleSet.cloneNode(true);
-      copy.setAttribute("data-marquee-copy", String(copyIndex + 1));
-      track.append(copy);
-    }
+  const topSaleViewport = document.querySelector("#topSaleMarquee");
+  const topSalePrevious = document.querySelector("#topSalePrevious");
+  const topSaleNext = document.querySelector("#topSaleNext");
+  const topSalePosition = document.querySelector("#topSalePosition");
+  const topSaleToggle = document.querySelector("#topSaleToggle");
+  if (track && topSaleSet && topSaleViewport && topSalePrevious && topSaleNext && topSalePosition && topSaleToggle) {
+    topSaleSet.append(...perfumeProducts.map(createTopSalePerfumeCard));
+    const topSaleCards = [...topSaleSet.querySelectorAll(".category-card")];
+    const itemsPerView = 2;
+    const cloneCard = (card) => {
+      const clone = card.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      clone.dataset.clone = "true";
+      clone.tabIndex = -1;
+      return clone;
+    };
+    const firstClones = topSaleCards.slice(0, itemsPerView).map(cloneCard);
+    const lastClones = topSaleCards.slice(-itemsPerView).map(cloneCard);
+    topSaleSet.append(...firstClones);
+    topSaleSet.prepend(...lastClones);
+    let activeTopSaleIndex = 0;
+    let pendingResetIndex = null;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let isPaused = reduceMotion.matches;
+
+    const updateTopSaleControls = () => {
+      topSalePrevious.disabled = false;
+      topSaleNext.disabled = false;
+      const visibleIndexes = new Set(
+        Array.from(
+          { length: Math.min(itemsPerView, topSaleCards.length - activeTopSaleIndex) },
+          (_, offset) => activeTopSaleIndex + offset
+        )
+      );
+      topSaleCards.forEach((card, index) => {
+        const isVisible = visibleIndexes.has(index);
+        card.setAttribute("aria-hidden", String(!isVisible));
+        card.tabIndex = isVisible ? 0 : -1;
+      });
+      topSalePosition.textContent = `${Math.floor(activeTopSaleIndex / itemsPerView) + 1} / ${Math.ceil(topSaleCards.length / itemsPerView)}`;
+      topSaleToggle.textContent = isPaused ? "Play" : "Pause";
+      topSaleToggle.setAttribute("aria-label", `${isPaused ? "Play" : "Pause"} Top Sale animation`);
+      topSaleToggle.setAttribute("aria-pressed", String(isPaused));
+    };
+
+    const moveTopSale = (direction) => {
+      const nextIndex = (activeTopSaleIndex + direction + topSaleCards.length) % topSaleCards.length;
+      let trackIndex = nextIndex + itemsPerView;
+      pendingResetIndex = null;
+
+      if (direction > 0 && activeTopSaleIndex === topSaleCards.length - 1) {
+        trackIndex = topSaleCards.length + itemsPerView;
+        pendingResetIndex = itemsPerView;
+      } else if (direction < 0 && activeTopSaleIndex === 0) {
+        trackIndex = 0;
+        pendingResetIndex = topSaleCards.length;
+      }
+
+      activeTopSaleIndex = nextIndex;
+      topSaleSet.style.transform = `translateX(-${trackIndex * 50}%)`;
+      updateTopSaleControls();
+    };
+
+    topSaleSet.style.transition = "none";
+    topSaleSet.style.transform = `translateX(-${itemsPerView * 50}%)`;
+    topSaleSet.getBoundingClientRect();
+    topSaleSet.style.removeProperty("transition");
+
+    topSalePrevious.addEventListener("click", () => moveTopSale(-1));
+    topSaleNext.addEventListener("click", () => moveTopSale(1));
+    topSaleViewport.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        moveTopSale(-1);
+      }
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        moveTopSale(1);
+      }
+    });
+    topSaleToggle.addEventListener("click", () => {
+      isPaused = !isPaused;
+      updateTopSaleControls();
+      if (!isPaused) moveTopSale(1);
+    });
+    topSaleSet.addEventListener("transitionend", (event) => {
+      if (event.propertyName !== "transform") return;
+      if (pendingResetIndex !== null) {
+        topSaleSet.style.transition = "none";
+        topSaleSet.style.transform = `translateX(-${pendingResetIndex * 50}%)`;
+        topSaleSet.getBoundingClientRect();
+        topSaleSet.style.removeProperty("transition");
+        pendingResetIndex = null;
+      }
+      if (!isPaused) moveTopSale(1);
+    });
+    reduceMotion.addEventListener("change", (event) => {
+      isPaused = event.matches;
+      updateTopSaleControls();
+      if (!isPaused) moveTopSale(1);
+    });
+    updateTopSaleControls();
+    if (!isPaused) window.setTimeout(() => moveTopSale(1), 3000);
   }
 }, { once: true });

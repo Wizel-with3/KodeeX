@@ -13,16 +13,15 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="2H home">
+    <a class="brand" href="#top" aria-label="TwoH home">
       <img class="brand-logo" src="./img/h2.png" alt="">
-      <span>2H</span>
+      <span>TwoH</span>
     </a>
     <nav class="main-nav" aria-label="Main navigation">
       <a href="#offers">Marketplace</a>
       <a href="#help">Help center</a>
     </nav>
     <div class="header-actions">
-      <span class="currency-label"> USD <span class="chevron" aria-hidden="true"></span></span>
       <a class="button button-accent header-sell" href="#sell">Sell items <span aria-hidden="true">↗</span></a>
     </div>
   </header>
@@ -33,48 +32,25 @@
         <p class="hero-kicker"><span aria-hidden="true">✦</span> Player-to-player marketplace</p>
         <h1 id="heroTitle">Better loot.<br><em>Less grind.</em></h1>
         <p class="hero-description">Buy and sell skins, mounts, and in-game currency from fellow players.</p>
-        <form class="hero-search" id="searchForm" role="search">
+        <!-- <form class="hero-search" id="searchForm" role="search">
           <label class="visually-hidden" for="heroSearch">Search for a game or item</label>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
           <input id="heroSearch" type="search" placeholder="Search for a game or item">
           <button class="button button-accent" type="submit">Search <span aria-hidden="true">↗</span></button>
-        </form>
-        <div class="popular-searches" aria-label="Popular searches">
+        </form> -->
+        <!-- <div class="popular-searches" aria-label="Popular searches">
           <span>Popular</span>
           <button type="button" data-search-term="Counter-Strike 2"></button>
           <button type="button" data-search-term="World of Warcraft"></button>
           <button type="button" data-search-term="Divine Orb"></button>
-        </div>
+        </div> -->
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <span class="hero-orbit orbit-one"></span>
-        <span class="hero-orbit orbit-two"></span>
-        <svg class="treasure-chest" viewBox="0 0 360 270">
-          <defs>
-            <linearGradient id="chestWood" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f0a35c"/><stop offset=".45" stop-color="#a84f36"/><stop offset="1" stop-color="#552d35"/></linearGradient>
-            <linearGradient id="chestGold" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ffe2a0"/><stop offset=".45" stop-color="#e69a4e"/><stop offset="1" stop-color="#9d572f"/></linearGradient>
-            <linearGradient id="crystal" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff0b1"/><stop offset=".48" stop-color="#ffb24c"/><stop offset="1" stop-color="#d75d35"/></linearGradient>
-            <filter id="chestShadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
-          </defs>
-          <ellipse cx="183" cy="232" rx="119" ry="17" fill="#100b12" opacity=".55" filter="url(#chestShadow)"/>
-          <path d="M87 116q5-63 95-77 89 12 95 77l-15 42H103z" fill="#71343b" stroke="#f1ae69" stroke-width="5"/>
-          <path d="M102 112q8-46 80-59 70 13 80 59z" fill="#a9503b" stroke="#edaa64" stroke-width="4"/>
-          <path d="m182 26 27 31-13 25-24-9-13-24z" fill="url(#crystal)" stroke="#ffe0a2" stroke-width="3"/>
-          <path d="m182 26-3 47 17 9 13-25z" fill="#ffca70"/>
-          <path d="m158 49 14 24 20 9-27 4-17-14z" fill="#e87542"/>
-          <path d="M78 112h208v85q-104 55-208 0z" fill="url(#chestWood)" stroke="#f2b36b" stroke-width="6"/>
-          <path d="M78 127h208v17H78zM78 190q104 48 208 0v15q-104 55-208 0z" fill="url(#chestGold)"/>
-          <path d="M110 128v72m145-72v72" stroke="#f0b16a" stroke-width="8"/>
-          <path d="M159 144h47v45h-47z" rx="8" fill="#f3bd72" stroke="#743a35" stroke-width="5"/>
-          <path d="M174 154h17v24h-17z" rx="8" fill="#6e3540"/>
-          <path d="m64 207 18-9 17 11-18 10zM267 216l19-11 19 10-19 12zM123 226l14-8 12 8-14 9z" fill="url(#chestGold)"/>
-          <path d="m71 71 3 12 12 3-12 3-3 12-3-12-12-3 12-3zM278 82l2 8 8 2-8 2-2 8-2-8-8-2 8-2z" fill="#ffd690"/>
-          <circle cx="287" cy="54" r="4" fill="#ffce78"/><circle cx="93" cy="48" r="3" fill="#ffce78"/>
-        </svg>
+      <div class="hero-art">
+        <img src="./img/HinTwo-hero.png" alt="HinTwo — Your Choice Our Service">
       </div>
     </section>
 
-    <section class="benefit-strip" aria-label="Marketplace benefits">
+    <!-- <section class="benefit-strip" aria-label="Marketplace benefits">
       <article class="benefit">
         <span class="benefit-icon" aria-hidden="true">✓</span>
         <span><strong>Buyer protection</strong><small>Payment held until delivery</small></span>
@@ -91,24 +67,24 @@
         <span class="benefit-icon" aria-hidden="true">?</span>
         <span><strong>Help center</strong><small>Get help with your order</small></span>
       </article>
-    </section>
+    </section> -->
 
     <section class="games-section" id="games" aria-labelledby="gamesTitle">
       <div class="section-heading">
         <div>
           <p class="eyebrow">Find your game</p>
-          <h2 id="gamesTitle">Popular games</h2>
+          <h2 id="gamesTitle">Games Lists</h2>
           <p class="section-description">Shop by title to find items for the games you play.</p>
         </div>
-        <a class="text-link" href="#offers">All games <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="#albion-items">Browse items <span aria-hidden="true">→</span></a>
       </div>
       <div class="game-grid">
-        <button class="game-card game-cs" type="button" data-search-term="">
-          <span class="game-logo" aria-hidden="true"><span></span></span>
-          <span class="game-card-copy"><strong></strong><small> &amp; </small></span>
+        <a class="game-card game-albion" href="#albion-items">
+          <span class="game-logo" aria-hidden="true"><img src="./img/albion-logo.webp" alt="" loading="lazy"></span>
+          <span class="game-card-copy"><strong>Albion Online</strong><small>Silver · Gold · Premium</small></span>
           <span class="game-arrow" aria-hidden="true">↗</span>
-        </button>
-        <button class="game-card game-wow" type="button" data-search-term="">
+        </a>
+        <!-- <button class="game-card game-wow" type="button" data-search-term="">
           <span class="game-logo" aria-hidden="true"></span>
           <span class="game-card-copy"><strong></strong><small> &amp; </small></span>
           <span class="game-arrow" aria-hidden="true">↗</span>
@@ -132,16 +108,76 @@
           <span class="game-logo" aria-hidden="true"></span>
           <span class="game-card-copy"><strong></strong><small>Car items</small></span>
           <span class="game-arrow" aria-hidden="true">↗</span>
-        </button>
+        </button> -->
       </div>
     </section>
 
-    <section class="offers" id="offers" aria-labelledby="offersTitle">
+    <section class="albion-items" id="albion-items" aria-labelledby="albionItemsTitle">
+      <div class="section-heading">
+        <div>
+          <h2 id="albionItemsTitle">Available game items</h2>
+          <p class="section-description">Choose from Silver, Gold, and Premium products.</p>
+        </div>
+      </div>
+      <div class="albion-item-grid">
+        <article class="albion-item-card albion-item-silver">
+          <div class="albion-item-art">
+            <img src="./img/albion-silver-coin.webp" alt="" loading="lazy">
+          </div>
+          <div class="albion-item-content">
+            <span class="albion-item-type">In-game currency</span>
+            <h3>Silver</h3>
+            <p>Silver coins for your Albion Online needs.</p>
+            <label class="visually-hidden" for="silverAmount">Silver amount</label>
+            <input class="albion-item-amount" id="silverAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="Enter amount">
+            <div class="albion-item-prices" aria-label="Silver pricing">
+              <div><span>Buy Price</span><strong>On request</strong></div>
+              <div><span>Sell Price</span><strong>On request</strong></div>
+            </div>
+          </div>
+        </article>
+        <article class="albion-item-card albion-item-gold">
+          <div class="albion-item-art">
+            <img src="./img/ablion-gold-coin.webp" alt="" loading="lazy">
+          </div>
+          <div class="albion-item-content">
+            <span class="albion-item-type">In-game currency</span>
+            <h3>Gold</h3>
+            <p>Gold currency for Albion Online.</p>
+            <label class="visually-hidden" for="goldAmount">Gold amount</label>
+            <input class="albion-item-amount" id="goldAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="Enter amount">
+            <div class="albion-item-prices" aria-label="Gold pricing">
+              <div><span>Buy Price</span><strong>On request</strong></div>
+              <div><span>Sell Price</span><strong>On request</strong></div>
+            </div>
+          </div>
+        </article>
+        <article class="albion-item-card albion-item-premium">
+          <div class="albion-item-art">
+            <img src="./img/albion-premium.webp" alt="" loading="lazy">
+          </div>
+          <div class="albion-item-content">
+            <span class="albion-item-type">Membership</span>
+            <h3>Premium</h3>
+            <p>Premium status for Albion Online.</p>
+            <label class="visually-hidden" for="premiumAmount">Premium amount</label>
+            <input class="albion-item-amount" id="premiumAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="Enter amount">
+            <div class="albion-item-prices" aria-label="Premium pricing">
+              <div><span>Buy Price</span><strong>On request</strong></div>
+              <div><span>Sell Price</span><strong>On request</strong></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- <section class="offers" id="offers" aria-labelledby="offersTitle">
       <div class="section-heading offers-heading">
         <div>
           <p class="eyebrow">The marketplace</p>
           <h2 id="offersTitle">Trending offers</h2>
           <p class="section-description">Compare prices, seller ratings, and estimated delivery.</p>
+          <p class="currency-note">Prices converted at 1 USD = 2,093.7 MMK (Dec 3, 2026) and rounded to the nearest 100 MMK.</p>
         </div>
       </div>
       <div class="toolbar">
@@ -164,7 +200,7 @@
       </div>
       <div class="offer-grid" id="offerGrid" aria-live="polite"></div>
       <p class="empty-state" id="emptyState" hidden>No matching offers yet. Try another game or category.</p>
-    </section>
+    </section> -->
 
     <!-- <section class="buying-section" id="how-it-works" aria-labelledby="buyingTitle">
       <div class="section-heading">
@@ -213,53 +249,30 @@
 
   <footer class="site-footer" id="help">
     <div class="footer-inner">
-      <a class="brand footer-brand" href="#top" aria-label="2H home">
+      <a class="brand footer-brand" href="#top" aria-label="TwoH home">
         <img class="brand-logo" src="./img/h2.png" alt="">
-        <span>2H</span>
+        <span>TwoH</span>
       </a>
       <p class="footer-tagline">A marketplace for players to buy and sell in-game items.</p>
       <div class="footer-column">
         <strong>Marketplace</strong>
         <a href="#games">Browse games</a>
-        <a href="#offers">Trending offers</a>
-        <a href="#sell">Sell items</a>
       </div>
       <div class="footer-column">
         <strong>Support</strong>
         <a href="#how-it-works">How it works</a>
-        <a href="#how-it-works">Buyer protection</a>
         <a href="#help">Help center</a>
       </div>
       <div class="footer-column">
         <strong>2H</strong>
         <a href="#top">About us</a>
         <a href="#top">Terms of service</a>
-        <a href="#top">Privacy policy</a>
       </div>
       <div class="footer-bottom">
         <span>© 2026 2H</span>
-        <span>English <i aria-hidden="true">·</i> USD</span>
+        <span>Myanmar <i aria-hidden="true">·</i> MMK</span>
       </div>
     </div>
   </footer>
-
-  <dialog class="offer-dialog" id="offerDialog" aria-labelledby="dialogTitle">
-    <button class="dialog-close" id="closeDialog" type="button" aria-label="Close offer details">×</button>
-    <p class="eyebrow">Offer details</p>
-    <h2 id="dialogTitle"></h2>
-    <p id="dialogDescription"></p>
-    <div class="dialog-summary">
-      <span>Estimated delivery</span>
-      <strong id="dialogDelivery"></strong>
-    </div>
-    <p class="demo-note">Marketplace preview only. No purchase will be made.</p>
-  </dialog>
-
-  <dialog class="offer-dialog" id="infoDialog" aria-labelledby="infoDialogTitle">
-    <button class="dialog-close" id="closeInfoDialog" type="button" aria-label="Close">×</button>
-    <p class="eyebrow">2H</p>
-    <h2 id="infoDialogTitle">Coming soon</h2>
-    <p id="infoDialogMessage">This marketplace preview does not have account services enabled.</p>
-  </dialog>
 </body>
 </html>

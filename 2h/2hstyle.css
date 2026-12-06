@@ -381,17 +381,17 @@ h1 {
 
 .offer-price {
   color: #f6f2f7;
-  font-size: 19px;
+  font-size: 16px;
   font-weight: 700;
-  letter-spacing: -.045em;
+  letter-spacing: -.02em;
   white-space: nowrap;
 }
 
-.offer-price small {
-  margin-right: 1px;
-  color: #c9c1ce;
-  font-size: 11px;
-  font-weight: 600;
+.currency-note {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 8px;
+  line-height: 1.5;
 }
 
 .view-offer {
@@ -769,7 +769,6 @@ h1 {
   border: 1px solid rgba(255, 255, 255, .09);
   border-radius: 16px;
   background:
-    radial-gradient(ellipse at 77% 52%, rgba(201, 111, 71, .21), transparent 34%),
     linear-gradient(112deg, #2a1a23 0%, #48242d 58%, #35202e 100%);
   box-shadow: 0 20px 60px rgba(0, 0, 0, .22);
 }
@@ -785,8 +784,9 @@ h1 {
 .hero-copy {
   position: relative;
   z-index: 1;
-  width: 59%;
-  padding: 31px 0 30px 34px;
+  width: 54%;
+  max-width: 650px;
+  padding: 31px 34px 30px;
 }
 
 .hero-kicker {
@@ -913,44 +913,21 @@ h1 {
 
 .hero-art {
   position: absolute;
-  inset: 0 0 0 auto;
+  inset: 0 24px 0 auto;
   display: grid;
-  width: 46%;
+  width: 44%;
   place-items: center;
   pointer-events: none;
 }
 
-.treasure-chest {
-  position: relative;
-  z-index: 1;
-  width: min(94%, 360px);
-  overflow: visible;
-  filter: drop-shadow(0 18px 22px rgba(18, 8, 12, .32));
-  animation: chest-float 5s ease-in-out infinite;
-}
-
-.hero-orbit {
-  position: absolute;
-  border: 1px solid rgba(255, 194, 131, .13);
-  border-radius: 50%;
-  transform: rotate(-23deg);
-}
-
-.orbit-one {
-  width: 250px;
-  height: 128px;
-}
-
-.orbit-two {
-  width: 300px;
-  height: 172px;
-  border-color: rgba(255, 194, 131, .08);
-  transform: rotate(28deg);
-}
-
-@keyframes chest-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-7px); }
+.hero-art img {
+  display: block;
+  width: min(100%, 430px);
+  max-height: 82%;
+  object-fit: contain;
+  border-radius: 8px;
+  filter: invert(1) sepia(.9) saturate(1.2);
+  mix-blend-mode: screen;
 }
 
 .benefit-strip {
@@ -1016,6 +993,7 @@ h1 {
 }
 
 .games-section,
+.albion-items,
 .offers,
 .buying-section {
   margin-top: 37px;
@@ -1083,6 +1061,7 @@ h1 {
   background: linear-gradient(135deg, #1a1720, #141219);
   color: #f1edf4;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
   transition: transform .18s ease, border-color .18s ease, background .18s ease;
 }
@@ -1113,7 +1092,23 @@ h1 {
   font-size: 7px;
 }
 
-.game-cs .game-logo { background: linear-gradient(145deg, #542d2a, #261b22); color: #ef9b6e; }
+.game-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.game-albion .game-logo {
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+}
+
 .game-wow .game-logo { background: linear-gradient(145deg, #24473d, #172b2c); color: #b4d7b8; font-family: Georgia, serif; font-size: 19px; }
 .game-diablo .game-logo { background: linear-gradient(145deg, #542a32, #251a25); color: #f09a72; font-family: Georgia, serif; font-size: 15px; }
 .game-roblox .game-logo { background: linear-gradient(145deg, #282d49, #191c2c); color: #d9deff; font-size: 20px; }
@@ -1141,6 +1136,137 @@ h1 {
 .game-card-copy small {
   color: #89818f;
   font-size: 7px;
+}
+
+.albion-items {
+  scroll-margin-top: 24px;
+}
+
+.albion-item-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.albion-item-card {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 142px;
+  grid-template-columns: minmax(0, 112px) minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--surface-raised), var(--surface));
+}
+
+.albion-item-art {
+  display: grid;
+  min-height: 142px;
+  place-items: center;
+  background: radial-gradient(circle at 50% 45%, rgba(201, 111, 71, .14), transparent 72%);
+}
+
+.albion-item-silver .albion-item-art {
+  background: radial-gradient(circle at 50% 45%, rgba(175, 190, 211, .2), transparent 72%);
+}
+
+.albion-item-gold .albion-item-art {
+  background: radial-gradient(circle at 50% 45%, rgba(226, 174, 84, .2), transparent 72%);
+}
+
+.albion-item-premium .albion-item-art {
+  background: radial-gradient(circle at 50% 45%, rgba(207, 97, 112, .2), transparent 72%);
+}
+
+.albion-item-art img {
+  display: block;
+  width: 84%;
+  height: 84%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .28));
+}
+
+.albion-item-content {
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 13px;
+}
+
+.albion-item-type {
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.albion-item-content h3 {
+  margin: 0;
+  color: #f2eff5;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.albion-item-content p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.albion-item-amount {
+  appearance: textfield;
+  width: 100%;
+  min-width: 0;
+  height: 27px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  outline: none;
+  background: rgba(9, 9, 13, .55);
+  color: #f2eff5;
+  font: inherit;
+  font-size: 9px;
+}
+
+.albion-item-amount::-webkit-inner-spin-button,
+.albion-item-amount::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.albion-item-amount::placeholder {
+  color: var(--subtle);
+}
+
+.albion-item-amount:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.albion-item-prices {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  display: flex;
+  gap: 12px;
+}
+
+.albion-item-prices div {
+  display: grid;
+  gap: 3px;
+}
+
+.albion-item-prices span {
+  color: var(--muted);
+  font-size: 7px;
+}
+
+.albion-item-prices strong {
+  color: var(--accent);
+  font-size: 8px;
 }
 
 .game-arrow {
@@ -1372,6 +1498,10 @@ h1 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  .albion-item-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .benefit {
     padding-inline: 8px;
   }
@@ -1382,6 +1512,10 @@ h1 {
 }
 
 @media (max-width: 720px) {
+  .albion-items:not(.is-selected) {
+    display: none;
+  }
+
   .site-header {
     gap: 14px;
     padding-inline: 22px;
@@ -1404,12 +1538,13 @@ h1 {
   }
 
   .hero-copy {
-    width: 66%;
+    width: 59%;
     padding-left: 25px;
   }
 
   .hero-art {
-    width: 42%;
+    right: 12px;
+    width: 38%;
   }
 
   .benefit-strip {
@@ -1463,7 +1598,8 @@ h1 {
   }
 
   .hero-card {
-    min-height: 330px;
+    flex-direction: column;
+    min-height: 0;
     align-items: flex-start;
     border-radius: 13px;
   }
@@ -1471,6 +1607,18 @@ h1 {
   .hero-copy {
     width: 100%;
     padding: 24px 18px 22px;
+  }
+
+  .hero-art {
+    position: relative;
+    inset: auto;
+    width: min(calc(100% - 36px), 320px);
+    margin: 0 auto 18px;
+  }
+
+  .hero-art img {
+    width: 100%;
+    max-height: none;
   }
 
   .hero-card h1 {
@@ -1486,27 +1634,6 @@ h1 {
     position: relative;
     z-index: 2;
     width: 100%;
-  }
-
-  .hero-art {
-    inset: auto -17px -32px auto;
-    width: 52%;
-    height: 145px;
-    opacity: .63;
-  }
-
-  .treasure-chest {
-    width: 100%;
-  }
-
-  .orbit-one {
-    width: 160px;
-    height: 86px;
-  }
-
-  .orbit-two {
-    width: 190px;
-    height: 110px;
   }
 
   .benefit-strip {
@@ -1534,6 +1661,7 @@ h1 {
   }
 
   .games-section,
+  .albion-items,
   .offers,
   .buying-section {
     margin-top: 29px;
@@ -1550,6 +1678,10 @@ h1 {
   .game-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
+  }
+
+  .albion-item-grid {
+    grid-template-columns: 1fr;
   }
 
   .game-card {

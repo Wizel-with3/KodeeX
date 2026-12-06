@@ -42,7 +42,7 @@
   </header>
 
   <main id="top">
-    <section class="hero page-width" aria-labelledby="hero-title">
+    <!-- <section class="hero page-width" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow"><span aria-hidden="true"></span> KODEX WebStore · Find Your Vibe</p>
         <h1 id="hero-title"><span class="hero-title-lead">Whatever You Need</span><br><em>We Can Give.</em></h1>
@@ -58,7 +58,7 @@
         <span class="visual-caption">We're On You Side</span>
         <img src="./logo_white.png" alt="KodeX logo" loading="lazy">
       </div>
-    </section>
+    </section> -->
 
     <section class="promise-strip page-width" aria-label="What makes KodeX different">
       <p>WakeUp EveryDay</p>
@@ -68,32 +68,42 @@
       <p>Make Every Moment Yours</p>
     </section>
 
-    <section class="categories section-shell page-width" aria-labelledby="categories-title">
+    <!-- <section class="categories section-shell page-width" aria-labelledby="categories-title">
       <div class="section-heading">
         <div>
           <p class="eyebrow">Top Sale</p>
           <h2 id="categories-title">Most Popular <em>On Our WebStore.</em></h2>
         </div>
       </div>
-      <div class="top-sale-marquee">
-        <div class="top-sale-track">
-          <div class="category-grid top-sale-set">
-            <a class="category-card category-bold" href="./RDS/rdsindex.html#shop">
-              <img src="./RDS/img/happ_vpn.webp" alt="Happ VPN app icon" loading="lazy">
-              <span class="category-brand-name">Reborn</span>
-              <span class="category-copy"><span>Privacy</span><strong>Happ VPN</strong></span>
-              <span class="circle-arrow" aria-hidden="true">↗</span>
-            </a>
-            <a class="category-card category-fresh" href="./RDS/rdsindex.html#shop">
-              <img src="./RDS/img/canva.webp" alt="Canva Pro app icon" loading="lazy">
-              <span class="category-brand-name">Reborn</span>
-              <span class="category-copy"><span>Design &amp; video</span><strong>Canva Pro</strong></span>
-              <span class="circle-arrow" aria-hidden="true">↗</span>
-            </a>
+      <div class="top-sale-carousel">
+        <button class="top-sale-control" id="topSalePrevious" type="button" aria-label="Previous top sale product" aria-controls="topSaleMarquee">
+          <span aria-hidden="true">←</span>
+        </button>
+        <div class="top-sale-marquee" id="topSaleMarquee" tabindex="0" role="region" aria-label="Top sale products">
+          <div class="top-sale-track">
+            <div class="category-grid top-sale-set">
+              <a class="category-card category-bold" href="./RDS/rdsindex.html#shop">
+                <img src="./RDS/img/happ_vpn.webp" alt="Happ VPN app icon" loading="lazy">
+                <span class="category-brand-name">Reborn</span>
+                <span class="category-copy"><span>Privacy</span><strong>Happ VPN</strong></span>
+                <span class="circle-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="category-card category-fresh" href="./RDS/rdsindex.html#shop">
+                <img src="./RDS/img/canva.webp" alt="Canva Pro app icon" loading="lazy">
+                <span class="category-brand-name">Reborn</span>
+                <span class="category-copy"><span>Design &amp; video</span><strong>Canva Pro</strong></span>
+                <span class="circle-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
         </div>
+        <button class="top-sale-control" id="topSaleNext" type="button" aria-label="Next top sale product" aria-controls="topSaleMarquee">
+          <span aria-hidden="true">→</span>
+        </button>
       </div>
-    </section>
+      <p class="top-sale-position" id="topSalePosition" aria-live="off">1 / 11</p>
+      <button class="top-sale-toggle" id="topSaleToggle" type="button" aria-label="Pause Top Sale animation" aria-pressed="false">Pause</button>
+    </section> -->
 
     <section class="collection section-shell" id="collection" aria-labelledby="collection-title">
       <div class="page-width">
@@ -107,6 +117,7 @@
             <select id="productCategoryFilter">
               <option value="" selected disabled hidden>Select category</option>
               <option value="rds">Digital Product</option>
+              <option value="perfume">Perfume</option>
             </select>
           </div>
         </div>
@@ -120,7 +131,7 @@
     <section class="game-items section-shell page-width" id="game-items" aria-labelledby="game-items-title">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">From the 2H marketplace</p>
+          <p class="eyebrow">From the TwoH marketplace</p>
           <h2 id="game-items-title">Game items, <em>ready to trade.</em></h2>
           <p class="section-description">Browse popular skins, mounts, currency, and crafting items.</p>
         </div>

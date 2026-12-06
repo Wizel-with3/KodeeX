@@ -562,8 +562,8 @@ function renderCart() {
 function openCartOrderForm() {
   const items = cartToArray();
   window.location.href = items.length > 0
-    ? `./orderform/form.html?cart=${encodeURIComponent(JSON.stringify(items))}`
-    : "./orderform/form.html";
+    ? `./orderform/purfumeform.html?cart=${encodeURIComponent(JSON.stringify(items))}`
+    : "./orderform/purfumeform.html";
 }
 
 function openProductOrderForm() {
@@ -579,7 +579,7 @@ function openProductOrderForm() {
     name: product.name,
     size: sizes[sizeIndex]
   });
-  window.location.href = `./orderform/form.html?${params.toString()}`;
+  window.location.href = `./orderform/purfumeform.html?${params.toString()}`;
 }
 
 yourCartButton.addEventListener("click", () => {
