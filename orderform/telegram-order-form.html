@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="my">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order Form</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Myanmar", "Padauk", sans-serif;
+      background: #f4f5f9;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100
+    }
+
+    .overlay.show {
+      display: flex
+    }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+      border-radius: 16px;
+      padding: 20px 22px 24px
+    }
+
+    .modal-box::-webkit-scrollbar {
+  display: none;
+}
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 20px
+    }
+
+    .cancel-btn {
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 50%;
+      background: #eee;
+      color: #333;
+      font-size: 16px;
+      cursor: pointer
+    }
+
+    .cancel-btn:hover {
+      background: #e0e0e0
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin: 12px 0 6px
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #d5d8e0;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 15px;
+      background: #fff
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: 2px solid #e8478b55;
+      border-color: #e8478b
+    }
+
+    input[readonly],
+    textarea[readonly] {
+      background: #f1f2f6;
+      color: #444
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 70px
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px
+    }
+
+    .types {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px
+    }
+
+    .type {
+      position: relative;
+      margin: 0
+    }
+
+    .type input {
+      position: absolute;
+      opacity: 0;
+      inset: 0;
+      cursor: pointer;
+      margin: 0;
+      width: 100%;
+      height: 100%
+    }
+
+    .type span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      border: 2px solid #d5d8e0;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px
+    }
+
+    .type input:checked+span {
+      border-color: #e8478b;
+      background: #fdeef5;
+      color: #c2306f
+    }
+
+    #kpayBox.hide {
+      display: none
+    }
+
+    .order-btn {
+      box-sizing: border-box;
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      border: 0;
+      border-radius: 10px;
+      background: #e8478b;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer
+    }
+
+    .order-btn:disabled {
+      opacity: .6;
+      cursor: not-allowed
+    }
+
+    #status {
+      margin-top: 12px;
+      font-size: 14px;
+      text-align: center
+    }
+
+    #status.ok {
+      color: #188a42
+    }
+
+    #status.err {
+      color: #c62828
+    }
+
+    @media (max-width:480px) {
+      .row {
+        grid-template-columns: 1fr;
+        gap: 0
+      }
+
+      .modal {
+        padding: 16px
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="overlay show" id="overlay">
+    <div class="modal" id="modal">
+      <div class="modal-head">
+        <h2>Order Form</h2>
+        <button type="button" class="cancel-btn" id="cancelBtn" aria-label="Cancel"><i
+            class="fas fa-xmark"></i></button>
+      </div>
+
+      <form id="orderForm">
+        <div class="row">
+          <div>
+            <label for="sender">Sender</label>
+            <input id="sender" required>
+          </div>
+          <div>
+            <label for="senderPhone">Sender Phone Number</label>
+            <input id="senderPhone" type="tel" required>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="receiver">Receiver</label>
+            <input id="receiver" required>
+          </div>
+          <div>
+            <label for="receiverPhone">Receiver Phone Number</label>
+            <input id="receiverPhone" type="tel" required>
+          </div>
+        </div>
+
+        <label for="address">Address</label>
+        <textarea id="address" required></textarea>
+
+        <label for="gift">Gift Message</label>
+        <textarea id="gift"></textarea>
+
+        <label for="orderInfo">Order Info</label>
+        <textarea id="orderInfo" readonly></textarea>
+
+        <label>Order Type</label>
+        <div class="types">
+          <label class="type">
+            <input type="radio" name="orderType" value="KPAY" checked>
+            <span><i class="fas fa-wallet"></i> KPAY</span>
+          </label>
+          <label class="type">
+            <input type="radio" name="orderType" value="Cash On Delivery">
+            <span><i class="fas fa-truck"></i> Cash On Delivery</span>
+          </label>
+        </div>
+
+        <div id="kpayBox">
+          <div class="row">
+            <div>
+              <label for="kpayName">KPay Account</label>
+              <input id="kpayName" readonly>
+            </div>
+            <div>
+              <label for="kpayPhone">KPay Account Phone Number</label>
+              <input id="kpayPhone" readonly>
+            </div>
+          </div>
+
+          <label for="kpayAmount">KPay Amount</label>
+          <input id="kpayAmount" readonly>
+
+          <label for="slip">KPay Slip (image)</label>
+          <input id="slip" type="file" accept="image/*">
+        </div>
+
+        <button type="submit" class="order-btn" id="orderBtn">Order</button>
+        <div id="status"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /* ====== CONFIG: ဒီနေရာမှာ ပြင်ပါ ====== */
+    const BOT_TOKEN = "9181923719";
+    const CHAT_ID = "-5132481709";
+
+    const FIXED = {
+      orderInfo: "Gift Box Set x 1",
+      kpayName: "Mg Mg",
+      kpayPhone: "09xxxxxxxxx",
+      kpayAmount: "25000 MMK"
+    };
+    /* ==================================== */
+
+    const $ = id => document.getElementById(id);
+    const overlay = $("overlay"), form = $("orderForm"), statusEl = $("status");
+
+    $("orderInfo").value = FIXED.orderInfo;
+    $("kpayName").value = FIXED.kpayName;
+    $("kpayPhone").value = FIXED.kpayPhone;
+    $("kpayAmount").value = FIXED.kpayAmount;
+
+    const closeForm = () => { overlay.classList.remove("show"); form.reset(); toggleKpay(); setStatus(""); };
+
+    $("cancelBtn").onclick = closeForm;
+    // outside click closes the form
+    overlay.addEventListener("click", e => { if (e.target === overlay) closeForm(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeForm(); });
+
+    const getType = () => form.querySelector('input[name="orderType"]:checked').value;
+    function toggleKpay() {
+      const isKpay = getType() === "KPAY";
+      $("kpayBox").classList.toggle("hide", !isKpay);
+      $("slip").required = isKpay;
+    }
+    form.querySelectorAll('input[name="orderType"]').forEach(r => r.addEventListener("change", toggleKpay));
+    toggleKpay();
+
+    function setStatus(msg, cls) { statusEl.textContent = msg; statusEl.className = cls || ""; }
+
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const type = getType();
+      const file = $("slip").files[0];
+
+      if (type === "KPAY" && !file) return setStatus("KPay slip ပုံ ထည့်ပါ။", "err");
+      if (file && !file.type.startsWith("image/")) return setStatus("ပုံဖိုင် (image) သာ ရွေးပါ။", "err");
+
+      const text =
+        `🛒 New Order
+👤 Sender: ${$("sender").value}
+📞 Sender Phone: ${$("senderPhone").value}
+🎁 Receiver: ${$("receiver").value}
+📞 Receiver Phone: ${$("receiverPhone").value}
+📍 Address: ${$("address").value}
+💌 Gift Message: ${$("gift").value || "-"}
+📦 Order Info: ${$("orderInfo").value}
+💳 Order Type: ${type}` +
+        (type === "KPAY"
+          ? `
+🏦 KPay Account: ${$("kpayName").value}
+📱 KPay Phone: ${$("kpayPhone").value}
+💰 Amount: ${$("kpayAmount").value}`
+          : "");
+
+      const btn = $("orderBtn");
+      btn.disabled = true;
+      setStatus("ပို့နေပါတယ်...");
+
+      try {
+        const api = `https://api.telegram.org/bot${BOT_TOKEN}/`;
+        const fd = new FormData();
+        fd.append("chat_id", CHAT_ID);
+        let res;
+        if (type === "KPAY" && file) {
+          fd.append("photo", file);
+          fd.append("caption", text.slice(0, 1024));
+          res = await fetch(api + "sendPhoto", { method: "POST", body: fd });
+        } else {
+          fd.append("text", text);
+          res = await fetch(api + "sendMessage", { method: "POST", body: fd });
+        }
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.description || "Telegram error");
+
+        setStatus("Order ပို့ပြီးပါပြီ ✅", "ok");
+        form.reset();
+        toggleKpay();
+        setTimeout(() => { closeForm(); setStatus(""); }, 1500);
+      } catch (err) {
+        setStatus("မအောင်မြင်ပါ: " + err.message, "err");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+
+</html>

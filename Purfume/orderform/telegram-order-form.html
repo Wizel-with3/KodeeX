@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f2322">
+  <meta name="color-scheme" content="dark">
+  <title>Order Form</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Noto+Serif+Myanmar:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --ink: #0f2322;
+      --glass: #162d2c;
+      --glass2: #1f3d3b;
+      --line: rgba(220, 233, 226, .16);
+      --bone: #eaf0ea;
+      --mist: #a3b7ae;
+      --iris: #bba9f4;
+      --iris-ink: #1a1530;
+      --ok: #7fd9a0;
+      --err: #ff9b9b;
+      --serif: "Fraunces", "Noto Serif Myanmar", Georgia, serif;
+      --sans: "Hanken Grotesk", "Noto Sans Myanmar", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: radial-gradient(ellipse 60% 50% at 78% 14%, rgba(187, 169, 244, .1), transparent 70%), var(--ink);
+      color: var(--bone);
+      font: 400 15px/1.6 var(--sans);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    :lang(my) body { line-height: 1.9 }
+
+    :focus-visible { outline: 2px solid var(--iris); outline-offset: 3px }
+
+    .overlay {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 8px 0 32px;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 540px;
+      background: var(--glass);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px 22px 24px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .modal-head h1 { margin: 0; font: 400 26px/1.2 var(--serif) }
+
+    .head-actions { display: flex; gap: 8px }
+
+    .icon-btn {
+      min-width: 40px;
+      height: 40px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--glass2);
+      color: var(--bone);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .icon-btn:hover { border-color: var(--iris) }
+
+    .lead { margin: 0 0 6px; color: var(--mist); font-size: 14px }
+
+    .summary {
+      margin: 14px 0 4px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .03);
+    }
+
+    .summary h2 {
+      margin: 0 0 6px;
+      font: 600 12px/1.4 var(--sans);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--mist);
+    }
+
+    .summary ul { margin: 0; padding: 0; list-style: none }
+
+    .summary li { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0 }
+
+    .summary li span:last-child { color: var(--mist); white-space: nowrap }
+
+    .summary .total {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      font-weight: 600;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin: 14px 0 6px;
+    }
+
+    .req { color: var(--iris) }
+
+    .hint { margin: 4px 0 0; font-size: 12.5px; color: var(--mist) }
+
+    input:not([type=radio]):not([type=file]),
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--ink);
+      color: var(--bone);
+      font: inherit;
+      font-size: 16px; /* prevents iOS zoom on focus */
+    }
+
+    input:focus, textarea:focus { outline: 2px solid rgba(187, 169, 244, .45); border-color: var(--iris) }
+
+    input.invalid, textarea.invalid { border-color: var(--err) }
+
+    input[readonly], textarea[readonly] { background: rgba(255, 255, 255, .05); color: var(--mist) }
+
+    textarea { resize: vertical; min-height: 76px }
+
+    input[type=file] { width: 100%; color: var(--mist); font: inherit; font-size: 14px }
+
+    input[type=file]::file-selector-button {
+      margin-right: 10px;
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--glass2);
+      color: var(--bone);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+
+    .types { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+
+    .type { position: relative; margin: 0; display: block }
+
+    .type input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer }
+
+    .type span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .type input:checked + span { border-color: var(--iris); background: rgba(187, 169, 244, .14); color: var(--iris) }
+
+    .type input:focus-visible + span { outline: 2px solid var(--iris); outline-offset: 2px }
+
+    .hide { display: none !important }
+
+    .slip-preview { display: block; max-width: 100%; max-height: 220px; margin-top: 10px; border-radius: 10px; border: 1px solid var(--line) }
+
+    .order-btn {
+      width: 100%;
+      margin-top: 22px;
+      padding: 15px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--iris);
+      color: var(--iris-ink);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .order-btn:hover:not(:disabled) { filter: brightness(1.06) }
+
+    .order-btn:disabled { opacity: .55; cursor: not-allowed }
+
+    .back-link {
+      display: block;
+      margin-top: 12px;
+      text-align: center;
+      color: var(--mist);
+      font-size: 14px;
+    }
+
+    #status { margin-top: 14px; font-size: 14px; text-align: center; min-height: 22px }
+
+    #status.ok { color: var(--ok) }
+
+    #status.err { color: var(--err) }
+
+    .empty-state { text-align: center; padding: 24px 0 8px }
+
+    .empty-state p { color: var(--mist) }
+
+    @media (max-width: 480px) {
+      body { padding: 8px }
+      .modal { padding: 16px }
+      .row { grid-template-columns: 1fr; gap: 0 }
+    }
+
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+  </style>
+</head>
+
+<body>
+  <div class="overlay">
+    <div class="modal" id="modal">
+      <div class="modal-head">
+        <h1 id="tTitle">Order Form</h1>
+        <div class="head-actions">
+          <button type="button" class="icon-btn" id="langBtn" aria-label="Change language" title="English / Myanmar">MY</button>
+          <button type="button" class="icon-btn" id="cancelBtn" aria-label="Close" title="Close"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+        </div>
+      </div>
+      <p class="lead" id="tLead">Fill in your details and we will confirm your order.</p>
+
+      <div class="summary" id="summary" aria-live="polite">
+        <h2 id="tSummary">Your order</h2>
+        <ul id="summaryList"></ul>
+        <div class="total hide" id="totalRow"></div>
+      </div>
+
+      <div class="empty-state hide" id="emptyState">
+        <p id="tEmpty">No perfume was selected.</p>
+        <a class="order-btn" id="emptyBack" href="./purfumeindex.html" style="display:inline-block;text-decoration:none;width:auto;padding:14px 28px"><span id="tEmptyBtn">Choose a perfume</span></a>
+      </div>
+
+      <form id="orderForm" novalidate>
+        <div class="row">
+          <div>
+            <label class="field-label" for="sender"><span id="tSender">Sender</span> <span class="req">*</span></label>
+            <input id="sender" autocomplete="name" required>
+          </div>
+          <div>
+            <label class="field-label" for="senderPhone"><span id="tSenderPhone">Sender Phone Number</span> <span class="req">*</span></label>
+            <input id="senderPhone" type="tel" inputmode="tel" autocomplete="tel" required>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label class="field-label" for="receiver"><span id="tReceiver">Receiver</span> <span class="req">*</span></label>
+            <input id="receiver" required>
+          </div>
+          <div>
+            <label class="field-label" for="receiverPhone"><span id="tReceiverPhone">Receiver Phone Number</span> <span class="req">*</span></label>
+            <input id="receiverPhone" type="tel" inputmode="tel" required>
+          </div>
+        </div>
+        <p class="hint">
+          <label style="display:inline;font-weight:400;cursor:pointer"><input type="checkbox" id="sameAsSender" style="width:auto;margin-right:6px;vertical-align:middle"><span id="tSame">Receiver is the same person as sender</span></label>
+        </p>
+
+        <label class="field-label" for="address"><span id="tAddress">Address</span> <span class="req">*</span></label>
+        <textarea id="address" autocomplete="street-address" required></textarea>
+
+        <label class="field-label" for="gift"><span id="tGift">Gift Message</span> <span id="tOptional" style="color:var(--mist);font-weight:400">(optional)</span></label>
+        <textarea id="gift"></textarea>
+
+        <label class="field-label" id="tType">Order Type</label>
+        <div class="types" role="radiogroup" aria-labelledby="tType">
+          <label class="type">
+            <input type="radio" name="orderType" value="KPAY" checked>
+            <span><i class="fas fa-wallet" aria-hidden="true"></i> KPAY</span>
+          </label>
+          <label class="type">
+            <input type="radio" name="orderType" value="Cash On Delivery">
+            <span><i class="fas fa-truck" aria-hidden="true"></i> <b id="tCod" style="font-weight:600">Cash On Delivery</b></span>
+          </label>
+        </div>
+
+        <div id="kpayBox">
+          <div class="row">
+            <div>
+              <label class="field-label" for="kpayName" id="tKpayName">Pay to (KPay Account)</label>
+              <input id="kpayName" readonly>
+            </div>
+            <div>
+              <label class="field-label" for="kpayPhone" id="tKpayPhone">KPay Phone Number</label>
+              <input id="kpayPhone" readonly>
+            </div>
+          </div>
+
+          <label class="field-label" for="kpayAmount"><span id="tKpayAmount">KPay Amount</span> <span class="req" id="amountReq">*</span></label>
+          <input id="kpayAmount" inputmode="numeric" autocomplete="off">
+          <p class="hint" id="amountHint"></p>
+
+          <label class="field-label" for="slip"><span id="tSlip">KPay Slip (image)</span> <span class="req">*</span></label>
+          <input id="slip" type="file" accept="image/*">
+          <img class="slip-preview hide" id="slipPreview" alt="">
+        </div>
+
+        <button type="submit" class="order-btn" id="orderBtn">Order</button>
+        <div id="status" role="status" aria-live="polite"></div>
+        <a class="back-link" id="backLink" href="./purfumeindex.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span id="tBack">Back to shop</span></a>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /* ====== CONFIG ====== */
+    // Telegram bot token looks like  123456789:AAxxxxxxxxxxxxxxxxxxxxxxxxxxxx  (the part after ":" is required).
+    const BOT_TOKEN = "9181923719";
+    const CHAT_ID = "-5132481709";
+
+    // Shop's KPay account (customers pay to this account)
+    const SHOP_KPAY = { name: "Mg Mg", phone: "09xxxxxxxxx" };
+
+    // Prices are set in purfumeapp.js (sizePrices / productPrices) and arrive with the order.
+
+    const CART_STORAGE_KEY = "perfume-cart";   // must match STORAGE_KEY in purfumeapp.js
+    const SHOP_PAGE = "./purfumeindex.html";
+    /* ===================== */
+
+    const T = {
+      en: {
+        title: "Order Form", lead: "Fill in your details and we will confirm your order and price.",
+        summary: "Your order", sender: "Sender", senderPhone: "Sender Phone Number", receiver: "Receiver",
+        receiverPhone: "Receiver Phone Number", same: "Receiver is the same person as sender", address: "Address",
+        gift: "Gift Message", optional: "(optional)", type: "Order Type", cod: "Cash On Delivery",
+        kpayName: "Pay to (KPay Account)", kpayPhone: "KPay Phone Number", kpayAmount: "KPay Amount",
+        slip: "KPay Slip (image)", order: "Place Order", back: "Back to shop", empty: "No perfume was selected.",
+        emptyBtn: "Choose a perfume", close: "Close", total: "Total",
+        amountAuto: "Calculated from your order.", amountManual: "Price is confirmed by our team. Enter the amount you transferred.",
+        sending: "Sending your order...", sent: "Order sent. Thank you!", required: "Please fill in this field.",
+        phoneBad: "Enter a valid phone number (digits, + and - only).", amountBad: "Enter the amount you transferred.",
+        slipNeeded: "Please attach your KPay slip.", slipType: "Please choose an image file.", slipBig: "The image is too large (max 10 MB).",
+        failed: "Could not send the order: ", noToken: "Order sending is not set up yet. Please contact the shop.",
+        offline: "No internet connection. Please try again.", timeout: "The request took too long. Please try again.",
+        leave: "You have unsaved details. Leave this page?", fixErrors: "Please check the highlighted fields.",
+        mmk: "MMK"
+      },
+      my: {
+        title: "အော်ဒါပုံစံ", lead: "အချက်အလက်များ ဖြည့်ပါ။ အော်ဒါနှင့် ဈေးနှုန်းကို ကျွန်ုပ်တို့ အတည်ပြုပေးပါမည်။",
+        summary: "သင့်အော်ဒါ", sender: "ပို့သူ", senderPhone: "ပို့သူ ဖုန်းနံပါတ်", receiver: "လက်ခံသူ",
+        receiverPhone: "လက်ခံသူ ဖုန်းနံပါတ်", same: "လက်ခံသူသည် ပို့သူနှင့် တစ်ဦးတည်းဖြစ်သည်", address: "လိပ်စာ",
+        gift: "လက်ဆောင်စာ", optional: "(မဖြည့်လည်းရ)", type: "ငွေပေးချေမှုပုံစံ", cod: "ပစ္စည်းရောက်မှ ငွေချေမည်",
+        kpayName: "ငွေလွှဲရမည့် KPay အကောင့်", kpayPhone: "KPay ဖုန်းနံပါတ်", kpayAmount: "KPay ငွေပမာဏ",
+        slip: "KPay ပြေစာ (ပုံ)", order: "အော်ဒါတင်မည်", back: "ဆိုင်သို့ ပြန်သွားရန်", empty: "ရေမွှေး မရွေးရသေးပါ။",
+        emptyBtn: "ရေမွှေးရွေးရန်", close: "ပိတ်ရန်", total: "စုစုပေါင်း",
+        amountAuto: "အော်ဒါအလိုက် တွက်ချက်ထားသည်။", amountManual: "ဈေးနှုန်းကို အဖွဲ့မှ အတည်ပြုပေးပါမည်။ လွှဲပြီးသော ငွေပမာဏကို ဖြည့်ပါ။",
+        sending: "အော်ဒါ ပို့နေပါသည်...", sent: "အော်ဒါ ပို့ပြီးပါပြီ။ ကျေးဇူးတင်ပါသည်!", required: "ဤနေရာကို ဖြည့်ပါ။",
+        phoneBad: "ဖုန်းနံပါတ် မှန်ကန်စွာ ထည့်ပါ (ဂဏန်း၊ + နှင့် - သာ)။", amountBad: "လွှဲပြီးသော ငွေပမာဏကို ဖြည့်ပါ။",
+        slipNeeded: "KPay ပြေစာပုံ ထည့်ပါ။", slipType: "ပုံဖိုင် (image) သာ ရွေးပါ။", slipBig: "ပုံ အရွယ်အစား ကြီးလွန်းသည် (အများဆုံး 10 MB)။",
+        failed: "အော်ဒါ မပို့နိုင်ပါ: ", noToken: "အော်ဒါပို့ခြင်းကို မသတ်မှတ်ရသေးပါ။ ဆိုင်သို့ ဆက်သွယ်ပါ။",
+        offline: "အင်တာနက် မရပါ။ ထပ်စမ်းကြည့်ပါ။", timeout: "အချိန်ကြာလွန်းနေပါသည်။ ထပ်စမ်းကြည့်ပါ။",
+        leave: "ဖြည့်ထားသော အချက်အလက်များ ပျောက်သွားပါမည်။ ထွက်မလား?", fixErrors: "အနီရောင်ပြထားသော နေရာများကို စစ်ပါ။",
+        mmk: "ကျပ်"
+      }
+    };
+
+    const $ = id => document.getElementById(id);
+    const form = $("orderForm"), statusEl = $("status");
+    const params = new URLSearchParams(window.location.search);
+
+    let lang = localStorage.getItem("site-language") === "my" ? "my" : "en";
+    const t = () => T[lang];
+
+    /* ---------- where "back" goes (same-origin only) ---------- */
+    function resolveReturnUrl() {
+      try {
+        const u = new URL(params.get("return") || SHOP_PAGE, window.location.href);
+        if (u.origin === window.location.origin && u.pathname !== window.location.pathname) return u.href;
+      } catch (e) { /* fall through */ }
+      return new URL(SHOP_PAGE, window.location.href).href;
+    }
+    const RETURN_URL = resolveReturnUrl();
+    $("backLink").href = RETURN_URL;
+    $("emptyBack").href = RETURN_URL;
+
+    /* ---------- read the order coming from the shop ---------- */
+    const mode = params.get("mode") === "product" ? "product" : (params.get("cart") ? "cart" : "none");
+    let items = [];
+    if (mode === "product") {
+      const name = params.get("name"), size = params.get("size");
+      const price = params.get("price");
+      if (name && size) items = [{ name, size, quantity: 1, price: price !== null && price !== "" && Number(price) >= 0 ? Number(price) : null }];
+    } else if (mode === "cart") {
+      try {
+        const parsed = JSON.parse(params.get("cart"));
+        if (Array.isArray(parsed)) {
+          items = parsed
+            .filter(i => i && i.name && i.size && Number(i.quantity) > 0)
+            .map(i => ({
+              name: String(i.name), size: String(i.size), quantity: Math.floor(Number(i.quantity)),
+              price: i.price !== null && i.price !== undefined && i.price !== "" && Number(i.price) >= 0 ? Number(i.price) : null
+            }));
+        }
+      } catch (e) { console.warn("Could not read the cart items.", e); }
+    }
+
+    const money = n => `${n.toLocaleString("en-US")} ${t().mmk}`;
+    let total = null;
+
+    function computeTotal() {
+      let sum = 0;
+      for (const i of items) {
+        if (typeof i.price !== "number") return null;
+        sum += i.price * i.quantity;
+      }
+      return sum;
+    }
+
+    function orderInfoText() {
+      return items
+        .map(i => `${i.name} - ${i.size} x ${i.quantity}` + (typeof i.price === "number" ? ` = ${(i.price * i.quantity).toLocaleString("en-US")} MMK` : ""))
+        .join("\n");
+    }
+
+    function renderSummary() {
+      const list = $("summaryList");
+      list.replaceChildren();
+      items.forEach(i => {
+        const li = document.createElement("li");
+        const a = document.createElement("span"), b = document.createElement("span");
+        a.textContent = i.name;
+        b.textContent = `${i.size} × ${i.quantity}` + (typeof i.price === "number" ? ` · ${money(i.price * i.quantity)}` : "");
+        li.append(a, b);
+        list.append(li);
+      });
+      const row = $("totalRow");
+      row.classList.toggle("hide", total === null);
+      if (total !== null) row.textContent = `${t().total}: ${money(total)}`;
+    }
+
+    /* ---------- language ---------- */
+    function applyLang() {
+      const x = t();
+      document.documentElement.lang = lang;
+      document.title = x.title;
+      $("langBtn").textContent = lang === "en" ? "MY" : "EN";
+      const map = {
+        tTitle: "title", tLead: "lead", tSummary: "summary", tSender: "sender", tSenderPhone: "senderPhone",
+        tReceiver: "receiver", tReceiverPhone: "receiverPhone", tSame: "same", tAddress: "address", tGift: "gift",
+        tOptional: "optional", tType: "type", tCod: "cod", tKpayName: "kpayName", tKpayPhone: "kpayPhone",
+        tKpayAmount: "kpayAmount", tSlip: "slip", tBack: "back", tEmpty: "empty", tEmptyBtn: "emptyBtn"
+      };
+      Object.entries(map).forEach(([id, key]) => { $(id).textContent = x[key]; });
+      $("orderBtn").textContent = x.order;
+      $("cancelBtn").setAttribute("aria-label", x.close);
+      $("cancelBtn").title = x.close;
+      $("amountHint").textContent = total !== null ? x.amountAuto : x.amountManual;
+      if (total !== null) $("kpayAmount").value = money(total);
+      renderSummary();
+      setStatus("");
+    }
+
+    /* ---------- initial fill ---------- */
+    total = computeTotal();
+    $("kpayName").value = SHOP_KPAY.name;
+    $("kpayPhone").value = SHOP_KPAY.phone;
+    if (total !== null) {
+      $("kpayAmount").readOnly = true;
+      $("amountReq").classList.add("hide");
+    } else {
+      $("kpayAmount").placeholder = "e.g. 25000";
+    }
+
+    if (items.length === 0) {
+      form.classList.add("hide");
+      $("summary").classList.add("hide");
+      $("emptyState").classList.remove("hide");
+      $("tLead").classList.add("hide");
+    }
+
+    /* ---------- leaving the page ---------- */
+    let submitted = false;
+    const isDirty = () => !submitted && ["sender", "senderPhone", "receiver", "receiverPhone", "address", "gift"].some(id => $(id).value.trim());
+
+    function leave() {
+      if (isDirty() && !window.confirm(t().leave)) return;
+      submitted = true; // already confirmed, so skip the browser's own prompt
+      window.location.replace(RETURN_URL);
+    }
+    $("cancelBtn").addEventListener("click", leave);
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !e.target.closest("input, textarea")) leave(); });
+    $("backLink").addEventListener("click", e => { e.preventDefault(); leave(); });
+    $("langBtn").addEventListener("click", () => {
+      lang = lang === "en" ? "my" : "en";
+      localStorage.setItem("site-language", lang);
+      applyLang();
+    });
+
+    /* ---------- form behaviour ---------- */
+    const getType = () => form.querySelector('input[name="orderType"]:checked').value;
+
+    function toggleKpay() {
+      const isKpay = getType() === "KPAY";
+      $("kpayBox").classList.toggle("hide", !isKpay);
+    }
+    form.querySelectorAll('input[name="orderType"]').forEach(r => r.addEventListener("change", toggleKpay));
+    toggleKpay();
+
+    $("sameAsSender").addEventListener("change", e => {
+      const same = e.target.checked;
+      $("receiver").readOnly = same;
+      $("receiverPhone").readOnly = same;
+      if (same) { $("receiver").value = $("sender").value; $("receiverPhone").value = $("senderPhone").value; }
+    });
+    ["sender", "senderPhone"].forEach(id => $(id).addEventListener("input", () => {
+      if ($("sameAsSender").checked) {
+        $("receiver").value = $("sender").value;
+        $("receiverPhone").value = $("senderPhone").value;
+      }
+    }));
+
+    $("slip").addEventListener("change", () => {
+      const f = $("slip").files[0], img = $("slipPreview");
+      if (img.src.startsWith("blob:")) URL.revokeObjectURL(img.src);
+      if (f && f.type.startsWith("image/")) {
+        img.src = URL.createObjectURL(f);
+        img.alt = f.name;
+        img.classList.remove("hide");
+      } else {
+        img.removeAttribute("src");
+        img.classList.add("hide");
+      }
+    });
+
+    form.querySelectorAll("input, textarea").forEach(el => el.addEventListener("input", () => el.classList.remove("invalid")));
+
+    function setStatus(msg, cls) { statusEl.textContent = msg; statusEl.className = cls || ""; }
+
+    const phoneOk = v => /^\+?[0-9][0-9\s\-]{5,18}$/.test(v.trim());
+
+    function validate() {
+      const bad = [];
+      const mark = el => { el.classList.add("invalid"); bad.push(el); };
+      ["sender", "receiver", "address"].forEach(id => { if (!$(id).value.trim()) mark($(id)); });
+      ["senderPhone", "receiverPhone"].forEach(id => { if (!phoneOk($(id).value)) mark($(id)); });
+
+      let message = "";
+      if (getType() === "KPAY") {
+        const file = $("slip").files[0];
+        if (total === null && !/^\d[\d,\s]*$/.test($("kpayAmount").value.trim())) { mark($("kpayAmount")); message = t().amountBad; }
+        if (!file) { mark($("slip")); message = message || t().slipNeeded; }
+        else if (!file.type.startsWith("image/")) { mark($("slip")); message = t().slipType; }
+        else if (file.size > 10 * 1024 * 1024) { mark($("slip")); message = t().slipBig; }
+      }
+      if (bad.length) {
+        bad[0].focus();
+        const phoneIssue = bad.some(el => el.type === "tel" && el.value.trim());
+        setStatus(message || (phoneIssue ? t().phoneBad : t().fixErrors), "err");
+        return false;
+      }
+      return true;
+    }
+
+    /* ---------- Telegram ---------- */
+    function buildMessage(type) {
+      const lines = [
+        "🛒 New Order",
+        `👤 Sender: ${$("sender").value.trim()}`,
+        `📞 Sender Phone: ${$("senderPhone").value.trim()}`,
+        `🎁 Receiver: ${$("receiver").value.trim()}`,
+        `📞 Receiver Phone: ${$("receiverPhone").value.trim()}`,
+        `📍 Address: ${$("address").value.trim()}`,
+        `💌 Gift Message: ${$("gift").value.trim() || "-"}`,
+        `📦 Order Info:\n${orderInfoText()}`,
+        `💳 Order Type: ${type}`
+      ];
+      if (type === "KPAY") {
+        lines.push(
+          `🏦 Pay to: ${$("kpayName").value} (${$("kpayPhone").value})`,
+          `💰 Amount: ${total !== null ? total.toLocaleString("en-US") + " MMK" : $("kpayAmount").value.trim() + " MMK"}`
+        );
+      }
+      return lines.join("\n");
+    }
+
+    async function tg(method, body) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 30000);
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/${method}`, { method: "POST", body, signal: ctrl.signal });
+        let data;
+        try { data = await res.json(); } catch (e) { throw new Error(`HTTP ${res.status}`); }
+        if (!data.ok) throw new Error(data.description || "Telegram error");
+        return data;
+      } finally { clearTimeout(timer); }
+    }
+
+    function fdWith(fields) {
+      const fd = new FormData();
+      fd.append("chat_id", CHAT_ID);
+      Object.entries(fields).forEach(([k, v]) => fd.append(k, v));
+      return fd;
+    }
+
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      if (items.length === 0 || !validate()) return;
+
+      if (!BOT_TOKEN.includes(":")) { setStatus(t().noToken, "err"); return; }
+      if (!navigator.onLine) { setStatus(t().offline, "err"); return; }
+
+      const type = getType();
+      const file = $("slip").files[0];
+      const text = buildMessage(type);
+      const btn = $("orderBtn");
+      btn.disabled = true;
+      setStatus(t().sending);
+
+      try {
+        if (type === "KPAY" && file) {
+          if (text.length <= 1024) {
+            await tg("sendPhoto", fdWith({ photo: file, caption: text }));
+          } else {
+            // Telegram captions are limited to 1024 characters, so send the details as a normal message
+            await tg("sendMessage", fdWith({ text }));
+            await tg("sendPhoto", fdWith({ photo: file, caption: `KPay slip - ${$("sender").value.trim()}`.slice(0, 1024) }));
+          }
+        } else {
+          await tg("sendMessage", fdWith({ text }));
+        }
+
+        submitted = true;
+        if (mode === "cart") {
+          try { localStorage.removeItem(CART_STORAGE_KEY); } catch (err) { /* ignore */ }
+        }
+        setStatus(t().sent, "ok");
+        form.reset();
+        toggleKpay();
+        $("slipPreview").classList.add("hide");
+        btn.disabled = true;
+        setTimeout(() => window.location.replace(RETURN_URL), 1800);
+      } catch (err) {
+        const msg = err.name === "AbortError" ? t().timeout
+          : err instanceof TypeError ? t().offline
+          : t().failed + err.message;
+        setStatus(msg, "err");
+        btn.disabled = false;
+      }
+    });
+
+    window.addEventListener("beforeunload", e => { if (isDirty()) { e.preventDefault(); e.returnValue = ""; } });
+
+    applyLang();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,196 @@
+/* ===== 1. THEME COLORS (LIGHT) — change palette here (--accent = matcha, --stage = gray behind products) ===== */
+:root{--bg:#f3f4f0;--surface:#fbfbf8;--alt:#e6e9e1;--text:#2a2d29;--muted:#6a7067;--border:#d5d9cf;--accent:#5b7a4c;--on-accent:#f7f9f3;--stage:#cfd3c8;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',-apple-system,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* ===== 2. THEME COLORS (DARK) — used automatically when the device is in dark mode ===== */
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1d1a;--surface:#252824;--alt:#2d312b;--text:#e7eae2;--muted:#9aa095;--border:#383c35;--accent:#a9c490;--on-accent:#1b1d1a;--stage:#8b9185}}
+/* Dark colors when the ◐ button is pressed (keep identical to the block above) */
+:root[data-theme="dark"]{--bg:#1b1d1a;--surface:#252824;--alt:#2d312b;--text:#e7eae2;--muted:#9aa095;--border:#383c35;--accent:#a9c490;--on-accent:#1b1d1a;--stage:#8b9185}
+/* ===== 3. BASE / RESET (fonts, body, focus outline) ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+/* ===== 4. ANNOUNCEMENT BAR (top strip) ===== */
+.ann{background:var(--accent);color:var(--on-accent);text-align:center;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:.5rem 1rem}
+/* ===== 5. HEADER & NAV (logo, links, theme/bag/menu buttons, bag counter) ===== */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--bg);border-bottom:1px solid var(--border)}
+.nav{max-width:1280px;margin:0 auto;padding:.8rem 1.25rem;display:flex;align-items:center;gap:1rem;justify-content:space-between}
+.logo{font-family:var(--serif);font-size:1.5rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.links{display:flex;gap:1.75rem;list-style:none;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.acts{display:flex;gap:.5rem;align-items:center}
+.ib{background:none;border:1px solid var(--border);padding:.45rem .8rem;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;display:flex;gap:.4rem;align-items:center}
+.ib:hover{border-color:var(--text)}
+.cnt{background:var(--accent);color:var(--on-accent);border-radius:99px;min-width:20px;height:20px;font-size:.7rem;display:inline-flex;align-items:center;justify-content:center}
+.menu-btn{display:none}
+.eyebrow{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem}
+h1,h2,h3{font-family:var(--serif);font-weight:400}
+/* ===== 6. BUTTONS (.btn = filled matcha, .btn.o = outline) ===== */
+.btn{background:var(--accent);color:var(--on-accent);border:1px solid var(--accent);padding:.9rem 1.8rem;font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;display:inline-block}
+.btn:hover{opacity:.85}
+.btn.o{background:none;color:var(--text);border-color:var(--text)}
+.btn.o:hover{background:var(--accent);color:var(--on-accent);opacity:1}
+/* ===== 9. SECTIONS & HEADINGS ===== */
+.sec{max-width:1280px;margin:0 auto;padding:3rem 1.25rem}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.sh h2{font-size:clamp(2rem,4vw,2.7rem)}
+/* ===== 10. FILTER BAR (search, category chips, sort) ===== */
+.tools{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.75rem;align-items:center}
+.chip{background:none;border:1px solid var(--border);padding:.45rem 1rem;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.chip.on,.chip:hover{border-color:var(--text);color:var(--text);background:var(--surface)}
+.field{border:1px solid var(--border);background:var(--surface);padding:.5rem .8rem;font-size:.85rem}
+.tools .field[type=search]{flex:1;min-width:160px;max-width:280px}
+/* ===== 11. PRODUCT GRID — minmax(240px) = minimum card width ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:2rem 1.5rem}
+/* Hero dots (position is overridden by .stage .dots below) */
+.dots{position:absolute;bottom:.8rem;left:0;right:0;display:flex;justify-content:center;gap:.5rem;z-index:5}
+.dots button{width:10px;height:10px;border-radius:50%;border:1px solid #2c2925;background:transparent;padding:0}
+.dots button.on{background:#2c2925}
+/* ===== 8. HERO SLIDER ===== --dx = how far side products sit from the center (smaller = closer) */
+.stage{--dx:21vw;position:relative;width:100%;height:clamp(520px,68vh,660px);background:var(--stage);overflow:hidden;color:#181715}
+.stage .dots{bottom:1rem}
+/* ===== 15. THEME SWITCH ANIMATION (circle reveal, controlled in JS section 8) ===== */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}::view-transition-new(root){z-index:2}
+/* Hero product items: .c = center (big), .s = side (small), .h = hidden */
+.it2{position:absolute;left:50%;top:50%;width:clamp(180px,22vw,320px);aspect-ratio:3/4;background:none;border:none;padding:0;cursor:pointer;transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .6s}
+/* 🖼️ hero slider ပုံ - svg (ပုံမရှိသေးတဲ့ ကုန်ပစ္စည်း) နဲ့ img (ပုံအစစ်) နှစ်မျိုးလုံးအတွက် */
+.it2 svg,.it2 img{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
+.it2.c img,.it2.c svg{filter:drop-shadow(0 18px 22px rgba(0,0,0,.2))}
+.it2.s{opacity:.55}
+.it2.s:hover{opacity:.85}
+.it2.h{opacity:0;pointer-events:none}
+/* Hero drop boxes: .pl = left (brand/size/price), .pr = right (Order/Add to Cart), .in = visible */
+.pnl{position:absolute;top:50%;z-index:6;width:210px;background:var(--surface);color:var(--text);border:1px solid var(--border);padding:1rem 1.1rem;font-size:.84rem;opacity:0;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .4s}
+.pl{left:1.5rem;transform:translate(-140%,-50%)}
+.pr{right:1.5rem;transform:translate(140%,-50%)}
+.pnl.in{opacity:1;transform:translate(0,-50%)}
+.pnl h3{font-size:1.35rem;line-height:1.15;margin-bottom:.6rem}
+.kv{display:flex;justify-content:space-between;padding:.4rem 0;border-top:1px solid var(--border)}
+.kv span:first-child{color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:.68rem;align-self:center}
+.pnl .sz{min-width:34px;height:30px;font-size:.74rem}
+.pnl .btn{width:100%;margin-top:.55rem;padding:.8rem .5rem}
+@media(max-width:1100px){.pnl{width:175px;padding:.8rem}.pnl h3{font-size:1.15rem}}
+/* Responsive — tablets & phones (max 860px) */
+@media(max-width:860px){.stage{--dx:32vw;height:640px}.it2{top:36%;width:50vw}.pnl{top:auto;bottom:2.6rem;width:calc(50% - 1.1rem);padding:.7rem}.pl{left:.8rem;transform:translate(-140%,0)}.pr{right:.8rem;transform:translate(140%,0)}.pnl.in{transform:none}.pnl h3{font-size:1.05rem}}
+/* Product card: image area, badge, Quick add button, name/price, color dots */
+.media{position:relative;aspect-ratio:3/4;background:var(--stage);overflow:hidden;cursor:pointer;margin-bottom:.8rem}
+/* 🖼️ grid card ပုံ - ပုံအစစ် (img) က object-fit:cover နဲ့ card ကို ပြည့်စေပါတယ်။ ဘေးဖြတ်ခံရရင် contain ပြောင်းနိုင်ပါတယ် */
+.media svg{width:100%;height:100%;transition:transform .4s}
+.media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.card:hover .media img,.card:hover .media svg{transform:scale(1.04)}
+.badge{position:absolute;top:.7rem;left:.7rem;background:var(--surface);padding:.2rem .55rem;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase}
+.qa{position:absolute;left:.7rem;right:.7rem;bottom:.7rem;background:var(--surface);border:1px solid var(--border);padding:.6rem;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.qa:hover{background:var(--accent);color:var(--on-accent)}
+@media(hover:hover){.qa{opacity:0;transform:translateY(6px);transition:.25s}.media:hover .qa,.qa:focus-visible{opacity:1;transform:none}}
+.pm{display:flex;justify-content:space-between;gap:.5rem;font-size:.92rem;font-weight:500}
+.pm span:last-child{color:var(--muted);font-weight:400}
+.cat{font-size:.76rem;color:var(--muted)}
+.sw{display:flex;gap:.4rem;margin-top:.45rem}
+.dot{width:14px;height:14px;border-radius:50%;border:1px solid rgba(128,128,128,.5);padding:0}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:3rem 0}
+/* ===== 12. FOOTER ===== */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:2.5rem 1.25rem}
+.fg{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;font-size:.84rem;color:var(--muted)}
+/* ===== 13. OVERLAY, CART DRAWER, QUICK VIEW MODAL, TOAST ===== */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+.ov.open{opacity:1;pointer-events:auto}
+/* Cart drawer (slides from right) */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);background:var(--bg);z-index:70;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column;border-left:1px solid var(--border);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.drawer.open{transform:none}
+.dh{padding:1.1rem 1.25rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.dh h3{font-size:1.5rem}
+.x{background:none;border:none;font-size:1.6rem;line-height:1;padding:.2rem .5rem}
+.ship{padding:.8rem 1.25rem;background:var(--alt);font-size:.8rem}
+.bar{height:4px;background:var(--border);margin-top:.45rem}
+.bar div{height:100%;background:var(--accent);transition:width .3s}
+.items{flex:1;overflow-y:auto;padding:1.25rem;display:flex;flex-direction:column;gap:1.1rem}
+.it{display:grid;grid-template-columns:64px 1fr;gap:.9rem;padding-bottom:1rem;border-bottom:1px solid var(--border);font-size:.88rem}
+.th{width:64px;height:80px;background:var(--stage)}
+/* 🖼️ cart ထဲက ပုံသေး */
+.th svg,.th img{width:100%;height:100%;object-fit:cover;display:block}
+.row{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.q{display:inline-flex;border:1px solid var(--border);margin-top:.4rem;align-items:center}
+.q button{background:none;border:none;width:30px;height:30px}
+.q span{padding:0 .5rem;font-size:.82rem}
+.rm{background:none;border:none;font-size:.74rem;color:var(--muted);text-decoration:underline}
+.df{padding:1.25rem;border-top:1px solid var(--border);background:var(--surface)}
+.df .row{margin-bottom:.9rem;font-weight:500}
+.df .btn{width:100%}
+/* Quick view modal (product details popup) */
+.modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-48%) scale(.97);width:min(820px,94vw);max-height:90vh;overflow-y:auto;background:var(--bg);z-index:80;border:1px solid var(--border);opacity:0;pointer-events:none;transition:.25s}
+.modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.mb{display:grid;grid-template-columns:1fr 1fr}
+/* 🖼️ quick view ပုံ - ဒီအောက်က .mm img rule ကို ထည့်ထားပါတယ် */
+.mm{background:var(--stage);min-height:300px}
+.mm img,.mm svg{width:100%;height:100%;object-fit:contain;display:block}
+.mi{padding:1.75rem;display:flex;flex-direction:column;gap:.9rem}
+.mi h3{font-size:2rem;line-height:1.15}
+.lbl{font-size:.74rem;text-transform:uppercase;letter-spacing:.1em}
+.sizes{display:flex;gap:.4rem;flex-wrap:wrap}
+.sz{border:1px solid var(--border);background:var(--surface);min-width:44px;height:40px;font-size:.8rem}
+.sz.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+/* Toast message (bottom notification) */
+.toast{position:fixed;bottom:calc(1.25rem + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,20px);background:var(--accent);color:var(--on-accent);padding:.7rem 1.3rem;font-size:.82rem;opacity:0;pointer-events:none;transition:.3s;z-index:90;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:860px){.hero,.mb{grid-template-columns:1fr}.links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;padding:1rem 1.25rem;border-bottom:1px solid var(--border);gap:1rem}.links.open{display:flex}.menu-btn{display:flex}.hv{max-height:420px}}
+/* ===== 14. RESPONSIVE — phones (max 520px) ===== */
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,1fr);gap:1.5rem .9rem}.arr{width:36px;height:36px}.nl form{flex-direction:column}.ib .t{display:none}}
+/* ===== 16. MODERN MINIMAL STYLE — rounded corners, soft shadows, pill buttons. Change --r / --r-sm to adjust roundness ===== */
+:root{--r:28px;--r-sm:14px;--shadow:0 12px 40px -14px rgba(30,40,25,.22)}
+/* top strip & header: lighter, borderless, frosted */
+.ann{background:transparent;color:var(--muted);text-transform:none;letter-spacing:.04em;font-size:.78rem}
+header{background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:none}
+.nav{padding:.9rem 1.5rem}
+.links{text-transform:none;letter-spacing:.02em;font-size:.88rem;gap:2rem}
+.ib{border:none;background:var(--alt);border-radius:999px;padding:.5rem .95rem;text-transform:none;letter-spacing:.02em}
+.ib:hover{background:var(--border)}
+/* buttons: pill shaped, sentence case */
+.btn{border-radius:999px;text-transform:none;letter-spacing:.03em;font-size:.88rem;font-weight:500;padding:.85rem 1.9rem;transition:transform .25s,opacity .25s}
+.btn:hover{transform:translateY(-2px);opacity:1}
+.btn.o{border-color:var(--border)}
+/* hero: rounded floating stage, softer panels, pill dots */
+.stage{width:auto;margin:1rem clamp(.75rem,2vw,1.75rem) 0;border-radius:36px}
+.dots button{border:none;background:rgba(43,46,42,.28);transition:all .3s}
+.dots button.on{width:24px;border-radius:99px;background:#2b2e2a}
+.pnl{border:none;border-radius:22px;padding:1.2rem 1.25rem;background:color-mix(in srgb,var(--surface) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:var(--shadow)}
+.kv{border-top:1px solid color-mix(in srgb,var(--border) 70%,transparent)}
+/* size chips, filter chips, inputs */
+.sz{border:none;background:var(--alt);border-radius:999px;transition:background .2s}
+.sz:hover{background:var(--border)}
+.sz.on{background:var(--accent);color:var(--on-accent)}
+.chip{border:none;background:var(--alt);border-radius:999px;text-transform:none;letter-spacing:.02em;font-size:.84rem;padding:.5rem 1.1rem}
+.chip:hover{background:var(--border);color:var(--text)}
+.chip.on{background:var(--accent);color:var(--on-accent)}
+.field{border:none;background:var(--alt);border-radius:999px;padding:.6rem 1.1rem}
+/* product cards */
+.sec{padding:4.5rem 1.5rem}
+.sh h2{font-weight:300}
+.media{border-radius:26px}
+.badge{border-radius:999px;background:color-mix(in srgb,var(--surface) 85%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-transform:none;letter-spacing:.04em;font-size:.72rem;padding:.25rem .7rem}
+.qa{border:none;border-radius:999px;background:color-mix(in srgb,var(--surface) 88%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-transform:none;letter-spacing:.03em;font-size:.8rem}
+/* cart drawer, modal, toast */
+.drawer{border:none;border-radius:var(--r) 0 0 var(--r);box-shadow:-20px 0 60px -20px rgba(0,0,0,.3)}
+.dh{border-bottom:none}
+.ship{background:var(--alt);margin:0 1.25rem;border-radius:var(--r-sm);padding:.8rem 1rem}
+.bar{height:5px;border-radius:99px;overflow:hidden}
+.th{border-radius:12px;overflow:hidden}
+.q{border:none;background:var(--alt);border-radius:999px}
+.df{border-top:none;background:transparent}
+.modal{border:none;border-radius:var(--r);box-shadow:var(--shadow)}
+.toast{border-radius:999px;box-shadow:var(--shadow)}
+/* footer */
+footer{border-top:none;background:var(--alt);border-radius:36px 36px 0 0;margin-top:2rem;padding:3rem 1.5rem}
+@media(max-width:860px){.links{border-radius:0 0 var(--r-sm) var(--r-sm);border-bottom:none;box-shadow:var(--shadow)}}
+/* Product name (top, under Shop Collection) and brand name (under the product) */
+.ptxt{position:absolute;left:0;right:0;text-align:center;z-index:4;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s;color:#2b2e2a}
+.ptxt.in{opacity:1;transform:none}
+.pname{top:2.2rem;font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.3rem);line-height:1.1;padding:0 1rem}
+.pbrand{top:calc(50% + clamp(180px,22vw,320px)*.62);font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:#4a4f47}
+.pl .kv:first-child{border-top:none;padding-top:0}
+@media(max-width:860px){.pname{top:2rem;font-size:1.5rem}.pbrand{top:calc(36% + 50vw*.62)}}
+/* Both drop boxes share the exact same size (width comes from .pnl above, height set here) */
+.pnl{height:230px;display:flex;flex-direction:column;justify-content:center}
+@media(max-width:860px){.pnl{height:205px}}
