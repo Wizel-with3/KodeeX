@@ -711,7 +711,12 @@ function getPerfumeIndexUrl() {
 }
 
 function openCartOrderForm() {
-  const items = cartToArray();
+  const items = Array.from(cart.values(), item => ({
+    name: item.name,
+    size: item.size,
+    quantity: item.quantity,
+    price: getPrice(item.name, item.size)
+  }));
   const params = new URLSearchParams({
     return: getPerfumeIndexUrl()
   });
