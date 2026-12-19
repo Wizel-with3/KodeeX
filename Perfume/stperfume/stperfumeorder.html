@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="my" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("stperfume-theme")==="light"?"light":"dark";}catch(e){document.documentElement.dataset.theme="dark";}</script>
+  <link rel="icon" type="image/webp" href="./stimg/stlogo.webp">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Purfume-Order</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Noto+Serif+Myanmar:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box
+    }
+
+    :root {
+      /* palette matched to stperfumestyle.css: #17171C bg / #292930 cards / #C6A66B accent / #FFFFFF text */
+      color-scheme: dark;
+      --ink: #FFFFFF;
+      --muted: #A8A6AF;
+      --line: rgba(255, 255, 255, 0.18);
+      --surface: #1F1F26;
+      --surface-raised: #292930;
+      --accent: #C6A66B;
+      --accent-hover: #D6BC8A;
+      --accent-soft: rgba(198, 166, 107, 0.16);
+      --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      --radius: 16px;
+      --success: #4ade80;
+      --error: #f87171;
+      --serif: "Fraunces", "Noto Serif Myanmar", Georgia, serif;
+      --sans: "Hanken Grotesk", "Noto Sans Myanmar", system-ui, sans-serif;
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      --ink: #17171C;
+      --muted: #6E6C64;
+      --line: rgba(23, 23, 28, 0.16);
+      --surface: #FFFFFF;
+      --surface-raised: #E9E7E0;
+      --accent: #8A6D3C;
+      --accent-hover: #755A30;
+      --accent-soft: rgba(138, 109, 60, 0.16);
+      --shadow: 0 25px 50px -12px rgba(23, 23, 28, 0.25);
+    }
+
+    [data-theme="light"] body {
+      background: linear-gradient(180deg, #E3DDCF 0%, #F4F3EF 100%)
+    }
+
+    [data-theme="light"] input[readonly],
+    [data-theme="light"] textarea[readonly],
+    [data-theme="light"] select[readonly] {
+      background: rgba(23, 23, 28, 0.06)
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: linear-gradient(180deg, #17171C 0%, #000000 100%);
+      color: #FFFFFF;
+      min-height: 100vh;
+      height: 100vh;
+      overflow: hidden
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 13, 0.6);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 100;
+      overflow-y: auto
+    }
+
+    .overlay.show {
+      display: flex
+    }
+
+    .modal {
+      background: transparent;
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      max-height: calc(100vh - 48px);
+      overflow-y: auto;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+      border-radius: 0;
+      padding: 0
+    }
+
+    .modal-content {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 0;
+      overflow: visible;
+      border: 1px solid var(--line);
+      min-height: calc(100vh - 48px);
+      display: flex;
+      flex-direction: column
+    }
+
+    .modal-content::-webkit-scrollbar {
+      display: none
+    }
+
+    .header-card {
+      background: linear-gradient(135deg, #292930 0%, #17171C 100%);
+      border-radius: var(--radius) var(--radius) 0 0;
+      padding: 32px 32px 28px;
+      color: #fff
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.15);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      color: #fff
+    }
+
+    .brand-text {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #fff
+    }
+
+    .header-text {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.85);
+      margin: 0;
+      line-height: 1.5
+    }
+
+    .header-card .cancel-btn {
+      margin-left: auto;
+      width: auto;
+      height: 36px;
+      min-width: 80px;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s, border-color .2s
+    }
+
+    .header-card .cancel-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.5)
+    }
+
+    .header-card .cancel-btn i {
+      font-size: 14px
+    }
+
+    .form-body {
+      padding: 32px;
+      flex: 1
+    }
+
+    .steps {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px
+    }
+
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      position: relative
+    }
+
+    .step::after {
+      content: "";
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      right: 50%;
+      height: 2px;
+      background: var(--line);
+      z-index: 0
+    }
+
+    .step:first-child::after {
+      left: 50%;
+      right: auto
+    }
+
+    .step:last-child::after {
+      left: auto;
+      right: 50%
+    }
+
+    .step-badge {
+      position: relative;
+      z-index: 1;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--line);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px
+    }
+
+    .step.active .step-badge {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #17171C
+    }
+
+    .step.completed .step-badge {
+      border-color: var(--success);
+      background: var(--success);
+      color: #17171C
+    }
+
+    .step-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      text-align: center
+    }
+
+    .step.active .step-label {
+      color: var(--ink)
+    }
+
+    .section {
+      margin-bottom: 24px
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--serif);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      margin: 0 0 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em
+    }
+
+    .section-title i {
+      font-size: 13px;
+      color: var(--accent)
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin: 14px 0 8px;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      text-transform: uppercase
+    }
+
+    .form-label:first-of-type {
+      margin-top: 0
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font: inherit;
+      font-size: 15px;
+      background: var(--surface-raised);
+      color: var(--ink);
+      transition: border-color .2s, box-shadow .2s, background .2s
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(198, 166, 107, 0.25);
+      background: var(--surface-raised)
+    }
+
+    input[readonly],
+    textarea[readonly],
+    select[readonly] {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      cursor: not-allowed
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px
+    }
+
+    input[type="file"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface-raised);
+      color: var(--ink);
+      font-size: 15px;
+      cursor: pointer;
+      transition: border-color .2s, box-shadow .2s
+    }
+
+    input[type="file"]:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(198, 166, 107, 0.25)
+    }
+
+    input[type="file"]::file-selector-button {
+      margin-right: 12px;
+      padding: 8px 16px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #17171C;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s
+    }
+
+    input[type="file"]::file-selector-button:hover {
+      background: var(--accent-hover)
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px
+    }
+
+    .types {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px
+    }
+
+    .type {
+      position: relative;
+      margin: 0
+    }
+
+    .type input {
+      position: absolute;
+      opacity: 0;
+      inset: 0;
+      cursor: pointer;
+      margin: 0;
+      width: 100%;
+      height: 100%
+    }
+
+    .type > span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 12px;
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--muted);
+      background: var(--surface);
+      transition: all .2s;
+      min-height: 52px;
+    }
+    .type > span i {
+      font-size: 22px;
+      color: var(--muted);
+      transition: color .2s;
+      flex-shrink: 0;
+    }
+    .type-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: inherit;
+    }
+
+    .type:hover > span {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .type input:checked+span {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--ink);
+    }
+    .type input:checked+span i {
+      color: var(--accent);
+    }
+
+    .payment-details {
+      margin-top: 16px;
+      padding: 20px;
+      background: var(--surface-raised);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      animation: slideDown .2s ease-out;
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .payment-details-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .payment-details-header i {
+      font-size: 16px;
+    }
+    .payment-details .form-label {
+      margin: 14px 0 8px;
+    }
+    .payment-details .form-label:first-of-type {
+      margin-top: 0;
+    }
+    .payment-details input[readonly] {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--line);
+      font-weight: 500;
+    }
+
+    .hide {
+      display: none
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface-raised);
+      padding: 16px
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em
+    }
+
+    .products-list {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      padding: 14px 16px;
+      margin-bottom: 0
+    }
+    .products-list-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink)
+    }
+    .products-list-item:last-child {
+      border-bottom: none
+    }
+    .products-list-name {
+      font-weight: 600
+    }
+    .products-list-price {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums
+    }
+
+    .products-total {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 800;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 2px solid var(--line)
+    }
+    .products-total span:last-child {
+      color: var(--accent)
+    }
+
+    .delivery {
+      margin: 0;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface-raised)
+    }
+    .delivery label {
+      font-size: 12px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.02em
+    }
+    .delivery-fee {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: right
+    }
+    .delivery-fee .fee-amount {
+      color: var(--accent)
+    }
+
+    .delivery-fee-card {
+      background: linear-gradient(135deg, var(--accent-soft) 0%, rgba(198, 166, 107, 0.06) 100%);
+      border: 1px solid rgba(198, 166, 107, 0.35);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .delivery-fee-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+    }
+    .delivery-fee-header i {
+      font-size: 14px;
+    }
+    .delivery-fee-amount {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .order-btn {
+      box-sizing: border-box;
+      width: 100%;
+      margin-top: 24px;
+      padding: 16px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #17171C;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, transform .1s, box-shadow .2s;
+      box-shadow: 0 4px 6px -1px rgba(198, 166, 107, 0.35)
+    }
+
+    .order-btn:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 15px -3px rgba(198, 166, 107, 0.45)
+    }
+
+    .order-btn:active:not(:disabled) {
+      transform: translateY(0)
+    }
+
+    .order-btn:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+      transform: none
+    }
+
+    #status {
+      margin-top: 16px;
+      font-size: 14px;
+      text-align: center;
+      font-weight: 600
+    }
+
+    #status.ok {
+      color: var(--success)
+    }
+
+    #status.err {
+      color: var(--error)
+    }
+
+    @media (max-width:480px) {
+      .overlay { padding: 12px }
+      .delivery { padding: 12px }
+      .modal-content {
+        margin: 12px;
+        min-height: auto;
+        max-height: none;
+        border-radius: 20px
+      }
+      .header-card {
+        padding: 24px 20px 20px;
+        border-radius: 20px 20px 0 0
+      }
+      .form-body { padding: 24px 20px 20px }
+      .header-card .brand-text { font-size: 17px }
+      .header-text { font-size: 13px; line-height: 1.45 }
+      .row { grid-template-columns: 1fr }
+      .types { grid-template-columns: 1fr 1fr }
+      .step-badge { width: 20px; height: 20px; font-size: 10px }
+      .step-label { font-size: 10px }
+      .section { margin-bottom: 20px }
+      .section-title { font-size: 12.5px; margin: 0 0 12px }
+      .form-label { margin: 12px 0 6px; font-size: 12px }
+      input, textarea, select { padding: 10px 12px; font-size: 14px }
+      input[type="file"] { padding: 10px 12px }
+      .products-list { padding: 12px 14px; margin-bottom: 14px }
+      .products-list-item { padding: 6px 0; font-size: 13px }
+      .products-total { font-size: 16px; margin-top: 14px; padding-top: 14px }
+      .delivery { margin: 12px 0 0 }
+      .order-btn { margin-top: 20px; padding: 14px; font-size: 16px }
+      #status { margin-top: 12px; font-size: 13px }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="overlay show" id="overlay">
+    <div class="modal" id="modal">
+      <div class="modal-content">
+        <div class="header-card">
+          <div class="brand-row">
+            <div class="brand-mark">ST</div>
+            <div class="brand-text" id="orderNowTitle">Order Now</div>
+            <button type="button" class="cancel-btn" id="cancelBtn" aria-label="Cancel Order" title="Cancel Order"><i class="fas fa-xmark"></i><span id="cancelText">Cancel</span></button>
+          </div>
+          <!-- <p class="header-text">Fill in your details to place the order. We will contact you shortly.</p> -->
+        </div>
+
+        <div class="form-body">
+
+          <form id="orderForm">
+            <div class="section">
+              <h3 class="section-title"><i class="fas fa-user"></i> <span id="senderReceiverTitle">Sender &amp; Receiver</span></h3>
+              <div class="row">
+                <div>
+                  <label class="form-label" id="senderLabel" for="sender">Sender Name</label>
+                  <input id="sender" autocomplete="name" required>
+                </div>
+                <div>
+                  <label class="form-label" id="senderPhoneLabel" for="senderPhone">Sender Phone</label>
+                  <input id="senderPhone" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+\-\s()]{6,20}" title="Phone number only" required>
+                </div>
+              </div>
+              <div class="row">
+                <div>
+                  <label class="form-label" id="receiverLabel" for="receiver">Receiver Name</label>
+                  <input id="receiver" required>
+                </div>
+                <div>
+                  <label class="form-label" id="receiverPhoneLabel" for="receiverPhone">Receiver Phone</label>
+                  <input id="receiverPhone" type="tel" inputmode="tel" pattern="[0-9+\-\s()]{6,20}" title="Phone number only" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="section">
+              <h3 class="section-title"><i class="fas fa-map-marker-alt"></i> <span id="deliveryAddressTitle">Delivery Address</span></h3>
+              <label class="form-label" id="addressLabel" for="address">Delivery Address</label>
+              <textarea id="address" required></textarea>
+
+              <div id="deliveryBox" class="delivery-fee-card">
+                <div class="delivery-fee-header">
+                  <i class="fas fa-truck"></i>
+                  <span id="deliveryFeeLabel">Delivery Fee</span>
+                </div>
+                <div class="delivery-fee-amount" id="deliveryFeeDisplay"></div>
+              </div>
+            </div>
+
+            <div class="section">
+              <h3 class="section-title"><i class="fas fa-gift"></i> <span id="giftTitle">Gift Message</span></h3>
+              <label class="form-label" id="giftLabel" for="gift">Gift Message (optional)</label>
+              <textarea id="gift"></textarea>
+            </div>
+
+            <div class="section">
+              <h3 class="section-title"><i class="fas fa-info-circle"></i> <span id="orderInfoTitle">Order Info</span></h3>
+              <label class="form-label" id="orderInfoLabel" for="orderInfo">Order Info</label>
+              <textarea id="orderInfo" readonly></textarea>
+            </div>
+
+            <div class="section">
+              <h3 class="section-title"><i class="fas fa-box"></i> <span id="productsTitle">Products</span></h3>
+              <div id="productsList" class="products-list">
+                <div class="products-list-item">
+                  <span class="products-list-name">No items selected</span>
+                  <span class="products-list-price">MMK 0</span>
+                </div>
+              </div>
+
+              <div class="products-total">
+                <span id="totalLabel">Total:</span>
+                <span id="totalDisplay" class="fee-amount">MMK 0</span>
+              </div>
+            </div>
+
+              <div class="section">
+                <h3 class="section-title"><i class="fas fa-wallet"></i> <span id="paymentTitle">Payment Method</span></h3>
+                <div class="types">
+                  <label class="type">
+                    <input type="radio" name="orderType" value="KPAY" checked>
+                    <span>
+                      <i class="fas fa-wallet"></i>
+                      <span class="type-name">KPAY</span>
+                    </span>
+                  </label>
+                  <label class="type">
+                    <input type="radio" name="orderType" value="COD">
+                    <span>
+                      <i class="fas fa-truck"></i>
+                      <span class="type-name">COD</span>
+                    </span>
+                  </label>
+                </div>
+
+              <div id="kpayBox" class="payment-details hide">
+                <div class="payment-details-header">
+                  <i class="fas fa-wallet"></i>
+                  <span id="kpayDetailsTitle">KPay Payment Details</span>
+                </div>
+                <label class="form-label" id="kpayNameLabel" for="kpayName">KPay Account Name</label>
+                <input id="kpayName" readonly>
+
+                <label class="form-label" id="kpayPhoneLabel" for="kpayPhone">KPay Phone Number</label>
+                <input id="kpayPhone" readonly>
+
+                <label class="form-label" id="slipLabel" for="slip">KPay Slip (image)</label>
+                <input id="slip" type="file" accept="image/*">
+                <img id="slipPreview" class="hide" style="max-width:100%;max-height:200px;border-radius:8px;margin-top:8px;border:1px solid var(--line);">
+              </div>
+            </div>
+
+            <button type="submit" class="order-btn" id="orderBtn">Order</button>
+            <div id="status"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  <script>
+    // ⚠ Anyone who opens this page can read the token below. See notes — move it to a server when you can.
+    const BOT_TOKEN = "9181923719:AAEAgO368kua9Iy4kzYHtErzXSjcdMz9lEY";
+    const CHAT_ID = "-5132481709";
+
+    const DELIVERY_FEE_DEFAULT = 6000;
+    const DELIVERY_FEE_SPECIAL = 9500;
+    const SPECIAL_DELIVERY_PLACES = ["shan", "myeik", "ရှမ်း", "မြိတ်"];
+    let deliveryFee = DELIVERY_FEE_DEFAULT;
+
+    function getDeliveryFee(addressText) {
+      const text = String(addressText || "").toLowerCase();
+      return SPECIAL_DELIVERY_PLACES.some(place => text.includes(place)) ? DELIVERY_FEE_SPECIAL : DELIVERY_FEE_DEFAULT;
+    }
+    const KPAY = { name: "Mg Mg", phone: "09xxxxxxxxx" };        // <- put your real KPay name / number
+    const DEFAULT_ITEM = { name: "Gift Box Set", size: "Standard", price: 0, quantity: 1 }; // used when the page is opened without product data
+    const MAX_SLIP_BYTES = 10 * 1024 * 1024;                      // Telegram photo limit
+
+    const $ = id => document.getElementById(id);
+    const overlay = $("overlay"), form = $("orderForm"), statusEl = $("status");
+    const params = new URLSearchParams(window.location.search);
+    let sending = false;
+
+    const orderTranslations = {
+      en: {
+        orderNow: "Order Now",
+        cancel: "Cancel",
+        senderReceiver: "Sender & Receiver",
+        senderName: "Sender Name",
+        senderPhone: "Sender Phone",
+        receiverName: "Receiver Name",
+        receiverPhone: "Receiver Phone",
+        deliveryAddress: "Delivery Address",
+        deliveryFee: "Delivery Fee",
+        giftMessage: "Gift Message",
+        giftMessageOptional: "Gift Message (optional)",
+        orderInfo: "Order Info",
+        products: "Products",
+        total: "Total:",
+        paymentMethod: "Payment Method",
+        kpayDetails: "KPay Payment Details",
+        kpayName: "KPay Account Name",
+        kpayPhone: "KPay Phone Number",
+        slip: "KPay Slip (image)",
+        orderButton: "Order",
+        slipRequired: "Please add your KPay slip image.",
+        imageOnly: "Please select an image file only.",
+        slipTooLarge: "Image size must not exceed 10MB.",
+        sending: "Sending...",
+        orderSent: "Order sent successfully",
+        textSentPhotoFailed: "Order text sent, but slip photo failed: ",
+        sendFailed: "Failed: "
+      },
+      my: {
+        orderNow: "ယခုအော်ဒါတင်ရန်",
+        cancel: "ပယ်ဖျက်ရန်",
+        senderReceiver: "ပို့သူနှင့် လက်ခံသူ",
+        senderName: "ပို့သူအမည်",
+        senderPhone: "ပို့သူဖုန်းနံပါတ်",
+        receiverName: "လက်ခံသူအမည်",
+        receiverPhone: "လက်ခံသူဖုန်းနံပါတ်",
+        deliveryAddress: "ပို့ဆောင်မည့်လိပ်စာ",
+        deliveryFee: "ပို့ဆောင်ခ",
+        giftMessage: "လက်ဆောင်စကား",
+        giftMessageOptional: "လက်ဆောင်စကား (မဖြစ်မနေမဟုတ်ပါ)",
+        orderInfo: "အော်ဒါအချက်အလက်",
+        products: "ပစ္စည်းများ",
+        total: "စုစုပေါင်း:",
+        paymentMethod: "ငွေပေးချေမှုနည်းလမ်း",
+        kpayDetails: "KPay ငွေပေးချေမှုအသေးစိတ်",
+        kpayName: "KPay အကောင့်အမည်",
+        kpayPhone: "KPay ဖုန်းနံပါတ်",
+        slip: "KPay slip ပုံ (image)",
+        orderButton: "အော်ဒါတင်ရန်",
+        slipRequired: "KPay slip ပုံ ထည့်ပါ။",
+        imageOnly: "ပုံဖိုင် (image) သာ ရွေးပါ။",
+        slipTooLarge: "ပုံအရွယ်အစား 10MB ထက် မကျော်ရပါ။",
+        sending: "ပို့နေသည်...",
+        orderSent: "Order ပို့ပြီးပါပြီ",
+        textSentPhotoFailed: "Order စာသား ပို့ပြီး၊ slip ပုံ မအောင်မြင်ပါ: ",
+        sendFailed: "မအောင်မြင်ပါ: "
+      }
+    };
+
+    let currentOrderLanguage = "en";
+    try {
+      currentOrderLanguage = params.get("lang") === "my" || (!params.has("lang") && localStorage.getItem("site-language") === "my") ? "my" : "en";
+    } catch (e) {
+      currentOrderLanguage = params.get("lang") === "my" ? "my" : "en";
+    }
+
+    function applyOrderLanguage(lang) {
+      currentOrderLanguage = lang === "my" ? "my" : "en";
+      document.documentElement.lang = currentOrderLanguage;
+      const t = orderTranslations[currentOrderLanguage];
+      $("orderNowTitle").textContent = t.orderNow;
+      $("cancelText").textContent = t.cancel;
+      $("senderReceiverTitle").textContent = t.senderReceiver;
+      $("senderLabel").textContent = t.senderName;
+      $("senderPhoneLabel").textContent = t.senderPhone;
+      $("receiverLabel").textContent = t.receiverName;
+      $("receiverPhoneLabel").textContent = t.receiverPhone;
+      $("deliveryAddressTitle").textContent = t.deliveryAddress;
+      $("addressLabel").textContent = t.deliveryAddress;
+      $("deliveryFeeLabel").textContent = t.deliveryFee;
+      $("giftTitle").textContent = t.giftMessage;
+      $("giftLabel").textContent = t.giftMessageOptional;
+      $("orderInfoTitle").textContent = t.orderInfo;
+      $("orderInfoLabel").textContent = t.orderInfo;
+      $("productsTitle").textContent = t.products;
+      $("totalLabel").textContent = t.total;
+      $("paymentTitle").textContent = t.paymentMethod;
+      $("kpayDetailsTitle").textContent = t.kpayDetails;
+      $("kpayNameLabel").textContent = t.kpayName;
+      $("kpayPhoneLabel").textContent = t.kpayPhone;
+      $("slipLabel").textContent = t.slip;
+      $("orderBtn").textContent = t.orderButton;
+    }
+
+    applyOrderLanguage(currentOrderLanguage);
+    window.addEventListener("storage", (event) => {
+      if (event.key === "site-language") applyOrderLanguage(event.newValue === "my" ? "my" : "en");
+    });
+    const toNumber = v => Number(String(v ?? "").replace(/[^\d.]/g, "")) || 0;
+    const fmt = n => Number(n).toLocaleString("en-US");
+
+    function getCartItems() {
+      if (params.get("mode") === "product") {
+        const name = params.get("name");
+        if (name) {
+          return [{ name, size: params.get("size") || "Standard", price: toNumber(params.get("price")), quantity: 1 }];
+        }
+      } else if (params.get("cart")) {
+        try {
+          const cart = JSON.parse(params.get("cart"));
+          if (Array.isArray(cart) && cart.length) {
+            return cart.map(item => ({
+              name: String(item.name || "Item"),
+              size: String(item.size || "Standard"),
+              price: toNumber(item.price),
+              quantity: Math.max(1, Math.floor(toNumber(item.quantity)) || 1)
+            }));
+          }
+        } catch (error) {
+          console.warn("Could not read the order cart.", error);
+        }
+      }
+      return [{ ...DEFAULT_ITEM }];
+    }
+
+    const items = getCartItems();
+    const orderInfoText = items.map(i => `${i.name} - ${i.size} x ${i.quantity}`).join("\n");
+    let subtotal = 0;
+
+    function renderProducts() {
+      const list = $("productsList");
+      list.textContent = "";
+      subtotal = 0;
+      items.forEach(item => {
+        const lineTotal = item.price * item.quantity;
+        subtotal += lineTotal;
+        const row = document.createElement("div");
+        row.className = "products-list-item";
+        const name = document.createElement("span");
+        name.className = "products-list-name";
+        name.textContent = `${item.name} - ${item.size}`;          // textContent => no HTML injection from the URL
+        const price = document.createElement("span");
+        price.className = "products-list-price";
+        price.textContent = `${item.quantity}x ${fmt(lineTotal)} MMK`;
+        row.append(name, price);
+        list.appendChild(row);
+      });
+      const addressText = $("address").value.trim();
+      deliveryFee = addressText ? getDeliveryFee(addressText) : 0;
+      $("deliveryBox").classList.toggle("hide", !addressText);
+      $("deliveryFeeDisplay").textContent = `+${fmt(deliveryFee)} MMK`;
+      $("totalDisplay").textContent = `${fmt(subtotal + deliveryFee)} MMK`;
+    }
+
+    function fillFixedFields() {
+      $("orderInfo").value = orderInfoText;
+      $("kpayName").value = KPAY.name;
+      $("kpayPhone").value = KPAY.phone;
+    }
+    fillFixedFields();
+    renderProducts();
+    ["input", "change"].forEach(eventName => $("address").addEventListener(eventName, renderProducts));
+
+    // only allow returning to the same site (prevents ?return=https://evil.site)
+    function safeReturnUrl() {
+      const r = params.get("return");
+      if (r) {
+        try {
+          const u = new URL(r, window.location.href);
+          if (u.origin === window.location.origin) return u.href;
+        } catch (e) { /* ignore */ }
+      }
+      return window.location.href;
+    }
+    const closeForm = () => { if (!sending) window.location.href = safeReturnUrl(); };
+
+    $("cancelBtn").addEventListener("click", closeForm);
+    overlay.addEventListener("click", e => { if (e.target === overlay) closeForm(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeForm(); });
+
+    const getType = () => form.querySelector('input[name="orderType"]:checked').value;
+    function toggleKpay() {
+      const isKpay = getType() === "KPAY";
+      $("kpayBox").classList.toggle("hide", !isKpay);
+      $("slip").required = isKpay;
+    }
+    form.querySelectorAll('input[name="orderType"]').forEach(r => r.addEventListener("change", toggleKpay));
+    toggleKpay();
+
+    function clearPreview() {
+      const preview = $("slipPreview");
+      if (preview.src.startsWith("blob:")) URL.revokeObjectURL(preview.src);
+      preview.removeAttribute("src");
+      preview.classList.add("hide");
+    }
+    $("slip").addEventListener("change", e => {
+      const file = e.target.files[0];
+      clearPreview();
+      if (file && file.type.startsWith("image/")) {
+        $("slipPreview").src = URL.createObjectURL(file);
+        $("slipPreview").classList.remove("hide");
+      }
+    });
+
+    function setStatus(msg, cls) { statusEl.textContent = msg; statusEl.className = cls || ""; }
+
+    async function telegram(method, fd) {
+      const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/${method}`, { method: "POST", body: fd });
+      let data;
+      try { data = await res.json(); } catch (e) { throw new Error("Telegram response error (" + res.status + ")"); }
+      if (!data.ok) throw new Error(data.description || "Telegram error");
+      return data;
+    }
+
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      if (sending) return;
+
+      const type = getType();
+      const file = $("slip").files[0];
+
+      if (type === "KPAY" && !file) return setStatus(orderTranslations[currentOrderLanguage].slipRequired, "err");
+      if (file && !file.type.startsWith("image/")) return setStatus(orderTranslations[currentOrderLanguage].imageOnly, "err");
+      if (file && file.size > MAX_SLIP_BYTES) return setStatus(orderTranslations[currentOrderLanguage].slipTooLarge, "err");
+
+      const productLines = items
+        .map(i => `  • ${i.name} - ${i.size} x ${i.quantity} = ${fmt(i.price * i.quantity)} MMK`)
+        .join("\n");
+
+      let text =
+`🛍 New Order
+Sender: ${$("sender").value.trim()}
+Sender Phone: ${$("senderPhone").value.trim()}
+
+Receiver: ${$("receiver").value.trim()}
+Receiver Phone: ${$("receiverPhone").value.trim()}
+
+Address: ${$("address").value.trim()}
+
+Gift Message: ${$("gift").value.trim() || "-"}
+
+Products:
+${productLines}
+
+Delivery Fee: ${fmt(deliveryFee)} MMK
+Total Amount: ${$("totalDisplay").textContent}
+
+Order Info:
+${$("orderInfo").value}
+
+Order Type: ${type}`;
+      if (type === "KPAY") text += `\nKPay: ${$("kpayName").value} (${$("kpayPhone").value})\nSlip: ${file.name}`;
+      text = text.slice(0, 4096);                                   // Telegram message limit
+
+      const btn = $("orderBtn");
+      sending = true;
+      btn.disabled = true;
+      setStatus(orderTranslations[currentOrderLanguage].sending);
+
+      let textSent = false;
+      try {
+        const msg = new FormData();
+        msg.append("chat_id", CHAT_ID);
+        msg.append("text", text);
+        await telegram("sendMessage", msg);
+        textSent = true;
+
+        if (type === "KPAY" && file) {
+          const photo = new FormData();
+          photo.append("chat_id", CHAT_ID);
+          photo.append("photo", file);
+          photo.append("caption", `KPay slip — ${$("sender").value.trim()}`.slice(0, 1024));
+          await telegram("sendPhoto", photo);
+        }
+
+        setStatus(orderTranslations[currentOrderLanguage].orderSent, "ok");
+        form.reset();
+        localStorage.removeItem("perfume-cart");
+        fillFixedFields();
+        clearPreview();
+        toggleKpay();
+        renderProducts();
+        sending = false;
+        setTimeout(closeForm, 1500);
+      } catch (err) {
+        sending = false;
+        setStatus(
+          (textSent ? orderTranslations[currentOrderLanguage].textSentPhotoFailed : orderTranslations[currentOrderLanguage].sendFailed) + err.message,
+          "err"
+        );
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+
+</body>
+</html>

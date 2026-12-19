@@ -170,11 +170,7 @@ let toastTimer;
 let lastFocusedElement;
 
 backButton.addEventListener("click", () => {
-  if (window.history.length > 1) {
-    window.history.back();
-  } else {
-    window.location.assign("../index.html");
-  }
+  window.location.assign("../index.html");
 });
 
 function formatPrice(amount) {
@@ -319,7 +315,7 @@ function renderCart() {
     const shopLink = document.createElement("a");
     shopLink.href = "#shop";
     shopLink.id = "continueShopping";
-    shopLink.textContent = "Find something good ↗";
+    shopLink.textContent = "Find something good";
     emptyMessage.append(shopLink);
     cartItems.append(emptyMessage);
   }
@@ -393,7 +389,7 @@ productGrid.addEventListener("click", (event) => {
 
 function openOrderForm(items) {
   const params = new URLSearchParams({ rdsCart: JSON.stringify(items) });
-  window.location.assign(`./orderform/form.html?${params}`);
+  window.location.assign(`../RDS/form.html?${params}`);
 }
 
 document.querySelectorAll("[data-direct-order]").forEach((button) => {

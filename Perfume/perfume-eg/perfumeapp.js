@@ -707,11 +707,11 @@ function openProductOrderForm() {
   });
   const price = getPrice(product.name, sizes[sizeIndex]);
   if (price !== null) params.set("price", String(price));
-  window.location.href = `./orderform/telegram-order-form.html?${params.toString()}`;
+  window.location.href = `./perfumeorder.html?${params.toString()}`;
 }
 
 function getPerfumeIndexUrl() {
-  return new URL("purfumeindex.html", window.location.href).href;
+  return window.location.href;
 }
 
 function openCartOrderForm() {
@@ -727,7 +727,7 @@ function openCartOrderForm() {
   if (items.length > 0) {
     params.set("cart", JSON.stringify(items));
   }
-  window.location.href = `./orderform/telegram-order-form.html?${params.toString()}`;
+  window.location.href = `./perfumeorder.html?${params.toString()}`;
 }
 
 
@@ -747,6 +747,14 @@ cartDialog.addEventListener("click", (event) => {
 orderButton.addEventListener("click", openProductOrderForm);
 dialogOrderButton.addEventListener("click", openCartOrderForm);
 
+const brandEl = document.querySelector(".brand");
+if (brandEl) {
+  brandEl.style.cursor = "pointer";
+  brandEl.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
 /* ---------- init ---------- */
 
 loadCart();
@@ -763,13 +771,11 @@ languageButton.addEventListener("click", () => {
 applyLanguage();
 image.src = bottleSrc(products[current]);
 
-const cameFromSamePage = document.referrer && new URL(document.referrer).origin === window.location.origin;
-if (cameFromSamePage && window.history.length > 1) {
-  backButton.addEventListener("click", () => window.history.back());
-} else {
-  backButton.hidden = true;
-  backButton.style.display = "none";
-}
+backButton.hidden = false;
+backButton.style.display = "";
+backButton.addEventListener("click", () => {
+  window.history.back();
+});
 /* ---------- footer slide panels ---------- */
 
 const footerPanelButtons = [

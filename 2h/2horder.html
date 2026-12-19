@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="./img/h2.png">
+  <title>2H — Order</title>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var target = params.get("action") === "sell" ? "2hsellorder.html" : "2hbuyorder.html";
+      window.location.replace(target + "?" + params.toString());
+    })();
+  </script>
+</head>
+
+<body>
+  <p>Redirecting… <a href="2hbuyorder.html">Buy Order</a> · <a href="2hsellorder.html">Sell Order</a></p>
+</body>
+
+</html>

@@ -16,6 +16,14 @@
     box-sizing: border-box
 }
 
+::-webkit-scrollbar {
+    display: none
+}
+
+html, body {
+    scrollbar-width: none;
+}
+
 html {
     scroll-behavior: smooth
 }
@@ -244,7 +252,7 @@ button {
 /* showcase */
 .controls {
     position: relative;
-    z-index: 10;
+    z-index: 20;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -253,14 +261,16 @@ button {
 
 .size-dropdown-wrap,
 .dropdown-wrap {
-    position: relative
+    position: relative;
+    width: 100%;
+    text-align: center
 }
 
-.size-dropdown,
-.product-dropdown {
-    position: absolute;
-    top: calc(100% + 8px);
-    z-index: 30;
+    .size-dropdown,
+    .product-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      z-index: 50;
     padding: 6px;
     border: 1px solid var(--line);
     border-radius: 14px;
@@ -557,8 +567,8 @@ button {
 }
 
 .collection-heading {
-    display: grid;
-    grid-template-columns: minmax(120px, .35fr) minmax(0, 1fr);
+  display: grid;
+  grid-template-columns: minmax(120px, .35fr) minmax(0, 1fr);
     column-gap: 32px;
     margin-bottom: 52px;
     padding-top: 20px;
@@ -588,6 +598,17 @@ button {
     max-width: 52ch;
     margin: 16px 0 0;
     color: var(--mist)
+}
+
+.click-hint {
+    display: block;
+    color: var(--iris);
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+    margin: 6px 8px 10px;
+    letter-spacing: 0.02em;
+    line-height: 1.35;
 }
 
 .perfume-grid {
@@ -1354,8 +1375,8 @@ dialog::backdrop {
 
 .fa-solid,.fa-brands{font-style:normal;display:inline-block}
 .fa-arrow-left::before{content:"←"}.fa-arrow-down::before{content:"↓"}.fa-chevron-down::before{content:"⌄"}
-.fa-xmark::before{content:"✕"}.fa-cart-plus::before{content:"🛒"}.fa-bag-shopping::before{content:"🛍"}
-.fa-phone::before{content:"☎"}.fa-spray-can-sparkles::before{content:"✨"}.fa-bottle-droplet::before{content:"💧"}
+.fa-xmark::before{content:"✕"}.fa-cart-plus::before{content:"+"}.fa-bag-shopping::before{content:"$"}
+.fa-phone::before{content:"tel"}.fa-spray-can-sparkles::before{content:"*"}.fa-bottle-droplet::before{content:"o"}
 .fa-code::before{content:"</>"}.fa-users::before{content:"👥"}.fa-user-shield::before{content:"🛡"}
 .fa-user-check::before{content:"✔"}.fa-tiktok::before{content:"♪"}.fa-telegram::before{content:"✈"}.fa-trash-can::before{content:"🗑"}
 
@@ -1760,3 +1781,4 @@ dialog[open]::backdrop { animation: backdropIn .3s var(--ease-in-out) both; }
   .stage, .product-wrap { min-height: 170px; }
   .product { max-height: clamp(90px, 22svh, 130px); }
 }
+#clock{font-variant-numeric:tabular-nums;font-size:13px;color:inherit;white-space:nowrap}

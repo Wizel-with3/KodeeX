@@ -519,6 +519,12 @@ h1 {
   outline-offset: 3px;
 }
 
+.albion-order-button:focus-visible,
+.albion-price-tag:focus-visible {
+  outline-offset: 2px;
+  outline-color: var(--accent);
+}
+
 @media (max-width: 900px) {
   .marketplace {
     width: min(100% - 44px, 760px);
@@ -750,7 +756,31 @@ h1 {
   box-shadow: 0 8px 22px rgba(215, 106, 63, .25);
 }
 
-.header-sell {
+.button-outline {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 13px;
+  border: 1.5px solid rgba(255, 255, 255, .25);
+  border-radius: 7px;
+  background: transparent;
+  color: #f3eff5;
+  font-size: 10px;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.button-outline:hover {
+  background: rgba(255, 255, 255, .08);
+  border-color: rgba(255, 255, 255, .5);
+  transform: translateY(-1px);
+}
+
+.header-price-check {
   min-height: 30px;
   padding-inline: 10px;
   font-size: 9px;
@@ -769,7 +799,8 @@ h1 {
   border: 1px solid rgba(255, 255, 255, .09);
   border-radius: 16px;
   background:
-    linear-gradient(112deg, #2a1a23 0%, #48242d 58%, #35202e 100%);
+    linear-gradient(90deg, rgba(9, 9, 13, .85) 0%, rgba(9, 9, 13, .6) 55%, rgba(9, 9, 13, .45) 100%),
+    url("./img/2hlogo.jpg") center / cover no-repeat #09090d;
   box-shadow: 0 20px 60px rgba(0, 0, 0, .22);
 }
 
@@ -1158,6 +1189,17 @@ h1 {
   border: 1px solid var(--line);
   border-radius: 11px;
   background: linear-gradient(135deg, var(--surface-raised), var(--surface));
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.albion-item-card:hover {
+  border-color: rgba(210, 154, 110, .35);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .3);
+  transform: translateY(-2px);
+}
+
+.albion-item-card:active {
+  transform: translateY(0);
 }
 
 .albion-item-art {
@@ -1181,10 +1223,15 @@ h1 {
 
 .albion-item-art img {
   display: block;
-  width: 84%;
-  height: 84%;
+  width: 82%;
+  height: 82%;
   object-fit: contain;
   filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .28));
+  transition: transform .18s ease;
+}
+
+.albion-item-card:hover .albion-item-art img {
+  transform: scale(1.05);
 }
 
 .albion-item-content {
@@ -1193,6 +1240,12 @@ h1 {
   gap: 6px;
   min-width: 0;
   padding: 13px;
+}
+
+.albion-order-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
 }
 
 .albion-item-type {
@@ -1259,14 +1312,41 @@ h1 {
   gap: 3px;
 }
 
-.albion-item-prices span {
-  color: var(--muted);
-  font-size: 7px;
+.albion-item-prices button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 6px;
+  min-height: 20px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: rgba(22, 21, 28, .84);
+  color: #bcb6c2;
+  font-size: 8px;
+  font-weight: 600;
+  cursor: default;
+  transition: border-color .18s ease, color .18s ease, background .18s ease, transform .18s ease;
 }
-
+.albion-item-prices button:hover {
+  border-color: rgba(210, 154, 110, .4);
+  color: #e5b58f;
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+}
 .albion-item-prices strong {
   color: var(--accent);
-  font-size: 8px;
+  font-size: 9px;
+}
+
+.albion-items.is-price-checked .albion-item-prices strong {
+  text-shadow: 0 0 12px var(--accent-soft);
+}
+
+.albion-items.is-price-checked .albion-item-prices button {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .game-arrow {
@@ -1781,3 +1861,4 @@ h1 {
     min-height: 340px;
   }
 }
+#clock{font-variant-numeric:tabular-nums;font-size:13px;color:inherit;white-space:nowrap}

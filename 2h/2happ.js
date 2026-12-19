@@ -39,6 +39,69 @@ if (gameGrid && albionItemsSection) {
   });
 }
 
+function parseAmountValue(value) {
+  const text = String(value || "").trim().toLowerCase().replace(/,/g, "");
+  if (!text) return 0;
+  const multiplier = text.includes("m") ? 1000000 : text.includes("k") ? 1000 : 1;
+  const numeric = Number(text.replace(/[km]/g, ""));
+  return Number.isFinite(numeric) ? numeric * multiplier : 0;
+}
+
+function trimAmountNumber(value) {
+  const rounded = Math.round(value * 100) / 100;
+  return Number.isInteger(rounded) ? String(rounded) : String(rounded);
+}
+
+function formatAmountValue(value) {
+  const num = Number(value);
+  if (!Number.isFinite(num) || num === 0) return "";
+  const abs = Math.abs(num);
+  if (abs >= 1000000) return `${trimAmountNumber(num / 1000000)}m`;
+  if (abs >= 1000) return `${trimAmountNumber(num / 1000)}k`;
+  return trimAmountNumber(num);
+}
+
+document.querySelectorAll(".albion-item-amount").forEach((input) => {
+  input.addEventListener("input", () => {
+    const prevDisplay = input.dataset.displayValue || "";
+    const prevRaw = input.dataset.rawAmount ? Number(input.dataset.rawAmount) : 0;
+    let parsed;
+    if (prevRaw > 0 && prevDisplay && input.value.startsWith(prevDisplay)) {
+      const extraDigits = input.value.slice(prevDisplay.length).replace(/[^0-9.]/g, "");
+      parsed = extraDigits ? Number(String(prevRaw) + extraDigits) : parseAmountValue(input.value);
+    } else {
+      parsed = parseAmountValue(input.value);
+    }
+    input.dataset.rawAmount = parsed > 0 ? String(parsed) : "";
+    input.value = parsed > 0 ? formatAmountValue(parsed) : input.value;
+    input.dataset.displayValue = input.value;
+  });
+});
+
+document.querySelectorAll("[data-item]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const itemName = button.dataset.item;
+    const action = button.dataset.action || "buy";
+    const amountInput = button.closest(".albion-item-content").querySelector(".albion-item-amount");
+    const rawAmount = amountInput?.dataset.rawAmount ? Number(amountInput.dataset.rawAmount) : parseAmountValue(amountInput?.value);
+    const amount = rawAmount > 0 ? String(rawAmount) : (amountInput?.value.trim() || "");
+    const name = amount ? `${itemName} - ${amount}` : itemName;
+    const params = new URLSearchParams({
+      mode: "product",
+      source: "2h",
+      action,
+      name,
+      size: "One item",
+      return: new URL("2hindex.html", window.location.href).href
+    });
+    const card = button.closest(".albion-item-card");
+    const unitPrice = Number(action === "sell" ? card?.dataset.sellPrice : card?.dataset.buyPrice) || 0;
+    const quantity = Number(amount);
+    if (unitPrice > 0 && quantity > 0) params.set("price", String(Math.round(unitPrice * quantity / 1000000))); // price is per 1m amount
+    window.location.href = `${action === "sell" ? "2hsellorder.html" : "2hbuyorder.html"}?${params.toString()}`;
+  });
+});
+
 function formatMMK(usdAmount) {
   const amount = Math.round((usdAmount * USD_TO_MMK) / 100) * 100;
   return `${amount.toLocaleString("en-US")} MMK`;
@@ -176,10 +239,12 @@ if (offerGrid) offerGrid.addEventListener("click", (event) => {
   offerDialog.showModal();
 });
 
-document.querySelector("#closeDialog").addEventListener("click", () => offerDialog.close());
-offerDialog.addEventListener("click", (event) => {
-  if (event.target === offerDialog) offerDialog.close();
-});
+if (offerDialog) {
+  document.querySelector("#closeDialog")?.addEventListener("click", () => offerDialog.close());
+  offerDialog.addEventListener("click", (event) => {
+    if (event.target === offerDialog) offerDialog.close();
+  });
+}
 
 function openInfoDialog(title, message) {
   infoDialogTitle.textContent = title;
@@ -193,15 +258,22 @@ if (signInButton) {
     openInfoDialog("Sign in", "Account sign-in is not connected in this marketplace preview.");
   });
 }
-const sellerButton = document.querySelector("#sellerButton");
-if (sellerButton) {
-  sellerButton.addEventListener("click", () => {
-    openInfoDialog("Become a seller", "Seller registration is not connected in this marketplace preview.");
+const priceCheckButton = document.querySelector("#priceCheckButton");
+if (priceCheckButton) {
+  priceCheckButton.addEventListener("click", () => {
+    if (!albionItemsSection) return;
+    albionItemsSection.classList.add("is-selected");
+    albionItemsSection.classList.add("is-price-checked");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    albionItemsSection.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    window.setTimeout(() => albionItemsSection.classList.remove("is-price-checked"), 2400);
   });
 }
-document.querySelector("#closeInfoDialog").addEventListener("click", () => infoDialog.close());
-infoDialog.addEventListener("click", (event) => {
-  if (event.target === infoDialog) infoDialog.close();
-});
+if (infoDialog) {
+  document.querySelector("#closeInfoDialog")?.addEventListener("click", () => infoDialog.close());
+  infoDialog.addEventListener("click", (event) => {
+    if (event.target === infoDialog) infoDialog.close();
+  });
+}
 
 if (hasOffersUI) renderOffers();

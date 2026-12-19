@@ -8,18 +8,16 @@ try {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  renderTwoHGameItems();
   const themeToggle = document.getElementById("themeToggle");
   const themeToggleIcon = document.getElementById("themeToggleIcon");
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
   function setTheme(theme, save = false) {
     document.documentElement.dataset.theme = theme;
-    const nextTheme = theme === "dark" ? "light" : "dark";
-    themeToggle.setAttribute("aria-label", `Switch to ${nextTheme} theme`);
-    themeToggle.setAttribute("title", `Switch to ${nextTheme} theme`);
+    themeToggle.setAttribute("aria-label", "Toggle light and dark theme");
+    themeToggle.setAttribute("title", "Toggle light and dark theme");
     themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
-    themeToggleIcon.classList.toggle("fa-sun", theme === "dark");
-    themeToggleIcon.classList.toggle("fa-moon", theme !== "dark");
     themeColorMeta.content = theme === "dark" ? "#090b10" : "#f6f5f0";
 
     if (save) {
@@ -34,7 +32,17 @@ document.addEventListener("DOMContentLoaded", () => {
   setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
   themeToggle.addEventListener("click", () => {
     const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    setTheme(nextTheme, true);
+    const rect = themeToggle.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const apply = () => setTheme(nextTheme, true);
+    if (typeof document.startViewTransition === "function") {
+      document.documentElement.style.setProperty("--theme-origin-x", `${x}px`);
+      document.documentElement.style.setProperty("--theme-origin-y", `${y}px`);
+      document.startViewTransition(apply);
+    } else {
+      apply();
+    }
   });
 
   window.addEventListener("storage", (event) => {
@@ -82,21 +90,57 @@ const digitalProducts = [
 }));
 
 const perfumeProducts = [
-  { name: "VERSACE EROS EDP", image: "VERSACE EROS EDP.webp" },
-  { name: "VERSACE EROS FLAME", image: "VERSACE EROS FLAME EDP.webp" },
-  { name: "VERSACE EROS NAJIM", image: "VERSACE EROS NAJIM PARFUM.webp" },
-  { name: "BORN IN ROMA DONNA", image: "BORN IN ROMA DONNA EAU DE PARFUM.webp" },
-  { name: "BORN IN ROMA DONNA GREEN STRAVAGANZA", image: "Born in Roma Donna Green Stravaganza.webp" },
-  { name: "BORN IN ROMA UOMO", image: "Born in Roma Uomo Eau de Toilette.webp" },
-  { name: "BORN IN ROMA UOMO YELLOW DREAM", image: "Born in Roma Uomo Yellow Dream Eau de Toilette.webp" },
-  { name: "VENDETTA DONNA", image: "VENDETTA DONNA EAU DE PARFUM.webp" },
-  { name: "VENDETTA UOMO", image: "VENDETTA UOMO EAU DE PARFUM.webp" }
+  { name: "BURBERRY HER EDP", image: "Burberry her EDP.webp" },
+  { name: "COACH FOR MAN EDT", image: "Coach for man EDT.webp" },
+  { name: "D&G L'IMPERATRICE EDT", image: "D&G L'imperatrice EDT.webp" },
+  { name: "D&G LIGHT BLUE INTENSE WOMEN", image: "D&G light blue intense for women.webp" },
+  { name: "D&G LIGHT BLUE WOMEN EDT", image: "D&G light blue for women EDT.webp" },
+  { name: "D&G LIGHT BLUE WOMEN EDP", image: "D&G light blue for women EDP.webp" },
+  { name: "D&G THE ONE EDP", image: "D&G The One EDP.webp" },
+  { name: "JPG LE MALE LE PARFUM", image: "JPG Le Male Le Parfum.webp" },
+  { name: "JPG ULTRA MALE", image: "JPG ultra male.webp" },
+  { name: "MONTBLANC EXPLORER EDP", image: "Montblanc explorer EDP.webp" },
+  { name: "MONTBLANC LEGEND EDP", image: "Montblanc Legend Edp.webp" },
+  { name: "STRONGER WITH YOU INTENSELY", image: "Stronger With you intensely.webp" },
+  { name: "VERSACE DYLAN BLUE", image: "Versace Dylan blue.webp" },
+  { name: "VERSACE MAN EAU FRAICHE EDT", image: "Versace Man Eau Fraiche EDT.webp" },
+  { name: "VERSACE MAN EAU FRAICHE EXTREME", image: "Versace Man Eau Fraiche Extreme.webp" },
+  { name: "VERSACE POUR HOMME EDT", image: "Versace Pour Homme EDT.webp" },
+  { name: "YSL MYSELF L'ABSOLU", image: "YSL Myself L'absolu.webp" }
 ].map((product) => ({
   ...product,
   category: "Perfume",
-  imagePath: `./Purfume/img/${encodeURIComponent(product.image)}`,
-  href: "./Purfume/purfumeindex.html#collection",
+  imagePath: `./Perfume/stperfume/stimg/${encodeURIComponent(product.image)}`,
+  href: "./Perfume/stperfume/stperfumeindex.html",
   source: "perfume"
+}));
+
+const clothingProducts = [
+  { name: "Embroidered Tommy Logo Hoodie", image: "Embroidered Tommy Logo Hoodie beige.webp", category: "Hoodie" },
+  { name: "Essential V-Neck Sweater", image: "Essential V-Neck Sweater anchor blue.webp", category: "Knitwear" },
+  { name: "Essential Zip Hoodie", image: "Essential Zip Hoodie black.webp", category: "Hoodie" },
+  { name: "Everyday Pocket T-Shirt", image: "Everyday Pocket T-Shirt faded indigo.webp", category: "T-Shirt" },
+  { name: "Everyday T-Shirt", image: "Everyday T-Shirt black.webp", category: "T-Shirt" },
+  { name: "Georgia Long Sleeve T-Shirt", image: "Georgia Long Sleeve T-Shirt black.webp", category: "T-Shirt" },
+  { name: "Men's Stretch Piqué Striped Collar T-Shirt", image: "Men's Stretch Piqué Striped Collar T-Shirt beige.webp", category: "Piqué T-Shirt" },
+  { name: "Trefoil Essentials T-Shirt", image: "TREFOIL ESSENTIALS T-SHIRT black.webp", category: "T-Shirt" }
+].map((product) => ({
+  ...product,
+  imagePath: product.image ? `./clothing/clothing-eg/img/${encodeURIComponent(product.image)}` : "",
+  href: "./clothing/clothing-eg/clothingindex.html#collection",
+  source: "clothing"
+}));
+
+const gameProducts = [
+  { name: "Albion Silver", image: "albion-silver-coin.webp" },
+  { name: "Albion Gold", image: "ablion-gold-coin.webp" },
+  { name: "Albion Premium", image: "albion-premium.webp" }
+].map((product) => ({
+  ...product,
+  category: "Albion Online",
+  imagePath: `./2h/img/${product.image}`,
+  href: "./2h/2hindex.html#albion-items",
+  source: "game"
 }));
 
 function getRandomProducts(products, count) {
@@ -118,7 +162,13 @@ function createFeaturedProductCard(product) {
   imageWrap.className = `product-image product-violet${product.source === "perfume" ? " product-perfume" : ""}`;
   const image = document.createElement("img");
   image.src = product.imagePath;
-  image.alt = product.source === "perfume" ? `${product.name} perfume bottle` : `${product.name} app icon`;
+  image.alt = product.source === "perfume"
+    ? `${product.name} perfume bottle`
+    : product.source === "clothing"
+      ? `${product.name} clothing`
+      : product.source === "game"
+        ? `${product.name} game item`
+        : `${product.name} app icon`;
   image.loading = "lazy";
   imageWrap.append(image);
 
@@ -133,42 +183,38 @@ function createFeaturedProductCard(product) {
   const arrow = document.createElement("span");
   arrow.className = "product-arrow";
   arrow.setAttribute("aria-hidden", "true");
-  arrow.textContent = "↗";
+  arrow.textContent = "";
   info.append(details, arrow);
 
   card.append(imageWrap, info);
   return card;
 }
 
-function createTopSalePerfumeCard(product) {
-  const card = document.createElement("a");
-  card.className = "category-card category-fresh category-perfume";
-  card.href = product.href;
-
-  const image = document.createElement("img");
-  image.src = product.imagePath;
-  image.alt = `${product.name} perfume bottle`;
-  image.loading = "lazy";
-
-  const brand = document.createElement("span");
-  brand.className = "category-brand-name";
-  brand.textContent = "KodeX Perfume";
-
-  const copy = document.createElement("span");
-  copy.className = "category-copy";
-  const category = document.createElement("span");
-  category.textContent = "Perfume";
-  const name = document.createElement("strong");
-  name.textContent = product.name;
-  copy.append(category, name);
-
-  const arrow = document.createElement("span");
-  arrow.className = "circle-arrow";
-  arrow.setAttribute("aria-hidden", "true");
-  arrow.textContent = "↗";
-
-  card.append(image, brand, copy, arrow);
-  return card;
+function renderTwoHGameItems() {
+  const grid = document.querySelector(".game-item-grid");
+  if (!grid) return;
+  const items = [
+    { name: "Silver", type: "In-game currency", image: "./2h/img/albion-silver-coin.webp", description: "Silver coins for Albion Online." },
+    { name: "Gold", type: "In-game currency", image: "./2h/img/ablion-gold-coin.webp", description: "Gold currency for Albion Online." },
+    { name: "Premium", type: "Membership", image: "./2h/img/albion-premium.webp", description: "Premium status for Albion Online." }
+  ];
+  grid.replaceChildren(...items.map((item) => {
+    const card = document.createElement("a");
+    card.className = "game-item-card";
+    card.href = "./2h/2hindex.html#albion-items";
+    card.innerHTML = `
+      <span class="game-item-art" aria-hidden="true">
+        <span class="game-item-type">${item.type}</span>
+        <img src="${item.image}" alt="" loading="lazy">
+      </span>
+      <span class="game-item-info">
+        <span class="game-item-game">Albion Online</span>
+        <strong>${item.name}</strong>
+        <small>${item.description}</small>
+        <span class="game-item-bottom"><span>Available now</span><strong>On request</strong></span>
+      </span>`;
+    return card;
+  }));
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -176,24 +222,35 @@ document.addEventListener("DOMContentLoaded", () => {
   const categoryFilter = document.querySelector("#productCategoryFilter");
   if (featuredProducts) {
     const pagination = document.querySelector("#productPagination");
-    const fullSelection = getRandomProducts([...perfumeProducts, ...digitalProducts], perfumeProducts.length + digitalProducts.length);
+    const allProducts = [...perfumeProducts, ...clothingProducts, ...gameProducts];
+    const fullSelection = getRandomProducts(allProducts, allProducts.length);
     let visibleProducts = fullSelection;
     let currentPage = 1;
-    const mobileLayout = window.matchMedia("(max-width: 620px)");
-    const tabletLayout = window.matchMedia("(max-width: 900px)");
-    const getItemsPerPage = () => mobileLayout.matches ? 4 : tabletLayout.matches ? 6 : 8;
+    // Items per page follows the grid columns so the last row is always full
+    const getItemsPerPage = () => {
+      const width = window.innerWidth;
+      if (width >= 1500) return 12; // 6 columns x 2 rows
+      if (width >= 1024) return 10; // 5 columns x 2 rows
+      if (width >= 621) return 8;   // 4 columns x 2 rows
+      return 6;                     // 2 columns x 3 rows (mobile)
+    };
     let itemsPerPage = getItemsPerPage();
     let pageCount = Math.ceil(visibleProducts.length / itemsPerPage);
 
     const renderProducts = (products, page = 1) => {
       const start = (page - 1) * itemsPerPage;
-      featuredProducts.replaceChildren(...products
-        .slice(start, start + itemsPerPage)
-        .map((product, index) => {
+      const slice = products.slice(start, start + itemsPerPage);
+      const cards = slice.map((product, index) => {
+        try {
           const card = createFeaturedProductCard(product);
           card.style.animationDelay = `${index * 24}ms`;
           return card;
-        }));
+        } catch (error) {
+          console.warn("Could not create product card.", error);
+          return null;
+        }
+      }).filter(Boolean);
+      featuredProducts.replaceChildren(...cards);
     };
 
     const updatePaginationState = () => {
@@ -220,7 +277,10 @@ document.addEventListener("DOMContentLoaded", () => {
       previousButton.textContent = "←";
       pagination.append(previousButton);
 
-      for (let page = 1; page <= pageCount; page += 1) {
+      const visiblePageCount = Math.min(5, pageCount);
+      const firstVisiblePage = Math.max(1, Math.min(currentPage - 2, pageCount - visiblePageCount + 1));
+      const lastVisiblePage = firstVisiblePage + visiblePageCount - 1;
+      for (let page = firstVisiblePage; page <= lastVisiblePage; page += 1) {
         const pageButton = document.createElement("button");
         pageButton.type = "button";
         pageButton.dataset.page = String(page);
@@ -240,29 +300,41 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (categoryFilter) {
       categoryFilter.addEventListener("change", () => {
-        visibleProducts = fullSelection.filter((product) => product.source === categoryFilter.value);
+        visibleProducts = categoryFilter.value ? fullSelection.filter((product) => product.source === categoryFilter.value) : fullSelection;
         currentPage = 1;
         pageCount = Math.ceil(visibleProducts.length / itemsPerPage);
         renderProducts(visibleProducts, currentPage);
         renderPagination();
+        categoryTabs.forEach((tab) => {
+          const isActive = tab.dataset.category === categoryFilter.value;
+          tab.classList.toggle("is-active", isActive);
+          tab.setAttribute("aria-pressed", String(isActive));
+        });
       });
     }
 
-    const updateItemsPerPage = () => {
-      const nextItemsPerPage = getItemsPerPage();
-      if (nextItemsPerPage === itemsPerPage) return;
-
-      itemsPerPage = nextItemsPerPage;
-      currentPage = 1;
-      pageCount = Math.ceil(visibleProducts.length / itemsPerPage);
-      renderProducts(visibleProducts, currentPage);
-      renderPagination();
-    };
-    mobileLayout.addEventListener("change", updateItemsPerPage);
-    tabletLayout.addEventListener("change", updateItemsPerPage);
+    const categoryTabs = [...document.querySelectorAll(".catalog-tab")];
+    categoryTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        if (!categoryFilter) return;
+        categoryFilter.value = tab.dataset.category;
+        categoryFilter.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    });
 
     renderProducts(visibleProducts, currentPage);
     renderPagination();
+
+    window.addEventListener("resize", () => {
+      const nextSize = getItemsPerPage();
+      if (nextSize === itemsPerPage) return;
+      const firstItemIndex = (currentPage - 1) * itemsPerPage;
+      itemsPerPage = nextSize;
+      pageCount = Math.max(1, Math.ceil(visibleProducts.length / itemsPerPage));
+      currentPage = Math.min(pageCount, Math.floor(firstItemIndex / itemsPerPage) + 1);
+      renderProducts(visibleProducts, currentPage);
+      renderPagination();
+    });
 
     pagination.addEventListener("click", (event) => {
       const button = event.target.closest("button");
@@ -276,8 +348,8 @@ document.addEventListener("DOMContentLoaded", () => {
       if (nextPage < 1 || nextPage > pageCount || nextPage === currentPage) return;
 
       currentPage = nextPage;
-      updatePaginationState();
       renderProducts(visibleProducts, currentPage);
+      renderPagination();
       pagination.querySelector('[aria-current="page"]').focus();
     });
   }
@@ -290,7 +362,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const topSalePosition = document.querySelector("#topSalePosition");
   const topSaleToggle = document.querySelector("#topSaleToggle");
   if (track && topSaleSet && topSaleViewport && topSalePrevious && topSaleNext && topSalePosition && topSaleToggle) {
-    topSaleSet.append(...perfumeProducts.map(createTopSalePerfumeCard));
     const topSaleCards = [...topSaleSet.querySelectorAll(".category-card")];
     const itemsPerView = 2;
     const cloneCard = (card) => {
@@ -389,3 +460,19 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!isPaused) window.setTimeout(() => moveTopSale(1), 3000);
   }
 }, { once: true });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const filter = document.querySelector(".category-filter");
+  const headerActions = document.querySelector(".header-actions");
+  if (!filter || !headerActions) return;
+  headerActions.append(filter);
+}, { once: true });
+
+const clock = document.getElementById("clock");
+if (clock) {
+  const updateClock = () => {
+    clock.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
+  };
+  updateClock();
+  setInterval(updateClock, 1000);
+}

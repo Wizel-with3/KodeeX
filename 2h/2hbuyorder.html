@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="my">
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="./img/h2.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2H — Buy Order</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Myanmar", "Padauk", sans-serif;
+      background: #f4f5f9;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100
+    }
+
+    .overlay.show {
+      display: flex
+    }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+      border-radius: 16px;
+      padding: 20px 22px 24px
+    }
+
+    .modal-box::-webkit-scrollbar {
+      display: none
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 20px
+    }
+
+    .cancel-btn {
+      min-width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 18px;
+      background: #eee;
+      color: #333;
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 10px
+    }
+
+    .cancel-btn:hover {
+      background: #e0e0e0
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin: 12px 0 6px
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #d5d8e0;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 15px;
+      background: #fff
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: 2px solid #e8478b55;
+      border-color: #e8478b
+    }
+
+    input[readonly],
+    textarea[readonly] {
+      background: #f1f2f6;
+      color: #444
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 70px
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px
+    }
+
+    .types {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px
+    }
+
+    .type {
+      position: relative;
+      margin: 0
+    }
+
+    .type input {
+      position: absolute;
+      opacity: 0;
+      inset: 0;
+      cursor: pointer;
+      margin: 0;
+      width: 100%;
+      height: 100%
+    }
+
+    .type span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      border: 2px solid #d5d8e0;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px
+    }
+
+    .type input:checked+span {
+      border-color: #e8478b;
+      background: #fdeef5;
+      color: #c2306f
+    }
+
+    .pay-box {
+      margin: 12px 0 0;
+      padding: 14px;
+      border: 1px solid #d5d8e0;
+      border-radius: 10px;
+      background: #fafbfd
+    }
+
+    .pay-box.hide {
+      display: none
+    }
+
+    .order-btn {
+      box-sizing: border-box;
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      border: 0;
+      border-radius: 10px;
+      background: #e8478b;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer
+    }
+
+    .order-btn:disabled {
+      opacity: .6;
+      cursor: not-allowed
+    }
+
+    #status {
+      margin-top: 12px;
+      font-size: 14px;
+      text-align: center
+    }
+
+    #status.ok {
+      color: #188a42
+    }
+
+    #status.err {
+      color: #c62828
+    }
+
+    @media (max-width:480px) {
+      .row {
+        grid-template-columns: 1fr;
+        gap: 0
+      }
+
+      .types {
+        grid-template-columns: 1fr;
+        gap: 8px
+      }
+
+      .modal {
+        padding: 16px
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="overlay show" id="overlay">
+    <div class="modal" id="modal">
+      <div class="modal-head">
+        <h2>Buy Order</h2>
+        <button type="button" class="cancel-btn" id="cancelBtn" aria-label="Cancel" title="Cancel"><i
+            class="fas fa-xmark"></i><span>Cancel</span></button>
+      </div>
+
+      <form id="orderForm">
+        <div class="row">
+          <div>
+            <label for="sender">Sender</label>
+            <input id="sender" required>
+          </div>
+          <div>
+            <label for="senderPhone">Sender Phone Number</label>
+            <input id="senderPhone" type="tel" required>
+          </div>
+        </div>
+
+        <label for="gameAccount">Game Account (In-Game-Name)</label>
+        <input id="gameAccount" required>
+
+        <div class="row">
+          <div>
+            <label for="orderTime">Time (Only 5PM – 9PM)</label>
+            <input id="orderTime" type="time" min="17:00" max="21:00" required>
+          </div>
+          <div>
+            <label for="orderAmount">Order Amount (MMK)</label>
+            <input id="orderAmount" type="number" min="0" step="any" required>
+          </div>
+        </div>
+
+        <label for="orderInfo">Order Information</label>
+        <textarea id="orderInfo" readonly></textarea>
+
+        <label>Order Type</label>
+        <div class="types">
+          <label class="type">
+            <input type="radio" name="orderType" value="KPAY" checked>
+            <span><i class="fas fa-wallet"></i> KPAY</span>
+          </label>
+          <label class="type">
+            <input type="radio" name="orderType" value="WAVEMONEY">
+            <span><i class="fas fa-wallet"></i> WAVEMONEY</span>
+          </label>
+        </div>
+
+        <div id="kpayBox" class="pay-box">
+          <label>KPAY SLIP (Money Transfer Slip)</label>
+          <input id="kpaySlip" type="file" accept="image/*" required>
+          <div class="row">
+            <div>
+              <label for="kpayName">KPay Account Name</label>
+              <input id="kpayName">
+            </div>
+            <div>
+              <label for="kpayPhone">KPay Phone Number</label>
+              <input id="kpayPhone" type="tel">
+            </div>
+          </div>
+        </div>
+
+        <div id="waveBox" class="pay-box hide">
+          <label>WAVEMONEY SLIP (Money Transfer Slip)</label>
+          <input id="waveSlip" type="file" accept="image/*">
+          <div class="row">
+            <div>
+              <label for="waveName">Wave Money Account Name</label>
+              <input id="waveName">
+            </div>
+            <div>
+              <label for="wavePhone">Wave Money Phone Number</label>
+              <input id="wavePhone" type="tel">
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="order-btn" id="orderBtn">Send Buy Order</button>
+        <div id="status"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /* ====== CONFIG ====== */
+    const BOT_TOKEN = "9181923719";
+    const CHAT_ID = "-5132481709";
+
+    const $ = id => document.getElementById(id);
+    const overlay = $("overlay"), form = $("orderForm"), statusEl = $("status");
+    const params = new URLSearchParams(window.location.search);
+    const returnUrl = params.get("return");
+
+    const action = "buy";
+    const name = params.get("name") || "";
+    const priceParam = params.get("price");
+    if (priceParam) $("orderAmount").value = priceParam;
+    $("orderInfo").value = [
+      `Item: ${name || "-"}`,
+      "Type: Buy",
+      priceParam ? `Total: ${priceParam} MMK` : null
+    ].filter(Boolean).join("\n");
+
+    const closeForm = () => {
+      window.location.href = returnUrl || "2hindex.html";
+    };
+
+    $("cancelBtn").onclick = closeForm;
+    overlay.addEventListener("click", e => { if (e.target === overlay) closeForm(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeForm(); });
+
+    const PAY_CONF = {
+      KPAY: {
+        name: "kpayName", phone: "kpayPhone", slip: "kpaySlip", box: "kpayBox",
+        label: "KPAY SLIP", accName: "Mg Mg", accPhone: "09xxxxxxxxx"
+      },
+      WAVEMONEY: {
+        name: "waveName", phone: "wavePhone", slip: "waveSlip", box: "waveBox",
+        label: "WAVEMONEY SLIP", accName: "Wave User", accPhone: "09xxxxxxxxx"
+      }
+    };
+
+    function togglePay() {
+      const type = form.querySelector('input[name="orderType"]:checked').value;
+      Object.entries(PAY_CONF).forEach(([key, c]) => {
+        const box = $(c.box);
+        const show = key === type;
+        box.classList.toggle("hide", !show);
+        $(c.slip).required = show;
+        $(c.name).required = show;
+        $(c.phone).required = show;
+      });
+    }
+    form.querySelectorAll('input[name="orderType"]').forEach(r => r.addEventListener("change", togglePay));
+    togglePay();
+
+    function setStatus(msg, cls) { statusEl.textContent = msg; statusEl.className = cls || ""; }
+
+    function validateTime(val) {
+      if (!val) return false;
+      const [h, m] = val.split(":").map(Number);
+      const minutes = h * 60 + m;
+      return minutes >= 17 * 60 && minutes <= 21 * 60;
+    }
+
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const type = form.querySelector('input[name="orderType"]:checked').value;
+      const conf = PAY_CONF[type];
+      const timeVal = $("orderTime").value;
+
+      if (!validateTime(timeVal)) return setStatus("Delivery time must be between 5:00 PM and 9:00 PM.", "err");
+
+      const slip = $(conf.slip).files[0];
+      if (!slip) return setStatus(`${conf.label} ပုံ ထည့်ပါ။`, "err");
+      if (!slip.type.startsWith("image/")) return setStatus("ပုံဖိုင် (image) သာ ရွေးပါ။", "err");
+
+      const sender = $("sender").value;
+      const senderPhone = $("senderPhone").value;
+      const gameAccount = $("gameAccount").value;
+      const orderAmount = $("orderAmount").value;
+      const accName = $(conf.name).value;
+      const accPhone = $(conf.phone).value;
+
+      const text =
+        `2H New Order (${action.toUpperCase()})
+Sender: ${sender}
+Sender Phone: ${senderPhone}
+Game Account: ${gameAccount}
+${name ? `Item: ${name}\n` : ""}Time: ${timeVal}
+Order Amount: ${orderAmount} MMK
+Order Type: ${type}
+${type} Account Name: ${accName}
+${type} Phone: ${accPhone}
+Slip: ${conf.label}`;
+
+      const btn = $("orderBtn");
+      btn.disabled = true;
+      setStatus("ပို့နေပါတယ်...");
+
+      const replyMarkup = {
+        inline_keyboard: [[
+          { text: "Confirm", callback_data: "confirm" },
+          { text: "Reject", callback_data: "reject" }
+        ]]
+      };
+
+      try {
+        const api = `https://api.telegram.org/bot${BOT_TOKEN}/`;
+        const fd = new FormData();
+        fd.append("chat_id", CHAT_ID);
+        fd.append("reply_markup", JSON.stringify(replyMarkup));
+        fd.append("photo", slip);
+        fd.append("caption", text.slice(0, 1024));
+        const res = await fetch(api + "sendPhoto", { method: "POST", body: fd });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.description || "Telegram error");
+
+        setStatus("Order ပို့ပြီးပါပြီ", "ok");
+        form.reset();
+        togglePay();
+        setTimeout(() => { closeForm(); setStatus(""); }, 1500);
+      } catch (err) {
+        setStatus("မအောင်မြင်ပါ: " + err.message, "err");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+
+  <time id="clock" aria-label="Current time"></time>
+  <style>#clock{font-variant-numeric:tabular-nums;font-size:13px;color:inherit;white-space:nowrap}</style>
+  <script>
+    (function(){var c=document.getElementById('clock');if(c){var u=function(){c.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});};u();setInterval(u,1000);}})();
+  </script>
+</body>
+</html>

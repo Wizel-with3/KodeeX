@@ -1,9 +1,9 @@
 /* ===== 1. THEME COLORS (LIGHT) — change palette here (--accent = matcha, --stage = gray behind products) ===== */
-:root{--bg:#f3f4f0;--surface:#fbfbf8;--alt:#e6e9e1;--text:#2a2d29;--muted:#6a7067;--border:#d5d9cf;--accent:#5b7a4c;--on-accent:#f7f9f3;--stage:#cfd3c8;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',-apple-system,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#f4f5ef;--surface:#fcfcf8;--alt:#e8ebe1;--text:#22261f;--muted:#5d6458;--border:#d6dacc;--accent:#4d6d40;--accent-hover:#3f5a34;--on-accent:#f8faf3;--stage:#d8dccf;--on-stage:#22261f;--on-stage-soft:#4a5144;color-scheme:light;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',-apple-system,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 /* ===== 2. THEME COLORS (DARK) — used automatically when the device is in dark mode ===== */
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1d1a;--surface:#252824;--alt:#2d312b;--text:#e7eae2;--muted:#9aa095;--border:#383c35;--accent:#a9c490;--on-accent:#1b1d1a;--stage:#8b9185}}
-/* Dark colors when the ◐ button is pressed (keep identical to the block above) */
-:root[data-theme="dark"]{--bg:#1b1d1a;--surface:#252824;--alt:#2d312b;--text:#e7eae2;--muted:#9aa095;--border:#383c35;--accent:#a9c490;--on-accent:#1b1d1a;--stage:#8b9185}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161814;--surface:#20231e;--alt:#2a2e27;--text:#eaede4;--muted:#a3aa9b;--border:#363b32;--accent:#a3c28b;--accent-hover:#b8d4a1;--on-accent:#161814;--stage:#8a9482;--on-stage:#171a14;--on-stage-soft:#20251c;color-scheme:dark}}
+/* Dark colors when the theme button is pressed (keep identical to the block above) */
+:root[data-theme="dark"]{--bg:#161814;--surface:#20231e;--alt:#2a2e27;--text:#eaede4;--muted:#a3aa9b;--border:#363b32;--accent:#a3c28b;--accent-hover:#b8d4a1;--on-accent:#161814;--stage:#8a9482;--on-stage:#171a14;--on-stage-soft:#20251c;color-scheme:dark}
 /* ===== 3. BASE / RESET (fonts, body, focus outline) ===== */
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
@@ -46,10 +46,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:2rem 1.5rem}
 /* Hero dots (position is overridden by .stage .dots below) */
 .dots{position:absolute;bottom:.8rem;left:0;right:0;display:flex;justify-content:center;gap:.5rem;z-index:5}
-.dots button{width:10px;height:10px;border-radius:50%;border:1px solid #2c2925;background:transparent;padding:0}
-.dots button.on{background:#2c2925}
+.dots button{width:10px;height:10px;border-radius:50%;border:1px solid var(--on-stage);background:transparent;padding:0}
+.dots button.on{background:var(--on-stage)}
 /* ===== 8. HERO SLIDER ===== --dx = how far side products sit from the center (smaller = closer) */
-.stage{--dx:21vw;position:relative;width:100%;height:clamp(520px,68vh,660px);background:var(--stage);overflow:hidden;color:#181715}
+.stage{--dx:21vw;position:relative;width:100%;height:clamp(520px,68vh,660px);background:var(--stage);overflow:hidden;color:var(--on-stage)}
 .stage .dots{bottom:1rem}
 /* ===== 15. THEME SWITCH ANIMATION (circle reveal, controlled in JS section 8) ===== */
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
@@ -153,8 +153,8 @@ header{background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-
 .btn.o{border-color:var(--border)}
 /* hero: rounded floating stage, softer panels, pill dots */
 .stage{width:auto;margin:1rem clamp(.75rem,2vw,1.75rem) 0;border-radius:36px}
-.dots button{border:none;background:rgba(43,46,42,.28);transition:all .3s}
-.dots button.on{width:24px;border-radius:99px;background:#2b2e2a}
+.dots button{border:none;background:color-mix(in srgb,var(--on-stage) 30%,transparent);transition:all .3s}
+.dots button.on{width:24px;border-radius:99px;background:var(--on-stage)}
 .pnl{border:none;border-radius:22px;padding:1.2rem 1.25rem;background:color-mix(in srgb,var(--surface) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:var(--shadow)}
 .kv{border-top:1px solid color-mix(in srgb,var(--border) 70%,transparent)}
 /* size chips, filter chips, inputs */
@@ -185,12 +185,156 @@ header{background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-
 footer{border-top:none;background:var(--alt);border-radius:36px 36px 0 0;margin-top:2rem;padding:3rem 1.5rem}
 @media(max-width:860px){.links{border-radius:0 0 var(--r-sm) var(--r-sm);border-bottom:none;box-shadow:var(--shadow)}}
 /* Product name (top, under Shop Collection) and brand name (under the product) */
-.ptxt{position:absolute;left:0;right:0;text-align:center;z-index:4;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s;color:#2b2e2a}
+.ptxt{position:absolute;left:0;right:0;text-align:center;z-index:4;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s;color:var(--on-stage)}
 .ptxt.in{opacity:1;transform:none}
 .pname{top:2.2rem;font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.3rem);line-height:1.1;padding:0 1rem}
-.pbrand{top:calc(50% + clamp(180px,22vw,320px)*.62);font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:#4a4f47}
+.pbrand{top:calc(50% + clamp(180px,22vw,320px)*.62);font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:var(--on-stage-soft)}
 .pl .kv:first-child{border-top:none;padding-top:0}
 @media(max-width:860px){.pname{top:2rem;font-size:1.5rem}.pbrand{top:calc(36% + 50vw*.62)}}
 /* Both drop boxes share the exact same size (width comes from .pnl above, height set here) */
 .pnl{height:230px;display:flex;flex-direction:column;justify-content:center}
 @media(max-width:860px){.pnl{height:205px}}
+
+/* ===== 17. COLOR POLISH — all colors now come from the tokens in sections 1-2 (nothing hard-coded) ===== */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+html{accent-color:var(--accent)}
+::selection{background:var(--accent);color:var(--on-accent)}
+:focus-visible{outline-color:var(--accent)}
+.btn:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.stage{background:radial-gradient(120% 90% at 50% 38%,color-mix(in srgb,var(--stage) 80%,#fff) 0%,var(--stage) 62%,color-mix(in srgb,var(--stage) 86%,#000) 100%)}
+.field:focus{outline:none;box-shadow:0 0 0 2px var(--accent)}
+/* ===== 18. MOTION & UX — smooth animations (all switched off for people who prefer reduced motion) ===== */
+@keyframes pageIn{from{opacity:0}}
+@keyframes stageIn{from{opacity:0;transform:translateY(18px) scale(.985)}}
+@keyframes float{50%{transform:translateY(-9px)}}
+@keyframes itIn{from{opacity:0;transform:translateX(16px)}}
+@keyframes bump{40%{transform:scale(1.45)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+body{animation:pageIn .6s var(--ease);transition:opacity .25s}
+body.leaving{opacity:0}
+.stage{animation:stageIn 1s var(--ease) both}
+.it2.c img,.it2.c svg{animation:float 7s ease-in-out infinite}
+.pnl{transition:transform .7s var(--ease),opacity .45s}
+/* header: soft shadow + slimmer once scrolled */
+header{transition:box-shadow .3s,background .3s}
+header.scrolled{box-shadow:0 8px 30px -18px rgba(0,0,0,.35)}
+.nav{transition:padding .3s var(--ease)}
+header.scrolled .nav{padding-top:.55rem;padding-bottom:.55rem}
+.links a{position:relative;transition:color .2s}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.links a:hover::after{transform:scaleX(1)}
+/* buttons: smooth hover + press feedback */
+.ib,.chip,.sz,.dot,.q button,.x,.btn,.qa{transition:background .25s,color .25s,transform .25s var(--ease),box-shadow .25s,opacity .25s}
+.ib:active,.chip:active,.sz:active,.btn:active,.qa:active,.q button:active{transform:scale(.95)}
+.dot:hover{transform:scale(1.2)}
+.btn:hover{box-shadow:0 10px 24px -12px var(--accent)}
+.cnt.bump{animation:bump .45s var(--ease)}
+.btn.busy{pointer-events:none;opacity:.85}
+.btn.busy::after{content:"";width:.9em;height:.9em;margin-left:.6em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;display:inline-block;vertical-align:-.12em;animation:spin .7s linear infinite}
+/* scroll reveal (classes added by JS: .rv then .in) */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
+.rv.in{opacity:1;transform:none}
+/* product cards: lift + slow image zoom */
+.media{transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.media img,.media svg{transition:transform .8s var(--ease)}
+.card:hover .media{transform:translateY(-5px);box-shadow:var(--shadow)}
+.card:hover .media img,.card:hover .media svg{transform:scale(1.06)}
+/* overlay, drawer, modal, toast */
+.ov{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:opacity .35s}
+.drawer{transition:transform .5s var(--ease)}
+.modal{transition:opacity .3s,transform .5s var(--ease)}
+.toast{transition:opacity .35s,transform .5s var(--ease)}
+.bar div{transition:width .6s var(--ease)}
+.stag .it{animation:itIn .5s var(--ease) both;animation-delay:calc(var(--i,0)*60ms + 150ms)}
+.field{transition:box-shadow .25s,background .25s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}}
+
+/* ===== 19. FIXES — clickable colour dots, bigger tap targets, real mobile layout ===== */
+body{overflow-x:clip}
+.stage{touch-action:pan-y}
+.dots{pointer-events:none}
+.dots button{pointer-events:auto;position:relative}
+.dots button::after{content:"";position:absolute;inset:-12px -5px}
+.sw{flex-wrap:wrap}
+.sw .dot{position:relative;cursor:pointer}
+.sw .dot::after{content:"";position:absolute;inset:-6px -3px}
+.card .sw .dot.on{outline:2px solid var(--text);outline-offset:2px}
+.only-m{display:none}
+@media(max-width:1100px){.stage{--dx:18vw}}
+@media(max-width:860px){
+.stage{--w:min(46vw,300px);--dx:34vw;--ph:246px;height:calc(var(--w)*1.334 + 8.8rem + var(--ph))}
+.it2{width:var(--w);top:calc(4.2rem + var(--w)*.667)}
+.pname{top:1.5rem}
+.pbrand{top:calc(4.2rem + var(--w)*1.334 + .3rem)}
+.pnl{padding:.8rem .75rem}
+.pnl .sz{min-width:30px;height:28px;font-size:.7rem}
+.mm{aspect-ratio:4/5;min-height:0;max-height:55vh}
+.sec{padding:3rem 1.25rem}
+}
+@media(max-width:520px){
+.nav{padding:.7rem 1rem;gap:.5rem}
+.logo{font-size:1.15rem;letter-spacing:.06em}
+.ib{padding:.45rem .7rem}
+#otherProductsBtn{display:inline-flex;align-items:center;gap:.35rem;padding:.45rem .7rem;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:6px;font-size:.85rem;cursor:pointer}
+.only-m{display:list-item}
+.sec{padding:2.5rem 1rem}
+.tools .field[type=search],#sort{flex:1 1 100%;max-width:none}
+.stage{margin:.6rem .5rem 0;border-radius:28px}
+.qa{font-size:.72rem;padding:.5rem}
+.pm{flex-direction:column;gap:0}
+.mi{padding:1.25rem}
+.mi h3{font-size:1.6rem}
+.drawer{border-radius:0}
+footer .fg{flex-direction:column}
+#about h2{font-size:1.8rem!important}
+}
+/* closed drawer's shadow was bleeding onto the right edge of the screen */
+.drawer{box-shadow:none;visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
+.drawer.open{box-shadow:-20px 0 60px -20px rgba(0,0,0,.3);visibility:visible;transition:transform .5s var(--ease),visibility 0s}
+
+/* ===== 20. SMOOTH COLOUR SWITCH — cross-fade + soft blur, animated dot ring, fading colour label ===== */
+.media>img,.media>svg,.mm>img,.mm>svg{transition:transform .8s var(--ease),opacity .5s ease,filter .5s ease}
+.sw-new{position:absolute;inset:0;opacity:0;filter:blur(8px)}
+.sw-new.show{opacity:1;filter:blur(0)}
+.sw-old{opacity:0!important}
+.mm{position:relative}
+.badge,.qa{z-index:2}
+.dot{transition:background .25s,color .25s,transform .3s var(--ease),box-shadow .25s,opacity .25s,outline-color .3s,outline-offset .3s}
+.card .sw .dot{outline:2px solid transparent;outline-offset:0}
+.card .sw .dot.on{outline-color:var(--text);outline-offset:2px;transform:scale(1.12)}
+.card .sw .dot:active{transform:scale(.85)}
+.sw .cl{margin-left:auto;align-self:center;font-size:.72rem;color:var(--muted);transition:opacity .2s,transform .3s var(--ease)}
+.sw .cl.chg{opacity:0;transform:translateY(4px)}
+@media(max-width:520px){.sw .cl{flex-basis:100%;margin:.15rem 0 0}}
+
+/* ===== 21. COLOUR THEORY — sage (analogous greens) as the 60/30 base, terracotta as the 10% complementary pop ===== */
+:root{--bg:#f5f6f0;--surface:#fdfdf9;--alt:#e9ece0;--text:#20251d;--muted:#596254;--border:#d5dacb;--accent:#4a6b3d;--accent-hover:#3c5a31;--on-accent:#f8faf3;--stage:#cfd6c3;--on-stage:#20251d;--on-stage-soft:#454d3f;--pop:#b5714a;--on-pop:#fffaf5;--ph:274px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131511;--surface:#1c1f19;--alt:#262a22;--text:#ecefe6;--muted:#a1a999;--border:#343930;--accent:#a8c78f;--accent-hover:#bcd6a7;--on-accent:#131511;--stage:#77846f;--on-stage:#0e110b;--on-stage-soft:#1b2016;--pop:#d9a07a;--on-pop:#1a120c}}
+:root[data-theme="dark"]{--bg:#131511;--surface:#1c1f19;--alt:#262a22;--text:#ecefe6;--muted:#a1a999;--border:#343930;--accent:#a8c78f;--accent-hover:#bcd6a7;--on-accent:#131511;--stage:#77846f;--on-stage:#0e110b;--on-stage-soft:#1b2016;--pop:#d9a07a;--on-pop:#1a120c}
+.badge{background:var(--pop);color:var(--on-pop);-webkit-backdrop-filter:none;backdrop-filter:none;font-weight:500}
+.ship .bar div{background:linear-gradient(90deg,var(--accent),var(--pop))}
+.eyebrow{color:color-mix(in srgb,var(--accent) 70%,var(--muted))}
+.card:hover .pm span:first-child{color:var(--accent)}
+.pm span:first-child{transition:color .25s}
+
+/* ===== 22. PRODUCT IMAGES at 70% of the card, centred ===== */
+.media{display:grid;place-items:center}
+.media>img,.media>svg{width:70%;height:70%;object-fit:contain}
+.sw-new{margin:auto}
+
+/* ===== 23. HERO DROP BOX with colour dots ===== */
+.pnl{height:var(--ph)}
+.pnl .sizes{gap:.3rem}
+.pnl .sz{min-width:29px;padding:0}
+.pnl .sw{flex-wrap:wrap;gap:.5rem;margin-top:0}
+.pnl .sw .dot{width:18px;height:18px;outline:2px solid transparent;outline-offset:0}
+.pnl .sw .dot.on{outline-color:var(--text);outline-offset:2px;transform:scale(1.1)}
+.pnl .sw .dot:active{transform:scale(.85)}
+.pnl .kv{padding:.35rem 0}
+.pnl .kv span:first-child{align-self:flex-start}
+.it2>img,.it2>svg{transition:opacity .5s ease}
+
+/* ===== 24. NO VISIBLE SCROLLBARS (scrolling still works) ===== */
+html,*{scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+#clock{font-variant-numeric:tabular-nums;font-size:13px;color:inherit;white-space:nowrap}

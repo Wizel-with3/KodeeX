@@ -2,27 +2,31 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" type="image/png" href="../../logo_white.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f6f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131511" media="(prefers-color-scheme: dark)">
 <title>Atelier Véra — Contemporary Clothing</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="clothingstyle.css">
 </head>
 <body>
-<!-- ===== ANNOUNCEMENT BAR: edit top banner text ===== -->
-<div class="ann">Free express shipping over $200 — Autumn / Winter now live</div>
-<!-- ===== HEADER: logo, menu links, theme toggle (◐), bag button, mobile menu (☰) ===== -->
+<!-- ===== HEADER: logo, menu links, theme toggle, bag button, mobile menu ===== -->
 <header>
 <nav class="nav">
 <a href="#" class="logo">Atelier Véra</a>
 <ul class="links" id="links">
 <li><a href="#collection">Collection</a></li>
 <li><a href="#about">About</a></li>
+<li class="only-m"><a href="../../index.html">Other Products</a></li>
 
 </ul>
 <div class="acts">
-<button class="ib" id="themeBtn" aria-label="Toggle dark mode">◐</button>
+<time id="clock" aria-label="Current time"></time>
+<a class="ib" id="otherProductsBtn" href="../../index.html" aria-label="Other Products" title="Other Products">Other Products</a>
+<button class="ib" id="themeBtn" aria-label="Toggle dark mode">Theme</button>
 <button class="ib" id="bagBtn" aria-label="Open bag"><span class="t">Bag</span><span class="cnt" id="cnt">0</span></button>
-<button class="ib menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+<button class="ib menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">Menu</button>
 </div>
 </nav>
 </header>

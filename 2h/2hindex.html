@@ -18,61 +18,30 @@
       <span>TwoH</span>
     </a>
     <nav class="main-nav" aria-label="Main navigation">
-      <a href="#offers">Marketplace</a>
-      <a href="#help">Help center</a>
+      <a href="#gamesTitle">Marketplace</a>
     </nav>
     <div class="header-actions">
-      <a class="button button-accent header-sell" href="#sell">Sell items <span aria-hidden="true">↗</span></a>
+      <a class="button" href="../index.html" aria-label="Other Products" title="Other Products">Other Products</a>
+      <button class="button button-accent header-price-check" type="button" id="priceCheckButton">Price check</button>
     </div>
   </header>
 
   <main class="marketplace" id="top">
     <section class="hero-card" aria-labelledby="heroTitle">
       <div class="hero-copy">
-        <p class="hero-kicker"><span aria-hidden="true">✦</span> Player-to-player marketplace</p>
+        <p class="hero-kicker">Player-to-player marketplace</p>
         <h1 id="heroTitle">Better loot.<br><em>Less grind.</em></h1>
         <p class="hero-description">Buy and sell skins, mounts, and in-game currency from fellow players.</p>
-        <!-- <form class="hero-search" id="searchForm" role="search">
-          <label class="visually-hidden" for="heroSearch">Search for a game or item</label>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
-          <input id="heroSearch" type="search" placeholder="Search for a game or item">
-          <button class="button button-accent" type="submit">Search <span aria-hidden="true">↗</span></button>
-        </form> -->
-        <!-- <div class="popular-searches" aria-label="Popular searches">
-          <span>Popular</span>
-          <button type="button" data-search-term="Counter-Strike 2"></button>
-          <button type="button" data-search-term="World of Warcraft"></button>
-          <button type="button" data-search-term="Divine Orb"></button>
-        </div> -->
+        
       </div>
       <div class="hero-art">
         <img src="./img/HinTwo-hero.png" alt="HinTwo — Your Choice Our Service">
       </div>
     </section>
 
-    <!-- <section class="benefit-strip" aria-label="Marketplace benefits">
-      <article class="benefit">
-        <span class="benefit-icon" aria-hidden="true">✓</span>
-        <span><strong>Buyer protection</strong><small>Payment held until delivery</small></span>
-      </article>
-      <article class="benefit">
-        <span class="benefit-icon" aria-hidden="true">☆</span>
-        <span><strong>Seller ratings</strong><small>Compare feedback before buying</small></span>
-      </article>
-      <article class="benefit">
-        <span class="benefit-icon" aria-hidden="true">↯</span>
-        <span><strong>Delivery estimates</strong><small>See timing on each offer</small></span>
-      </article>
-      <article class="benefit">
-        <span class="benefit-icon" aria-hidden="true">?</span>
-        <span><strong>Help center</strong><small>Get help with your order</small></span>
-      </article>
-    </section> -->
-
     <section class="games-section" id="games" aria-labelledby="gamesTitle">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">Find your game</p>
           <h2 id="gamesTitle">Games Lists</h2>
           <p class="section-description">Shop by title to find items for the games you play.</p>
         </div>
@@ -81,34 +50,9 @@
       <div class="game-grid">
         <a class="game-card game-albion" href="#albion-items">
           <span class="game-logo" aria-hidden="true"><img src="./img/albion-logo.webp" alt="" loading="lazy"></span>
-          <span class="game-card-copy"><strong>Albion Online</strong><small>Silver · Gold · Premium</small></span>
-          <span class="game-arrow" aria-hidden="true">↗</span>
+          <span class="game-card-copy"><strong>Albion Online</strong><small>Silver · Premium</small></span>
+          <span class="game-arrow" aria-hidden="true"></span>
         </a>
-        <!-- <button class="game-card game-wow" type="button" data-search-term="">
-          <span class="game-logo" aria-hidden="true"></span>
-          <span class="game-card-copy"><strong></strong><small> &amp; </small></span>
-          <span class="game-arrow" aria-hidden="true">↗</span>
-        </button>
-        <button class="game-card game-diablo" type="button" data-search-term="">
-          <span class="game-logo" aria-hidden="true"></span>
-          <span class="game-card-copy"><strong></strong><small> &amp; </small></span>
-          <span class="game-arrow" aria-hidden="true">↗</span>
-        </button>
-        <button class="game-card game-roblox" type="button" data-search-term="">
-          <span class="game-logo" aria-hidden="true"></span>
-          <span class="game-card-copy"><strong></strong><small> &amp; </small></span>
-          <span class="game-arrow" aria-hidden="true">↗</span>
-        </button>
-        <button class="game-card game-poe" type="button" data-search-term="">
-          <span class="game-logo" aria-hidden="true"></span>
-          <span class="game-card-copy"><strong></strong><small> &amp; </small></span>
-          <span class="game-arrow" aria-hidden="true">↗</span>
-        </button>
-        <button class="game-card game-rocket" type="button" data-search-term="">
-          <span class="game-logo" aria-hidden="true"></span>
-          <span class="game-card-copy"><strong></strong><small>Car items</small></span>
-          <span class="game-arrow" aria-hidden="true">↗</span>
-        </button> -->
       </div>
     </section>
 
@@ -116,11 +60,11 @@
       <div class="section-heading">
         <div>
           <h2 id="albionItemsTitle">Available game items</h2>
-          <p class="section-description">Choose from Silver, Gold, and Premium products.</p>
+          <p class="section-description">Choose from Silver and Premium products.</p>
         </div>
       </div>
       <div class="albion-item-grid">
-        <article class="albion-item-card albion-item-silver">
+        <article class="albion-item-card albion-item-silver" data-buy-price="700" data-sell-price="650">
           <div class="albion-item-art">
             <img src="./img/albion-silver-coin.webp" alt="" loading="lazy">
           </div>
@@ -129,26 +73,14 @@
             <h3>Silver</h3>
             <p>Silver coins for your Albion Online needs.</p>
             <label class="visually-hidden" for="silverAmount">Silver amount</label>
-            <input class="albion-item-amount" id="silverAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="Enter amount">
+            <input class="albion-item-amount" id="silverAmount" type="text" inputmode="decimal" placeholder="Enter amount">
             <div class="albion-item-prices" aria-label="Silver pricing">
-              <div><span>Buy Price</span><strong>On request</strong></div>
-              <div><span>Sell Price</span><strong>On request</strong></div>
+              <div><button class="albion-price-tag" type="button">Buy Price</button><strong>700 mmk </strong></div>
+              <div><button class="albion-price-tag" type="button">Sell Price</button><strong>650 mmk </strong></div>
             </div>
-          </div>
-        </article>
-        <article class="albion-item-card albion-item-gold">
-          <div class="albion-item-art">
-            <img src="./img/ablion-gold-coin.webp" alt="" loading="lazy">
-          </div>
-          <div class="albion-item-content">
-            <span class="albion-item-type">In-game currency</span>
-            <h3>Gold</h3>
-            <p>Gold currency for Albion Online.</p>
-            <label class="visually-hidden" for="goldAmount">Gold amount</label>
-            <input class="albion-item-amount" id="goldAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="Enter amount">
-            <div class="albion-item-prices" aria-label="Gold pricing">
-              <div><span>Buy Price</span><strong>On request</strong></div>
-              <div><span>Sell Price</span><strong>On request</strong></div>
+            <div class="albion-order-actions">
+              <button class="button button-accent albion-order-button" type="button" data-item="Silver" data-action="buy">Buy Silver</button>
+              <button class="button button-outline albion-order-button" type="button" data-item="Silver" data-action="sell">Sell Silver</button>
             </div>
           </div>
         </article>
@@ -160,91 +92,17 @@
             <span class="albion-item-type">Membership</span>
             <h3>Premium</h3>
             <p>Premium status for Albion Online.</p>
-            <label class="visually-hidden" for="premiumAmount">Premium amount</label>
-            <input class="albion-item-amount" id="premiumAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="Enter amount">
             <div class="albion-item-prices" aria-label="Premium pricing">
-              <div><span>Buy Price</span><strong>On request</strong></div>
-              <div><span>Sell Price</span><strong>On request</strong></div>
+              <div><button class="albion-price-tag" type="button">1 Week</button></div>
+              <div><button class="albion-price-tag" type="button">1 Month</button></div>
+            </div>
+            <div class="albion-order-actions">
+              <button class="button button-accent albion-order-button" type="button" data-item="Premium" data-action="buy">Buy Premium</button>
             </div>
           </div>
         </article>
       </div>
     </section>
-
-    <!-- <section class="offers" id="offers" aria-labelledby="offersTitle">
-      <div class="section-heading offers-heading">
-        <div>
-          <p class="eyebrow">The marketplace</p>
-          <h2 id="offersTitle">Trending offers</h2>
-          <p class="section-description">Compare prices, seller ratings, and estimated delivery.</p>
-          <p class="currency-note">Prices converted at 1 USD = 2,093.7 MMK (Dec 3, 2026) and rounded to the nearest 100 MMK.</p>
-        </div>
-      </div>
-      <div class="toolbar">
-        <div class="filters" role="group" aria-label="Filter offers by category">
-          <button class="filter-chip is-active" type="button" data-category="all" aria-pressed="true">All offers</button>
-          <button class="filter-chip" type="button" data-category="skins" aria-pressed="false">Skins</button>
-          <button class="filter-chip" type="button" data-category="game-currency" aria-pressed="false">Game currency</button>
-          <button class="filter-chip" type="button" data-category="mounts" aria-pressed="false">Mounts</button>
-          <button class="filter-chip" type="button" data-category="crafting-items" aria-pressed="false">Crafting items</button>
-        </div>
-        <label class="sort-control">
-          <span>Sort:</span>
-          <select id="sortOffers" aria-label="Sort offers">
-            <option value="popular">Most popular</option>
-            <option value="price-low">Price: low to high</option>
-            <option value="price-high">Price: high to low</option>
-            <option value="rating">Top rated</option>
-          </select>
-        </label>
-      </div>
-      <div class="offer-grid" id="offerGrid" aria-live="polite"></div>
-      <p class="empty-state" id="emptyState" hidden>No matching offers yet. Try another game or category.</p>
-    </section> -->
-
-    <!-- <section class="buying-section" id="how-it-works" aria-labelledby="buyingTitle">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Quick start</p>
-          <h2 id="buyingTitle">How buying works</h2>
-        </div>
-      </div>
-      <div class="steps-grid">
-        <article class="step-card">
-          <span class="step-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
-          </span>
-          <small>Step 01</small>
-          <h3>Find your item</h3>
-          <p>Choose a game and compare offers by price, seller rating, and delivery estimate.</p>
-        </article>
-        <article class="step-card">
-          <span class="step-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"></path><path d="m8.5 12 2.2 2.2 4.8-5"></path></svg>
-          </span>
-          <small>Step 02</small>
-          <h3>Pay securely</h3>
-          <p>Your payment is held while the seller prepares your order.</p>
-        </article>
-        <article class="step-card">
-          <span class="step-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M4 8h16v12H4zM3 4h18v4H3z"></path><path d="m9 14 2 2 4-4"></path></svg>
-          </span>
-          <small>Step 03</small>
-          <h3>Confirm delivery</h3>
-          <p>Check that your item arrived, then mark the order as received.</p>
-        </article>
-      </div>
-    </section> -->
-
-    <!-- <section class="seller-banner" id="sell" aria-labelledby="sellerTitle">
-      <span class="seller-icon" aria-hidden="true">◇</span>
-      <div>
-        <h2 id="sellerTitle">Have loot to sell?</h2>
-        <p>List items you no longer use and sell them to other players.</p>
-      </div>
-      <button class="button button-accent" id="sellerButton" type="button">Become a seller <span aria-hidden="true">↗</span></button>
-    </section> -->
   </main>
 
   <footer class="site-footer" id="help">
@@ -260,7 +118,6 @@
       </div>
       <div class="footer-column">
         <strong>Support</strong>
-        <a href="#how-it-works">How it works</a>
         <a href="#help">Help center</a>
       </div>
       <div class="footer-column">

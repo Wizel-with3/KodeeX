@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="../../logo_white.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KODEX Perfume</title>
+  <meta name="color-scheme" content="dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Noto+Serif+Myanmar:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="perfumestyle.css">
+  <meta name="description" content="ST Perfume - Explore a considered collection of iconic scents. Find the one that feels unmistakably yours.">
+  <meta name="keywords" content="ST Perfume, fragrance, perfume, scent, collection, iconic scents">
+</head>
+
+<body>
+  <div class="page">
+      <header class="topbar">
+      <div class="brand">KODEX <em>Perfume</em></div>
+      <time id="clock" aria-label="Current time"></time>
+      <nav class="site-nav" id="primaryNavigation" aria-label="Primary navigation">
+        <a class="collection-link" id="collectionNavLink" href="#collection">Collection</a>
+        <button class="pill back-button" type="button" id="backButton" aria-label="Other Products" title="Other Products"><i
+            class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>Other Products</span></button>
+        <button class="pill language-button" type="button" id="languageButton" aria-label="Change language"
+          title="English / Myanmar">EN</button>
+      </nav>
+    </header>
+
+    <main class="main">
+      <section class="shop-hero" aria-labelledby="heroTitle">
+        
+
+        <div class="hero-showcase">
+          <!-- LEFT column: size + price tags, then the previous perfumes slide -->
+          <div class="side side-left">
+            <div class="dropbox box-left" id="sizePriceBox">
+              <div class="size-row">
+                <span class="size-label tag" id="sizeText">Size</span>
+                <div class="size-buttons" id="sizeButtons" role="group" aria-label="Choose size">
+                  <button type="button" class="size-option" data-size="5 ml" aria-pressed="false">5 ml</button>
+                  <button type="button" class="size-option" data-size="10 ml" aria-pressed="false">10 ml</button>
+                  <button type="button" class="size-option" data-size="15 ml" aria-pressed="false">15 ml</button>
+                </div>
+              </div>
+              <div class="price-row">
+                <span class="price-label tag" id="priceLabel">Price</span>
+                <strong class="price-value" id="priceValue">Price confirmed by the team</strong>
+              </div>
+            </div>
+            <div class="hslide hslide-left" id="slideLeft" role="group" aria-label="Previous perfumes"></div>
+          </div>
+
+          <div class="center-col">
+            <div class="controls">
+              <div class="dropdown-wrap">
+<button class="pill" type="button" id="categoryButton" aria-expanded="false"
+  aria-controls="productDropdown" aria-label="Choose perfume" title="Choose perfume"><i class="fas fa-tag"></i><span class="control-text"
+    id="categoryText">KODEX Perfume</span></button>
+                <span class="click-hint">Click the products to read product's information</span>
+                <div class="product-dropdown" id="productDropdown" aria-label="Perfume items" aria-hidden="true" inert>
+                </div>
+              </div>
+            </div>
+
+            <section class="stage" id="productShowcase" aria-label="Perfume showcase">
+              <div class="product-wrap">
+                <div class="product-label" id="productLabel" aria-live="polite">VERSACE EROS EDP</div>
+                <img class="product" id="productImage" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                  alt="Versace Eros EDP perfume bottle" role="button" tabindex="0" aria-label="View perfume details">
+              </div>
+            </section>
+          </div>
+
+          <!-- RIGHT column: order info tag + buttons, then the next perfumes slide -->
+          <div class="side side-right">
+            <div class="dropbox box-right" id="orderBox">
+              <div class="order-info">
+                <span class="tag" id="orderInfoTag">Order info</span>
+                <p class="order-summary"><strong id="orderName"></strong><span id="orderSize"></span></p>
+              </div>
+<button class="purchase-button order-button icon-action" type="button" id="orderButton" aria-label="Order"
+  title="Order"><i class="fas fa-shopping-bag"></i><span class="action-text">Order</span></button>
+  <button class="purchase-button add-to-cart icon-action" type="button" id="addToCart"
+    aria-label="Add to Cart" title="Add to Cart"><span class="action-text">Add to Cart</span></button>
+    <button class="purchase-button add-to-cart cart-text-button" type="button" id="yourCartButton" disabled
+      aria-label="Your Cart" title="Your Cart"><i class="fas fa-shopping-cart"></i><span>Your Cart</span><span class="cart-count" id="cartCount" aria-label="0 items in cart">0</span>
+    </button>
+              <p class="cart-status" id="cartStatus" aria-live="polite" role="status"></p>
+            </div>
+            <div class="hslide hslide-right" id="slideRight" role="group" aria-label="Next perfumes"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="collection-section" id="collection" aria-labelledby="collectionTitle">
+        <div class="collection-heading">
+          <p class="hero-eyebrow" id="collectionEyebrow">THE COLLECTION</p>
+          <h2 id="collectionTitle"><span id="collectionTitleLine1">Find your next</span> <em
+              id="collectionTitleLine2">favorite scent.</em></h2>
+          <p id="collectionDescription">Choose a fragrance and bottle size to preview your order. This demo does not
+            send requests.</p>
+        </div>
+             <!-- IMAGE 4: Collection card images (arch frames). Generated by JS (.perfume-card-image img) from the same ./img/ files. Add a new scent by adding its image to ./img/ and an entry to the products array in perfumeapp.js. -->
+        <div class="perfume-grid" id="perfumeCatalog" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-info footer-info-left">
+        <button class="footer-icon" type="button" id="contactButton" aria-expanded="false" aria-controls="contactPanel"
+          aria-label="Contact" title="Contact">
+          <i class="fa-solid fa-phone" aria-hidden="true"></i>
+        </button>
+        <div class="footer-panel" id="contactPanel" aria-hidden="true" aria-label="Contact options">
+          <a class="footer-menu-item" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer"><i
+              class="fa-brands fa-tiktok" aria-hidden="true"></i><span class="footer-menu-label">TikTok</span><span
+              class="footer-menu-value">@tiktok.com</span></a>
+          <a class="footer-menu-item" href="https://t.me/" target="_blank" rel="noopener noreferrer"><i
+              class="fa-brands fa-telegram" aria-hidden="true"></i><span class="footer-menu-label">Telegram</span><span
+              class="footer-menu-value">@telegram.com</span></a>
+          <a class="footer-menu-item" href="tel:0975432"><i class="fa-solid fa-phone" aria-hidden="true"></i><span
+              class="footer-menu-label" id="callNowLabel">Call Now</span><span
+              class="footer-menu-value">0975432</span></a>
+        </div>
+      </div>
+      <div class="footer-info footer-info-right">
+        <button class="footer-icon" type="button" id="teamButton" aria-expanded="false" aria-controls="teamPanel"
+          aria-label="Developer and Admin Team" title="Developer and Admin Team">
+          <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+        </button>
+        <div class="footer-panel" id="teamPanel" aria-hidden="true" aria-label="Developer and admin team">
+          <button class="footer-menu-item" type="button"><i class="fa-solid fa-code" aria-hidden="true"></i><span
+              class="footer-menu-label" id="developerLabel">Developer</span><span
+              class="footer-menu-value">KodeX</span></button>
+          <button class="footer-menu-item" type="button"><i class="fa-solid fa-users" aria-hidden="true"></i><span
+              class="footer-menu-label" id="adminTeamLabel">Admin Team</span><span
+              class="footer-menu-value">ST Perfume</span></button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <dialog class="cart-dialog" id="cartDialog" aria-labelledby="cartTitle">
+    <div class="cart-dialog-header">
+      <h2 id="cartTitle">Your Cart</h2>
+      <button type="button" class="dialog-close" id="closeCartIcon" aria-label="Close cart"><i class="fa-solid fa-xmark"
+          aria-hidden="true"></i></button>
+    </div>
+    <ul class="cart-items" id="cartItems"></ul>
+    <div class="dialog-actions">
+      <button class="purchase-button add-to-cart" type="button" id="closeCart" aria-label="Continue shopping"><i
+          class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>Continue shopping</span></button>
+      <button class="purchase-button order-button" type="button" id="dialogOrderButton"><span>Order</span></button>
+    </div>
+  </dialog>
+
+  <dialog class="product-dialog" id="productDialog" aria-labelledby="productDialogTitle">
+    <button type="button" class="dialog-close product-dialog-close" id="closeProductDialog"
+      aria-label="Close perfume details" title="Close">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <div class="product-dialog-content">
+      <!-- IMAGE 2: Details popup bottle. src and alt are filled in by JS when the popup opens. -->
+      <img id="productDialogImage" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+      <div class="product-dialog-copy">
+        <span class="product-dialog-kicker" id="productDialogKicker">Perfume Details</span>
+        <h2 id="productDialogTitle">VERSACE EROS EDP</h2>
+        <p id="productDialogDescription"></p>
+        <div class="product-dialog-suitability">
+          <span><i class="fa-solid fa-user-check" aria-hidden="true"></i></span>
+          <p id="productDialogSuitableFor"></p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="perfumeapp.js"></script>
+</body>
+</html>

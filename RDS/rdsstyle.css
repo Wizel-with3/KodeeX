@@ -52,6 +52,8 @@ button { color: inherit; }
 .icon-button, .cart-button { border: 0; background: none; cursor: pointer; }
 .icon-button { width: 36px; height: 36px; display: grid; place-items: center; }
 .icon-button svg, .cart-button svg, .search-field svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.back-button { width: auto; padding: 8px 12px; display: inline-flex; align-items: center; gap: 8px; border-radius: 20px; border: 1px solid currentColor; background: none; color: currentColor; font-size: 11px; cursor: pointer; }
+.back-button svg { width: 14px; height: 14px; }
 .theme-toggle {
   position: relative;
   border-radius: 50%;
@@ -69,8 +71,10 @@ button { color: inherit; }
 .theme-icon-moon { transform: rotate(90deg) scale(.55); }
 :root[data-theme="dark"] .theme-icon-sun { opacity: 1; transform: rotate(0) scale(1); }
 :root[data-theme="light"] .theme-icon-moon { opacity: 1; transform: rotate(0) scale(1); }
-.cart-button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 0 8px 5px; font-size: 11px; }
+.cart-button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 10px; font-size: 11px; border-radius: 6px; border: 1px solid var(--border, currentColor); background: var(--surface, #fff); color: var(--text, currentColor); }
+.cart-button:hover { background: var(--surface-hover, #f4f5ef); }
 .cart-count { display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: var(--green); color: white; font-size: 9px; }
+.cart-label { white-space: nowrap; }
 .menu-toggle { display: none; }
 
 .hero { min-height: 565px; display: grid; grid-template-columns: 1fr 1.02fr; align-items: center; gap: 70px; padding-block: 66px 54px; }
@@ -358,6 +362,8 @@ h1, h2, h3, p { margin-top: 0; }
   .header-actions { gap: 5px; }
   .icon-button { width: 32px; height: 32px; }
   .cart-button { gap: 5px; font-size: 10px; }
+  .back-button { padding: 6px 10px; font-size: 10px; gap: 6px; }
+  .back-button svg { width: 12px; height: 12px; }
   .menu-toggle { display: flex; flex-direction: column; justify-content: center; gap: 5px; margin-left: 1px; }
   .menu-toggle span { width: 16px; height: 1px; background: var(--ink); }
   .hero { display: flex; flex-direction: column; align-items: stretch; gap: 27px; padding-block: 49px 30px; }
@@ -782,3 +788,4 @@ body { background: var(--paper); color: var(--ink); }
 ::view-transition-new(root) {
   animation: theme-circle-reveal .72s cubic-bezier(.2,.8,.2,1) both;
 }
+#clock{font-variant-numeric:tabular-nums;font-size:13px;color:inherit;white-space:nowrap}

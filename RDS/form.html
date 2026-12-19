@@ -2,14 +2,15 @@
 <html lang="my" data-theme="dark">
 <head>
   <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="../logo_white.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Reborn order preview</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../library/bootstrap/css/bootstrap.min.css">
-  <link rel="stylesheet" href="../../assets/fontawesome/css/all.min.css">
-  <link rel="stylesheet" href="../../assets/scrollbar.css">
+  <link rel="stylesheet" href="../library/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="../assets/scrollbar.css">
   <style>
     :root {
       color-scheme: dark;
@@ -350,6 +351,7 @@
     <div class="form-toolbar">
       <button class="close-form-button" id="closeForm" type="button" aria-label="Close form" title="Close form">
         <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        <span>Cancel Order</span>
       </button>
     </div>
     <fieldset class="form-section">
@@ -408,8 +410,8 @@
 
   <p id="status"></p>
 
-  <script src="../../library/jquery/jquery.min.js"></script>
-  <script src="../../library/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../library/jquery/jquery.min.js"></script>
+  <script src="../library/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script>
     const formTranslations = {
       en: {
@@ -435,7 +437,7 @@
         quantity: "Qty:",
         sending: "Sending to admin...",
         photoCaption: "KPay payment receipt",
-        success: "✅ The admin team will contact you after reviewing your order.",
+        success: "The admin team will contact you after reviewing your order.",
         failed: "Failed: ",
         unknownError: "Unknown error",
         error: "Error: ",
@@ -474,7 +476,7 @@
         quantity: "အရေအတွက်:",
         sending: "အက်ဒမင်ထံ ပို့နေသည်...",
         photoCaption: "KPay ငွေလွှဲပြေစာ",
-        success: "✅ အက်ဒမင်မှ အော်ဒါကို စစ်ဆေးပြီးနောက် ဆက်သွယ်ပေးပါမည်။",
+        success: "အက်ဒမင်မှ အော်ဒါကို စစ်ဆေးပြီးနောက် ဆက်သွယ်ပေးပါမည်။",
         failed: "မအောင်မြင်ပါ: ",
         unknownError: "မသိရှိသော အမှား",
         error: "အမှား: ",
@@ -539,7 +541,7 @@
     const paymentAmount = document.getElementById("paymentAmount");
     const noteInput = document.getElementById("note");
     function closeForm() {
-      window.location.assign("../rdsindex.html");
+      window.location.assign("../index.html");
     }
 
     closeFormButton.addEventListener("click", closeForm);
@@ -780,6 +782,12 @@
       event.preventDefault();
       statusEl.textContent = formText("ordersNotSent");
     });
+  </script>
+
+  <time id="clock" aria-label="Current time"></time>
+  <style>#clock{font-variant-numeric:tabular-nums;font-size:13px;color:inherit;white-space:nowrap}</style>
+  <script>
+    (function(){var c=document.getElementById('clock');if(c){var u=function(){c.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});};u();setInterval(u,1000);}})();
   </script>
 
 </body>
