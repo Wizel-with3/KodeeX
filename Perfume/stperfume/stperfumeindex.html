@@ -21,18 +21,18 @@
   <div class="page">
       <header class="topbar">
       <div class="brand"><div><a href="#mainContent">ST</a></div><em>Perfume</em></div>
-      <time id="clock" aria-label="Current time"></time>
-<nav class="site-nav" id="primaryNavigation" aria-label="Primary navigation">
+      <nav class="site-nav" id="primaryNavigation" aria-label="Primary navigation">
         <a class="collection-link" id="collectionNavLink" href="#collection">Collection</a>
         <!-- <a class="pill" href="../../index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>Other Products</span></a> -->
         <button class="pill" type="button" id="yourCartButton" aria-label="Your Cart" title="Your Cart"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><span class="cart-count" id="cartCount" aria-label="0 items in cart"></span></button>
         <button class="pill" type="button" id="themeButton" aria-label="Switch to light theme" title="Toggle theme"><i class="fa-solid fa-sun" aria-hidden="true"></i></button>
         <button class="pill language-button" type="button" id="languageButton" aria-label="Change language"
           title="English / Myanmar">EN</button>
-</nav>
+      </nav>
     </header>
 
     <main class="main" id="mainContent">
+      <h1 class="visually-hidden">ST Perfume</h1>
       <section class="shop-hero" aria-labelledby="heroTitle">
         
 
@@ -85,9 +85,9 @@
                 <p class="order-summary"><strong id="orderName"></strong><span id="orderSize"></span></p>
               </div>
 <button class="purchase-button order-button icon-action" type="button" id="orderButton" aria-label="Order"
-  title="Order"><i class="fas fa-shopping-bag"></i><span class="action-text">Order</span></button>
+  title="Order"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><span class="action-text">Order</span></button>
     <button class="purchase-button add-to-cart icon-action" type="button" id="addToCart"
-    aria-label="Add to Cart" title="Add to Cart"><span class="action-text">Add to Cart</span></button>
+    aria-label="Add to Cart" title="Add to Cart"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i><span class="action-text">Add to Cart</span></button>
                <p class="cart-status" id="cartStatus" aria-live="polite" role="status"></p>
             </div>
             <div class="hslide hslide-right" id="slideRight" role="group" aria-label="Next perfumes"></div>
@@ -108,33 +108,51 @@
     </main>
 
     <footer class="footer">
-      <div class="footer-info footer-info-left">
-        <button class="footer-icon" type="button" id="contactButton" aria-expanded="false" aria-controls="contactPanel"
-          aria-label="Contact" title="Contact">
-          <i class="fa-solid fa-phone" aria-hidden="true"></i>
-        </button>
-        <div class="footer-panel" id="contactPanel" aria-hidden="true" aria-label="Contact options">
-          <a class="footer-menu-item" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer"><i
-              class="fa-brands fa-tiktok" aria-hidden="true"></i><span class="footer-menu-label">TikTok</span><span
-              class="footer-menu-value">@tiktok.com</span></a>
-          <a class="footer-menu-item" href="tel:0975432"><i class="fa-solid fa-phone" aria-hidden="true"></i><span
-              class="footer-menu-label" id="callNowLabel">Call Now</span><span
-              class="footer-menu-value">0975432</span></a>
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <p class="footer-mark">ST <em>Perfume</em></p>
+          <p class="footer-tagline">Original scents, carefully selected.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading" id="contactLabel">Contact</h3>
+          <ul class="footer-links">
+            <li>
+              <a class="footer-link" href="https://www.tiktok.com/@stperfume.mm" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+                <span>TikTok</span>
+                <span class="footer-muted">@stperfume.mm</span>
+              </a>
+            </li>
+            <li>
+              <a class="footer-link" href="tel:+959421113607">
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                <span id="callNowLabel">Call Now</span>
+                <span class="footer-muted">+959 421 113 607</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading" id="teamLabel">Team</h3>
+          <ul class="footer-links">
+            <li class="footer-link footer-link-static">
+              <i class="fa-solid fa-code" aria-hidden="true"></i>
+              <span id="developerLabel">Developer</span>
+              <span class="footer-muted">KodeX</span>
+            </li>
+            <li class="footer-link footer-link-static">
+              <i class="fa-solid fa-users" aria-hidden="true"></i>
+              <span id="adminTeamLabel">Admin Team</span>
+              <span class="footer-muted">ST Perfume</span>
+            </li>
+          </ul>
         </div>
       </div>
-      <div class="footer-info footer-info-right">
-        <button class="footer-icon" type="button" id="teamButton" aria-expanded="false" aria-controls="teamPanel"
-          aria-label="Developer and Admin Team" title="Developer and Admin Team">
-          <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
-        </button>
-        <div class="footer-panel" id="teamPanel" aria-hidden="true" aria-label="Developer and admin team">
-          <button class="footer-menu-item" type="button"><i class="fa-solid fa-code" aria-hidden="true"></i><span
-              class="footer-menu-label" id="developerLabel">Developer</span><span
-              class="footer-menu-value">KodeX</span></button>
-          <button class="footer-menu-item" type="button"><i class="fa-solid fa-users" aria-hidden="true"></i><span
-              class="footer-menu-label" id="adminTeamLabel">Admin Team</span><span
-              class="footer-menu-value">ST Perfume</span></button>
-        </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="footerYear"></span> ST Perfume. All rights reserved.</p>
       </div>
     </footer>
   </div>
