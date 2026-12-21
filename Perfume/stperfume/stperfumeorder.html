@@ -157,8 +157,24 @@
       line-height: 1.5
     }
 
-    .header-card .cancel-btn {
-      margin-left: auto;
+    .header-card .header-actions { display: inline-flex; align-items: center; gap: 10px; margin-left: auto; }
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 42px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      font: 700 12px/1 var(--sans);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn:hover { background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.5); }
+    .cancel-btn {
       width: auto;
       height: 36px;
       min-width: 80px;
@@ -690,7 +706,10 @@
           <div class="brand-row">
             <div class="brand-mark">ST</div>
             <div class="brand-text" id="orderNowTitle">Order Now</div>
-            <button type="button" class="cancel-btn" id="cancelBtn" aria-label="Cancel Order" title="Cancel Order"><i class="fas fa-xmark"></i><span id="cancelText">Cancel</span></button>
+            <div class="header-actions">
+              <button type="button" class="lang-btn" id="langBtn" aria-label="Change language" title="English / Myanmar">EN</button>
+              <button type="button" class="cancel-btn" id="cancelBtn" aria-label="Cancel Order" title="Cancel Order"><i class="fas fa-xmark"></i><span id="cancelText">Cancel</span></button>
+            </div>
           </div>
           <!-- <p class="header-text">Fill in your details to place the order. We will contact you shortly.</p> -->
         </div>
@@ -899,7 +918,7 @@
 
     function applyOrderLanguage(lang) {
       currentOrderLanguage = lang === "my" ? "my" : "en";
-      document.documentElement.lang = currentOrderLanguage;
+      document.documentElement.lang = currentOrderLanguage === "my" ? "my" : "en";
       const t = orderTranslations[currentOrderLanguage];
       $("orderNowTitle").textContent = t.orderNow;
       $("cancelText").textContent = t.cancel;
@@ -923,9 +942,21 @@
       $("kpayPhoneLabel").textContent = t.kpayPhone;
       $("slipLabel").textContent = t.slip;
       $("orderBtn").textContent = t.orderButton;
+      const langBtn = $("langBtn");
+      if (langBtn) {
+        langBtn.textContent = currentOrderLanguage === "en" ? "EN" : "MM";
+        langBtn.title = currentOrderLanguage === "en" ? "Switch to Myanmar" : "Switch to English";
+      }
+      try { localStorage.setItem("site-language", currentOrderLanguage); } catch (e) {}
     }
 
     applyOrderLanguage(currentOrderLanguage);
+    const langBtn = $("langBtn");
+    if (langBtn) {
+      langBtn.addEventListener("click", () => {
+        applyOrderLanguage(currentOrderLanguage === "en" ? "my" : "en");
+      });
+    }
     window.addEventListener("storage", (event) => {
       if (event.key === "site-language") applyOrderLanguage(event.newValue === "my" ? "my" : "en");
     });
