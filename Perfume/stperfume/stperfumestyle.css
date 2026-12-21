@@ -196,6 +196,7 @@ button {
     font-size: 12px
 }
 
+
 #categoryButton {
     min-height: 44px;
     padding: 0 22px;
@@ -1015,69 +1016,92 @@ dialog::backdrop {
 }
 
 .product-dialog {
-    width: min(680px, calc(100vw - 32px));
-    padding: 28px;
-    overflow: visible
+    width: min(936px, calc(100vw - 32px));
+    min-height: 300px;
+    padding: 48px 52px 48px 48px;
+    overflow: visible;
+    border: 1px solid rgba(180, 193, 218, .24);
+    border-radius: 28px;
+    background:
+        linear-gradient(135deg, rgba(13, 28, 62, .86), rgba(7, 16, 38, .96));
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .58)
 }
 
 .product-dialog-close {
     position: absolute;
-    top: 14px;
-    right: 14px;
-    z-index: 2
+    top: 22px;
+    right: 22px;
+    z-index: 2;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(180, 193, 218, .28);
+    background: rgba(8, 17, 42, .72);
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .22)
 }
 
 .product-dialog-content {
     display: grid;
-    grid-template-columns: 200px minmax(0, 1fr);
+    grid-template-columns: 260px minmax(0, 1fr);
     align-items: center;
-    gap: 28px
+    gap: 56px
 }
 
 .product-dialog-content img {
     width: 100%;
     height: 260px;
-    padding: 22px;
+    padding: 20px 34px;
     object-fit: contain;
-    border: 1px solid var(--line);
-    border-radius: 999px 999px 14px 14px;
-    background: linear-gradient(180deg, var(--glass2), var(--glass));
-    filter: drop-shadow(0 16px 14px rgba(0, 0, 0, .4))
+    border: 1px solid rgba(180, 193, 218, .24);
+    border-radius: 140px 140px 14px 14px;
+    background: linear-gradient(180deg, rgba(54, 66, 96, .28), rgba(12, 22, 48, .32));
+    filter: drop-shadow(0 18px 18px rgba(0, 0, 0, .48))
 }
 
 .product-dialog-kicker {
     display: block;
-    margin-bottom: 6px;
-    color: var(--iris);
-    font-size: 13px
+    margin-bottom: 8px;
+    color: #dca86a;
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase
 }
 
 .product-dialog h2 {
-    margin-bottom: 12px;
+    margin-bottom: 18px;
     padding-right: 36px;
-    font-size: clamp(22px, 3vw, 30px)
+    color: #fffaf0;
+    font-size: clamp(30px, 3.2vw, 38px);
+    line-height: 1.05;
+    letter-spacing: -.02em;
+    text-transform: uppercase
 }
 
 .product-dialog-copy p {
     margin: 0;
-    color: var(--mist)
+    color: rgba(224, 230, 241, .78);
+    font-size: 15px;
+    line-height: 1.75
 }
 
 .product-dialog-suitability {
     display: flex;
+    align-items: flex-start;
     gap: 12px;
-    margin-top: 18px;
-    padding-top: 16px;
-    border-top: 1px solid var(--line)
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(180, 193, 218, .16)
 }
 
 .product-dialog-suitability>span {
-    color: var(--iris)
+    color: #dca86a;
+    line-height: 1.75
 }
 
 .product-dialog-suitability p {
-    color: var(--bone);
-    font-size: 14px
+    color: #f7f3ea;
+    font-size: 14px;
+    line-height: 1.7
 }
 
 @media(max-width:560px) {
@@ -1877,12 +1901,10 @@ dialog[open]::backdrop { animation: backdropIn .3s var(--ease-in-out) both; }
     line-height: 1;
   }
   .back-button { gap: 6px; padding: 0 12px; }
-  .language-button { padding: 0; width: 36px; }
 }
 @media (max-width: 400px) {
   .brand em { display: none; }
   .site-nav .pill { padding: 0 10px; font-size: 12.5px; }
-  .language-button { width: 34px; }
 }
 
 /* ---------- desktop alignment: mirror the two side columns ----------

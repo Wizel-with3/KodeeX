@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="my" data-theme="dark">
+<html lang="en" data-theme="dark">
 
 <head>
   <meta charset="UTF-8">
@@ -401,6 +401,10 @@
       gap: 10px
     }
 
+    #orderForTypes {
+      margin: 0 0 16px
+    }
+
     .type {
       position: relative;
       margin: 0
@@ -719,6 +723,22 @@
           <form id="orderForm">
             <div class="section">
               <h3 class="section-title"><i class="fas fa-user"></i> <span id="senderReceiverTitle">Sender &amp; Receiver</span></h3>
+              <div class="types" id="orderForTypes">
+                <label class="type">
+                  <input type="radio" name="orderFor" value="myself" checked>
+                  <span>
+                    <i class="fas fa-user"></i>
+                    <span class="type-name" id="orderForMyself">For Myself</span>
+                  </span>
+                </label>
+                <label class="type">
+                  <input type="radio" name="orderFor" value="other">
+                  <span>
+                    <i class="fas fa-user-group"></i>
+                    <span class="type-name" id="orderForOther">For Someone Else</span>
+                  </span>
+                </label>
+              </div>
               <div class="row">
                 <div>
                   <label class="form-label" id="senderLabel" for="sender">Sender Name</label>
@@ -729,7 +749,7 @@
                   <input id="senderPhone" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+\-\s()]{6,20}" title="Phone number only" required>
                 </div>
               </div>
-              <div class="row">
+              <div class="row" id="receiverRow">
                 <div>
                   <label class="form-label" id="receiverLabel" for="receiver">Receiver Name</label>
                   <input id="receiver" required>
@@ -853,6 +873,10 @@
         orderNow: "Order Now",
         cancel: "Cancel",
         senderReceiver: "Sender & Receiver",
+        orderForMyself: "For Myself",
+        orderForOther: "For Someone Else",
+        orderForMyselfLabel: "Myself",
+        orderForOtherLabel: "Someone else",
         senderName: "Sender Name",
         senderPhone: "Sender Phone",
         receiverName: "Receiver Name",
@@ -882,6 +906,10 @@
         orderNow: "ယခုအော်ဒါတင်ရန်",
         cancel: "ပယ်ဖျက်ရန်",
         senderReceiver: "ပို့သူနှင့် လက်ခံသူ",
+        orderForMyself: "ကိုယ့်အတွက်ကိုယ်",
+        orderForOther: "သူများအတွက်",
+        orderForMyselfLabel: "ကိုယ့်အတွက်",
+        orderForOtherLabel: "သူများအတွက်",
         senderName: "ပို့သူအမည်",
         senderPhone: "ပို့သူဖုန်းနံပါတ်",
         receiverName: "လက်ခံသူအမည်",
@@ -912,17 +940,19 @@
     let currentOrderLanguage = "en";
     try {
       currentOrderLanguage = params.get("lang") === "my" || (!params.has("lang") && localStorage.getItem("site-language") === "my") ? "my" : "en";
-    } catch (e) {
+    } catch (error) {
       currentOrderLanguage = params.get("lang") === "my" ? "my" : "en";
     }
 
     function applyOrderLanguage(lang) {
       currentOrderLanguage = lang === "my" ? "my" : "en";
-      document.documentElement.lang = currentOrderLanguage === "my" ? "my" : "en";
+      document.documentElement.lang = currentOrderLanguage;
       const t = orderTranslations[currentOrderLanguage];
       $("orderNowTitle").textContent = t.orderNow;
       $("cancelText").textContent = t.cancel;
       $("senderReceiverTitle").textContent = t.senderReceiver;
+      $("orderForMyself").textContent = t.orderForMyself;
+      $("orderForOther").textContent = t.orderForOther;
       $("senderLabel").textContent = t.senderName;
       $("senderPhoneLabel").textContent = t.senderPhone;
       $("receiverLabel").textContent = t.receiverName;
@@ -942,26 +972,30 @@
       $("kpayPhoneLabel").textContent = t.kpayPhone;
       $("slipLabel").textContent = t.slip;
       $("orderBtn").textContent = t.orderButton;
-      const langBtn = $("langBtn");
-      if (langBtn) {
-        langBtn.textContent = currentOrderLanguage === "en" ? "EN" : "MM";
-        langBtn.title = currentOrderLanguage === "en" ? "Switch to Myanmar" : "Switch to English";
+      const languageButton = $("langBtn");
+      languageButton.textContent = currentOrderLanguage === "en" ? "EN" : "MM";
+      languageButton.title = currentOrderLanguage === "en" ? "Switch to Myanmar" : "Switch to English";
+      try {
+        localStorage.setItem("site-language", currentOrderLanguage);
+      } catch (error) {
+        console.warn("Could not save the selected language.", error);
       }
-      try { localStorage.setItem("site-language", currentOrderLanguage); } catch (e) {}
     }
 
     applyOrderLanguage(currentOrderLanguage);
-    const langBtn = $("langBtn");
-    if (langBtn) {
-      langBtn.addEventListener("click", () => {
-        applyOrderLanguage(currentOrderLanguage === "en" ? "my" : "en");
-      });
-    }
+    $("langBtn").addEventListener("click", () => {
+      applyOrderLanguage(currentOrderLanguage === "en" ? "my" : "en");
+      renderProducts();
+    });
     window.addEventListener("storage", (event) => {
-      if (event.key === "site-language") applyOrderLanguage(event.newValue === "my" ? "my" : "en");
+      if (event.key === "site-language") {
+        applyOrderLanguage(event.newValue === "my" ? "my" : "en");
+        renderProducts();
+      }
     });
     const toNumber = v => Number(String(v ?? "").replace(/[^\d.]/g, "")) || 0;
     const fmt = n => Number(n).toLocaleString("en-US");
+    const currencyUnit = () => currentOrderLanguage === "my" ? "ကျပ်" : "MMK";
 
     function getCartItems() {
       if (params.get("mode") === "product") {
@@ -1005,15 +1039,15 @@
         name.textContent = `${item.name} - ${item.size}`;          // textContent => no HTML injection from the URL
         const price = document.createElement("span");
         price.className = "products-list-price";
-        price.textContent = `${item.quantity}x ${fmt(lineTotal)} MMK`;
+        price.textContent = `${item.quantity}x ${fmt(lineTotal)} ${currencyUnit()}`;
         row.append(name, price);
         list.appendChild(row);
       });
       const addressText = $("address").value.trim();
       deliveryFee = addressText ? getDeliveryFee(addressText) : 0;
       $("deliveryBox").classList.toggle("hide", !addressText);
-      $("deliveryFeeDisplay").textContent = `+${fmt(deliveryFee)} MMK`;
-      $("totalDisplay").textContent = `${fmt(subtotal + deliveryFee)} MMK`;
+      $("deliveryFeeDisplay").textContent = `+${fmt(deliveryFee)} ${currencyUnit()}`;
+      $("totalDisplay").textContent = `${fmt(subtotal + deliveryFee)} ${currencyUnit()}`;
     }
 
     function fillFixedFields() {
@@ -1050,6 +1084,20 @@
     }
     form.querySelectorAll('input[name="orderType"]').forEach(r => r.addEventListener("change", toggleKpay));
     toggleKpay();
+
+    function getOrderFor() {
+      return form.querySelector('input[name="orderFor"]:checked')?.value || "myself";
+    }
+
+    function toggleReceiver() {
+      const isForOther = getOrderFor() === "other";
+      $("receiverRow").classList.toggle("hide", !isForOther);
+      $("receiver").required = isForOther;
+      $("receiverPhone").required = isForOther;
+    }
+
+    form.querySelectorAll('input[name="orderFor"]').forEach(r => r.addEventListener("change", toggleReceiver));
+    toggleReceiver();
 
     function clearPreview() {
       const preview = $("slipPreview");
@@ -1088,31 +1136,44 @@
       if (file && file.size > MAX_SLIP_BYTES) return setStatus(orderTranslations[currentOrderLanguage].slipTooLarge, "err");
 
       const productLines = items
-        .map(i => `  • ${i.name} - ${i.size} x ${i.quantity} = ${fmt(i.price * i.quantity)} MMK`)
+        .map(i => `  - ${i.name} - ${i.size} x ${i.quantity} = ${fmt(i.price * i.quantity)} ${currencyUnit()}`)
         .join("\n");
 
+      const orderFor = getOrderFor();
+      const orderForLabel = orderFor === "other"
+        ? orderTranslations[currentOrderLanguage].orderForOtherLabel
+        : orderTranslations[currentOrderLanguage].orderForMyselfLabel;
+      const senderName = $("sender").value.trim();
+      const senderPhone = $("senderPhone").value.trim();
+      const receiverName = orderFor === "other" ? $("receiver").value.trim() : senderName;
+      const receiverPhoneVal = orderFor === "other" ? $("receiverPhone").value.trim() : senderPhone;
+      const address = $("address").value.trim();
+      const gift = $("gift").value.trim() || "-";
+
       let text =
-`🛍 New Order
-Sender: ${$("sender").value.trim()}
-Sender Phone: ${$("senderPhone").value.trim()}
+`New Order (ST-PERFUME)
 
-Receiver: ${$("receiver").value.trim()}
-Receiver Phone: ${$("receiverPhone").value.trim()}
+Order For: ${orderForLabel}
+Sender: ${senderName}
+Sender Phone: ${senderPhone}
 
-Address: ${$("address").value.trim()}
+Receiver: ${receiverName}
+Receiver Phone: ${receiverPhoneVal}
 
-Gift Message: ${$("gift").value.trim() || "-"}
+Address: ${address}
+
+Gift Message: ${gift}
 
 Products:
 ${productLines}
 
-Delivery Fee: ${fmt(deliveryFee)} MMK
+Delivery Fee: ${fmt(deliveryFee)} ${currencyUnit()}
 Total Amount: ${$("totalDisplay").textContent}
 
 Order Info:
 ${$("orderInfo").value}
 
-Order Type: ${type}`;
+Payment: ${type}`;
       if (type === "KPAY") text += `\nKPay: ${$("kpayName").value} (${$("kpayPhone").value})\nSlip: ${file.name}`;
       text = text.slice(0, 4096);                                   // Telegram message limit
 
